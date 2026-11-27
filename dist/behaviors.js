@@ -1,4 +1,10 @@
 window.CONTINUE_BEHAVIOR_DETAILS = {
+  "tilemap":{intro:"Monte cenários pintando blocos numa grade. O mapa e seus blocos ficam no próprio objeto.",fields:[
+    ["Blocos","Adicione um Bloco individual para usar uma imagem inteira ou um Tileset para dividir uma folha em vários blocos.","behavior/tilemap"],
+    ["Editar mapa","Escolha um bloco na paleta e pinte na grade. Use a mão para navegar e a borracha para apagar.","scene-tool/hand"],
+    ["Deslocamento X e Y","Move o mapa em relação ao objeto, sem mudar a posição do objeto.","property/x"],
+    ["Usar colisão dos blocos","Aplica as formas de colisão configuradas nos blocos. Uma célula pode ter a colisão desligada separadamente.","behavior/collision"],
+    ["Ordem Z dentro do objeto","Valores maiores aparecem à frente dos outros desenhos do mesmo objeto.","property/z-index"]],example:"Monte o chão da fase com um Tileset, configure a colisão do bloco de chão e pinte as células por onde o personagem vai andar.",rules:["A origem da grade é a célula (0, 0). Você pode pintar e usar coordenadas negativas.","No Tileset, a numeração começa em 0 e avança da esquerda para a direita antes de descer à próxima linha.","IDs de bloco podem se repetir em tilesets diferentes: nos nós, escolha primeiro a origem do bloco."],related:["mapa-de-blocos","recursos","objetos-instancias"]},
   "sprite":{intro:"Mostre uma imagem no objeto. Escolha a imagem inicial e ajuste o desenho sem precisar mudar os outros comportamentos.",fields:[
     ["Imagem","Escolha uma imagem da biblioteca Imagens do projeto.","behavior/sprite"],
     ["Deslocamento X e Y","Move a imagem em relação ao objeto, sem mover sua posição principal.","property/x"],

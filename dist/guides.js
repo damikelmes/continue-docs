@@ -25,7 +25,9 @@ window.CONTINUE_GUIDES = [
       ["Instâncias","Cópias que já foram colocadas nesta cena.","instance/all","#38BDF8"],
       ["Script","Biblioteca de scripts que podem ser chamados por outros fluxos.","common/script-document","#4ADE80"],
       ["Camadas","Organização e transformações de grupos de objetos.","layer/stack","#FB923C"]]},
-    {title:"Zoom, grade e FPS",paragraphs:["Os botões + e − aproximam ou afastam a visão. O botão de grade muda apenas a exibição da grade. O FPS do editor informa como a edição está rodando; o FPS do visualizador se refere ao jogo em execução."],note:"Selecionar e editar a cena não executa os scripts. O jogo só roda quando você inicia o visualizador."}
+    {title:"Zoom, grade e FPS",paragraphs:["Os botões + e − aproximam ou afastam a visão. Nas configurações da grade, use Encaixar na grade para alinhar os objetos ao arrastar. O FPS do editor mede a edição; o FPS do visualizador mede o jogo em execução."]},
+    {title:"Voltar uma alteração",paragraphs:["Use Desfazer e Refazer no topo do editor para voltar ou reaplicar uma mudança. Nas páginas que também têm esses botões, o histórico é só daquela página."]},
+    {title:"Encontrar uma instância na cena",paragraphs:["Abra Instâncias, entre nas propriedades da cópia desejada e toque em Localizar no editor. A cena abre com a instância selecionada."]}
   ],related:["objetos-instancias","testar","cenas"]},
   {id:"objetos-instancias",title:"Objetos e instâncias",description:"Um objeto é o modelo. Uma instância é uma cópia dele na cena.",icon:"common/object",color:"#A78BFA",group:"Conceitos",sections:[
     {title:"Entenda a diferença",items:[
@@ -36,7 +38,7 @@ window.CONTINUE_GUIDES = [
     {title:"Escolha quais instâncias usar",paragraphs:["Nos nós, primeiro escolha os objetos. Depois, escolha as instâncias. Ações aplicam uma mudança; condições verificam se a regra foi atendida."],note:"Você pode selecionar vários objetos nos campos que permitem seleção múltipla. A escolha de instâncias continua valendo para os objetos selecionados."}
   ],related:["instancias","comportamentos","camadas"]},
   {id:"cenas",title:"Cenas e estrutura do projeto",description:"Organize as partes do jogo e escolha por onde ele começa.",icon:"scene/initial",color:"#FBBF24",group:"Conceitos",sections:[
-    {title:"O que é uma cena",paragraphs:["Uma cena reúne as instâncias e os fluxos de uma parte do jogo. Você pode ter uma cena de menu, outra de fase e outra de resultado."],steps:[["Crie uma cena","Na estrutura do projeto, use Nova cena e escolha o nome e a cor de fundo."],["Monte o conteúdo","Abra a cena para colocar instâncias, organizar camadas e montar seus fluxos."],["Defina a cena inicial","Use o seletor de cena inicial na estrutura do projeto. A bandeira identifica a cena escolhida."]]},
+    {title:"O que é uma cena",paragraphs:["Uma cena reúne as instâncias e os fluxos de uma parte do jogo. Você pode ter uma cena de menu, outra de fase e outra de resultado."],steps:[["Crie uma cena","Na estrutura do projeto, use Nova cena e escolha o nome e a cor de fundo."],["Monte o conteúdo","Abra a cena para colocar instâncias, organizar camadas e montar seus fluxos."],["Defina a cena inicial","Na estrutura, toque e segure a cena. Com apenas ela selecionada, toque em Definir inicial. A bandeira identifica a cena escolhida."]]},
     {title:"Teste e exportação começam de formas diferentes",items:[["Ao testar","O visualizador abre a cena que você está editando.","editor/play","#4ADE80"],["No jogo exportado","O jogo começa pela cena marcada como inicial.","scene/initial","#FBBF24"]]},
     {title:"Recursos compartilhados",paragraphs:["Imagens, sons, fontes, variáveis globais e scripts da biblioteca pertencem ao projeto. Você pode usá-los em cenas diferentes sem criar uma biblioteca separada para cada cena."]},
     {title:"Trocar de cena",paragraphs:["Use os nós da categoria Cena para trocar, voltar, reiniciar, pausar ou continuar uma cena. As opções de entrada e transição ficam no card da ação."],note:"Levar objetos entre cenas é uma escolha feita por nó. Não confunda isso com usar o mesmo modelo de objeto em várias cenas."}
@@ -100,7 +102,7 @@ window.CONTINUE_GUIDES = [
     {title:"Usar a posição da câmera",example:{title:"Posição horizontal",formula:"camera.x + 40",text:"Use em um campo de posição X para obter o centro horizontal da câmera com mais 40 pixels de deslocamento."}},
     {title:"Acompanhar outro objeto",paragraphs:["Escolha o objeto pela lupa para inserir o nome correto. Depois, use a propriedade que precisa. A seleção de instância ajuda quando existem várias cópias."],example:{title:"Usar uma posição",formula:"personagem.x + 20",text:"Neste exemplo, personagem é a referência inserida para o objeto escolhido. Troque pelo nome que a lupa inserir no seu projeto."}},
     {title:"Cores e separadores",paragraphs:["Nos campos de cor que aceitam expressão RGB, os três valores ficam separados por ponto e vírgula. Cada componente pode ser um cálculo."],example:{title:"Uma cor calculada",formula:"255; 100 + 20; 80",text:"São os componentes vermelho, verde e azul, nessa ordem. Nos seletores visuais, você também pode digitar HEX e os canais RGB."}},
-    {title:"Se parte da expressão ficar vermelha",paragraphs:["Confira o trecho marcado, os parênteses e as referências escolhidas. O texto incompleto fica no campo para você continuar a edição."],note:"Os exemplos desta documentação são expressões dos campos do jogo, não código-fonte da engine."}
+    {title:"Se parte da expressão ficar vermelha",paragraphs:["Confira o trecho marcado, os parênteses e as referências escolhidas. O texto incompleto fica no campo para você continuar a edição."]}
   ],related:["variaveis","instancias","camera"]},
   {id:"recursos",title:"Imagens, sons e fontes",description:"Uma biblioteca do projeto para usar em todas as cenas.",icon:"project-resource/images",color:"#A78BFA",group:"Conceitos",sections:[
     {title:"Imagens do projeto",paragraphs:["Adicione as imagens pela estrutura do projeto. Depois, escolha uma delas no comportamento Sprite ou nos quadros de uma animação. Use pastas e nomes para organizar."],note:"Excluir uma imagem da biblioteca também retira seus usos no projeto. Renomear muda o nome da imagem, não cria outra cópia dela."},
@@ -120,11 +122,59 @@ window.CONTINUE_GUIDES = [
     {title:"Compatibilidade do APK",items:[["ARM64","Para aparelhos com processador ARM de 64 bits.","android-setting/arm64","#60A5FA"],["ARM32","Para aparelhos com processador ARM de 32 bits.","android-setting/arm32","#A78BFA"],["Universal","Inclui as duas versões ARM no mesmo APK.","android-setting/universal","#63D98B"]]},
     {title:"Gere e baixe",steps:[["Conecte sua conta GitHub","Use Conectar conta nas configurações e conclua a autorização com o código informado."],["Abra a exportação Android","Nas configurações do projeto, escolha Exportar jogo, o formato e a compatibilidade."],["Acompanhe as etapas","O modal mostra o envio dos arquivos, a geração e a preparação do download. Sair da página não cancela uma geração já enviada."],["Baixe o resultado","Quando estiver pronto, use Baixar. O histórico guarda a identificação da versão e permite excluir a cópia local quando não precisar dela."]]},
     {title:"Atualizações do mesmo jogo",paragraphs:["As próximas versões precisam manter a identidade e a assinatura do aplicativo. A primeira exportação configura uma assinatura própria para o jogo na sua conta."],note:"Não exclua o repositório de geração ou os dados de assinatura da sua conta se pretende atualizar o mesmo jogo."},
-    {title:"Outras plataformas",paragraphs:["A exportação de Windows e Web ainda não está disponível na engine atual. Esta documentação não apresenta esses botões como exportações prontas."]}
+    {title:"Outras plataformas",paragraphs:["A exportação para Windows e Web ainda não está disponível."]}
   ],related:["cenas","camera","testar"]},
-  {id:"sobre",title:"Sobre esta documentação",description:"Um guia de uso da Continue, feito a partir da engine atual.",icon:"app-page/documentation",color:"#60A5FA",group:"Documentação",sections:[
-    {title:"Para quem está criando",paragraphs:["Este site explica as telas, os conceitos e os recursos da Continue. Os exemplos mostram como montar regras do jogo, sem apresentar o código-fonte da engine."]},
-    {title:"Referência atual",paragraphs:["Os nomes, as descrições curtas, as categorias e os ícones da referência vêm do catálogo atual do aplicativo. Os guias foram escritos do zero para esta documentação."],note:"A engine está em desenvolvimento. Alguns detalhes podem variar conforme a versão instalada. As páginas indicam quando uma opção é específica de uma plataforma."},
-    {title:"Como encontrar o que precisa",bullets:["Comece por Seu primeiro projeto se ainda não conhece o editor.","Use a busca para procurar uma tarefa, um comportamento, uma ação ou uma expressão.","Na referência, abra uma categoria para ver só os recursos daquele assunto."]}
-  ],related:["primeiro-projeto","fluxos","exportar"]}
+  {id:"mapa-de-blocos",title:"Mapa de blocos",description:"Monte uma fase em grade e altere os blocos durante o jogo.",icon:"behavior/tilemap",color:"#34D399",group:"Conceitos",sections:[
+    {title:"Monte um tileset",steps:[
+      ["Escolha a origem","Em Blocos, escolha Bloco individual para usar uma imagem inteira ou Tileset para recortar uma folha. Escolha uma imagem de Imagens do projeto."],
+      ["Separe a folha","Defina as colunas e linhas do recorte. Confira a grade sobre a imagem. Os IDs iniciais começam em 0 no canto superior esquerdo, seguem para a direita e continuam na linha de baixo."],
+      ["Configure e pinte","Abra um bloco para ajustar aparência e colisão. Em Editar mapa, escolha o bloco na paleta e pinte na grade. Ative Usar colisão dos blocos se quiser aproveitar a colisão configurada."]]},
+    {title:"Da posição à célula",paragraphs:["Posição X e Y indicam um ponto na cena. Coluna e linha indicam a célula dentro do mapa. A célula (0, 0) é a origem da grade, e as coordenadas também podem ser negativas."]},
+    {title:"Colocar ou remover no toque",paragraphs:["Ligue Tela foi tocada a Colocar bloco. Escolha Terreno como objeto e escolha o bloco de uma origem. Preencha os dois campos abaixo. Para apagar em vez de pintar, use Remover bloco com as mesmas coordenadas."],examples:[
+      {title:"Coluna (X)",formula:"terreno.tilemap.column(touch.x, touch.y)",text:"Terreno é o objeto com o mapa. `column` encontra a coluna a partir das coordenadas X e Y do toque."},
+      {title:"Linha (Y)",formula:"terreno.tilemap.row(touch.x, touch.y)",text:"`row` encontra a linha usando o mesmo ponto. Para usar a posição de um objeto, troque os argumentos por `personagem.x, personagem.y`."}
+    ],flow:["condition-screen-touched","action-tilemap-place-cell"]},
+    {title:"Verificar antes de mudar",paragraphs:["Use Célula tem bloco para saber se ela está ocupada, ou Bloco na célula é para procurar um bloco específico. Bloco está com colisão ativa verifica a configuração da célula, não se alguém está encostando nela."],flow:["condition-tilemap-has-cell","action-tilemap-remove-cell"]},
+    {title:"Escolher pelo ID",paragraphs:["Escolha a Origem do bloco primeiro. Se for um tileset, informe um ID numérico, um nome entre aspas ou uma expressão. Um bloco individual é escolhido diretamente. O ID só identifica o bloco dentro da origem selecionada."],example:{formula:'random.int(0, 3)',text:"Escolhe entre os blocos 0, 1, 2 e 3 do tileset selecionado. Use se os quatro IDs existirem."}}
+  ],related:["comportamentos","expressoes","recursos"]},
+  {id:"salvamento",title:"Salvar o progresso",description:"Guarde a cena ou valores que o jogo precisa lembrar.",icon:"script-node/action-save-scene",color:"#4ADE80",group:"Conceitos",sections:[
+    {title:"Cena ou valor?",items:[
+      ["Salvar cena","Guarda o estado da cena, como instâncias, posições e variáveis de cena. Use para continuar uma fase depois. Variáveis globais não voltam ao valor anterior quando você carrega a cena.","script-node/action-save-scene"],
+      ["Salvar valor","Guarda uma informação separada, como o recorde, a fase liberada ou o volume escolhido.","script-node/action-save-value"]],note:"Esses dados ficam no aparelho. Não são uma cópia editável do projeto nem um salvamento na conta da loja."},
+    {title:"Guardar a pontuação",steps:[
+      ["Crie o destino","Crie uma variável global numérica chamada Recorde."],
+      ["Salve o valor","Em Salvar valor, use Principal em Salvamento e Recorde em Nome do valor. Em Valor, informe `global.variable.recorde`."],
+      ["Carregue ao iniciar","Em Carregar valor, use os mesmos nomes. Em Origem da variável, escolha Global e selecione Recorde. A variável precisa existir e ter o mesmo tipo do valor salvo."]],flow:["condition-scene-started","action-load-value"]},
+    {title:"Conferir se terminou",paragraphs:["Valor foi salvo e Valor foi carregado disparam uma vez quando a operação termina. Use Valor foi carregado para atualizar o texto do recorde. Se o registro ainda não existir, uma variável numérica recebe 0; use Valor salvo existe quando precisar distinguir ausência de um zero salvo."]},
+    {title:"Continuar uma fase",paragraphs:["No botão de salvar, use Salvar cena com o nome Principal. Para continuar, verifique Cena salva existe e use Carregar cena salva com o mesmo nome. Salvar valor e Salvar cena são independentes, mesmo se usarem o mesmo nome."],flow:["condition-saved-scene-exists","action-load-saved-scene"]},
+    {title:"Falhas e exclusão",paragraphs:["Use Salvamento falhou para avisar se uma operação não conseguiu terminar. Excluir cena salva apaga só aquela cena guardada; Excluir valor salvo apaga só a chave indicada. Essas ações não apagam o projeto no editor."]}
+  ],related:["variaveis","fluxos","projeto-editavel"]},
+  {id:"projeto-editavel",title:"Importar e exportar projeto",description:"Transfira uma cópia editável da Continue para outro aparelho ou computador.",icon:"common/move-folder",color:"#FACC15",group:"Projetos e jogos",sections:[
+    {title:"Exportar uma cópia",paragraphs:["Abra Configurações do projeto → Exportar → Exportar projeto e escolha onde salvar o arquivo `.continue`. Ele leva as cenas, scripts, configurações e os recursos usados pelo projeto. Não precisa conectar o GitHub."]},
+    {title:"Importar para editar",paragraphs:["Em Projetos, toque em Importar, escolha o arquivo `.continue` e confirme o nome mostrado. A importação cria outra cópia na lista e não substitui seu projeto atual."]},
+    {title:"Escolha o formato pela tarefa",items:[
+      ["Editar ou guardar uma cópia","Use o arquivo `.continue`.","common/move-folder"],
+      ["Instalar no Android","Gere um APK. Para distribuir pela Google Play, use AAB.","export/android"],
+      ["Compartilhar pela aba Jogos","Use Publicar jogo nas configurações do projeto.","community/games"]]}
+  ],related:["cenas","exportar","loja"]},
+  {id:"loja",title:"Jogos da Continue",description:"Publique, atualize ou instale jogos pela aba Jogos.",icon:"community/games",color:"#60A5FA",group:"Projetos e jogos",sections:[
+    {title:"Publicar um jogo",steps:[
+      ["Abra o projeto","Nas configurações do projeto, toque em Publicar jogo. Entre na sua conta da Continue se for solicitado."],
+      ["Preencha a ficha","Informe os dados da publicação, incluindo nome, versão e descrição. As cinco vagas de fotos são opcionais."],
+      ["Revise e envie","Confira o que vai aparecer na loja e o custo mostrado na revisão antes de confirmar. Depois, acompanhe a porcentagem do envio."]]},
+    {title:"Editar uma publicação",paragraphs:["Abra o jogo publicado pela sua conta e use os três pontos → Editar. Altere a ficha para mudar a descrição, as imagens ou as novidades. Para mandar uma nova versão jogável, escolha o projeto em Arquivo do jogo e confirme em Atualizar arquivo do jogo. Trocar só o arquivo não reescreve a ficha nem zera as avaliações e os plays."]},
+    {title:"Instalar e jogar",paragraphs:["Na página do jogo, confira o tamanho e toque em Instalar. Quando o download acabar, toque em Jogar. Para remover a cópia do aparelho, use Desinstalar. Desinstalar não apaga a publicação."]},
+    {title:"Avaliar um jogo",paragraphs:["Abra Escrever avaliação, escolha as estrelas e escreva seu texto. Para editar ou excluir a própria avaliação, abra os três pontos ao lado dela. Para ver mais avaliações, abra o título da seção de avaliações."]}
+  ],related:["conta","projeto-editavel","exportar"]},
+  {id:"conta",title:"Conta e perfil",description:"Entre com Google, edite seu perfil e acompanhe outros criadores.",icon:"community/account",color:"#60A5FA",group:"Projetos e jogos",sections:[
+    {title:"Entrar na Continue",paragraphs:["Abra a aba Conta e toque no botão do Google. Conclua o login no navegador e volte ao aplicativo. Para sair, abra Configurações e use Sair da conta."]},
+    {title:"Editar seu perfil",paragraphs:["Toque em Editar perfil para mudar foto, nome, @ ou Sobre mim. O nome é o que aparece no perfil; o @ identifica sua conta. Se quiser mudar só a foto, use o lápis sobre a foto sem alterar os outros campos."]},
+    {title:"Acompanhar outros criadores",paragraphs:["Toque no nome do criador na ficha de um jogo para ver o perfil e os jogos dele. Use Seguir ou Deixar de seguir. Os números de seguidores e seguindo abrem suas respectivas listas."]},
+    {title:"Ver notificações",paragraphs:["O sino recebe avisos, como novos seguidores e avaliações nos seus jogos. Abra um aviso para ver o conteúdo relacionado."]}
+  ],related:["loja","projeto-editavel"]},
+  {id:"sobre",title:"Sobre esta documentação",description:"Encontre o guia certo para o que você quer fazer.",icon:"app-page/documentation",color:"#60A5FA",group:"Documentação",sections:[
+    {title:"Montar uma cena",paragraphs:["Comece por Seu primeiro projeto. Para saber o que muda em cada cópia de um objeto na cena, consulte Objetos e instâncias."]},
+    {title:"Criar as regras do jogo",paragraphs:["Abra Nós e fluxos para combinar condições e ações. Consulte Expressões quando precisar usar uma posição, uma variável ou um cálculo em um campo."]},
+    {title:"Testar e exportar",paragraphs:["Use Teste e confira o resultado para verificar a cena no visualizador. Quando o jogo estiver pronto, veja como gerar um APK ou AAB em Exporte para Android."]}
+  ],related:["primeiro-projeto","objetos-instancias","fluxos","expressoes","testar","exportar"]}
 ];

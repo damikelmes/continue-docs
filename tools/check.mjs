@@ -23,6 +23,23 @@ assert.equal(r.nodes.length,r.counts.nodes);
 assert.equal(r.behaviors.length,r.counts.behaviors);
 assert.equal(r.expressions.length,r.counts.staticExpressions+r.counts.dynamicExpressions);
 const nodeIds=ids(r.nodes),guideIds=ids(guides),expressionIds=ids(r.expressions);
+const featureGuides=['mapa-de-blocos','salvamento','projeto-editavel','loja','conta'];
+for(const id of featureGuides)assert.ok(guideIds.has(id),'Guia ausente: '+id);
+const describedFields=new Set(context.window.CONTINUE_NODE_FIELD_GROUPS.flatMap(([keys])=>keys));
+const fieldExamples=context.window.CONTINUE_NODE_FIELD_EXAMPLES;
+for(const [category,count] of [['tilemap',6],['saving',13]]){
+  const featureNodes=r.nodes.filter(n=>n.category===category);
+  assert.equal(featureNodes.length,count,'Categoria incompleta: '+category);
+  for(const n of featureNodes){
+    assert.ok(fieldExamples[n.id]?.length,'Exemplo ausente: '+n.id);
+    if(n.id!=='condition-save-failed')assert.ok(describedFields.has(n.id),'Campos sem explicação: '+n.id);
+  }
+}
+for(const axis of ['column','row']){
+  const expression=r.expressions.find(e=>e.id==='tilemap-'+axis);
+  assert.equal(expression?.category,'tilemap');
+  assert.equal(expression?.icon,'expression/tilemap-'+axis);
+}
 for(const n of r.nodes)assert.ok(r.categories.some(c=>c.id===n.category),'Categoria de nó ausente: '+n.id);
 for(const e of r.expressions)assert.ok(r.expressionCategories.some(c=>c.id===e.category),'Categoria de expressão ausente: '+e.id);
 for(const b of r.behaviors){assert.ok(behaviors[b.id],'Explicação de comportamento ausente: '+b.id);assert.ok(behaviors[b.id].fields.length&&behaviors[b.id].rules.length,'Comportamento incompleto: '+b.id);}
@@ -35,6 +52,7 @@ for(const [key,value] of Object.entries(icons)){assert.ok(Number.isFinite(value.
 const html=read('index.html');
 assert.equal([...html.matchAll(/data-theme-button/g)].length,1,'Tema deve aparecer somente no topo');
 assert.ok(!/Feita para quem cria|sidebar-bottom/.test(html),'Rodapé lateral antigo reapareceu');
+assert.ok(guideIds.has('sobre')&&html.includes('#/guia/sobre'),'Guia Sobre deve estar disponível pelo rodapé');
 assert.ok(!/article-toc|Nesta página/.test(read('app.js')),'Índice lateral não deve ser renderizado');
 for(const m of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g))assert.ok(fs.existsSync(path.join(dist,m[1])),'Arquivo público ausente: '+m[1]);
 assert.ok(!/(?:src|href)="https?:/i.test(html),'Dependência de rede no HTML');
@@ -48,6 +66,16 @@ const smoke={...context,document,location:{hash:''},scrollY:0,requestAnimationFr
 smoke.window={...context.window,addEventListener:(type,fn)=>callbacks[type]=fn,scrollTo(){}};
 new vm.Script(read('app.js'),{filename:'app.js'}).runInNewContext(smoke,{timeout:3000});
 for(const route of routes){smoke.location.hash='#'+route;callbacks.hashchange();const page=element('#main').innerHTML;assert.ok(page.includes('<h1>'),'Rota sem título: '+route);assert.ok(!/undefined|\[object Object\]|Página não encontrada|Não foi possível abrir/.test(page),'Rota incompleta: '+route);for(const m of page.matchAll(/href="#(\/[^"<>]*)"/g))assert.ok(routes.has(m[1]),'Link renderizado desconhecido: '+m[1]);}
+for(const id of featureGuides)assert.ok(element('#navigation').innerHTML.includes('#/guia/'+id),'Guia fora do menu: '+id);
+smoke.location.hash='#/expressoes';callbacks.hashchange();
+assert.match(element('#main').innerHTML,/<aside class="callout"><svg[^>]*>.*?<\/svg><div><h3>Valores do seu projeto<\/h3>/s);
+assert.match(read('app.css'),/\.callout\{display:flex;align-items:flex-start;/);
+for(const axis of ['column','row']){
+  smoke.location.hash='#/expressao/tilemap-'+axis;callbacks.hashchange();
+  const page=element('#main').innerHTML;
+  assert.ok(page.includes('terreno.tilemap.'+axis+'(touch.x, touch.y)'),'Fórmula de toque ausente: '+axis);
+  assert.ok(page.includes('terreno.tilemap.'+axis+'(personagem.x, personagem.y)'),'Fórmula de posição ausente: '+axis);
+}
 for(const file of ['index.html','app.js','guides.js','behaviors.js','examples.js']){
   const body=read(file);
   assert.ok(!/C:\\Users|Downloads[\\/]|expo\s+go|react\s+native|ui-icons\.json|runtime-shared/i.test(body),'Detalhe interno indevido no arquivo público: '+file);

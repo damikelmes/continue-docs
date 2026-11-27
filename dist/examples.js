@@ -84,7 +84,22 @@ window.CONTINUE_NODE_FIELD_GROUPS = [
   [['condition-random-chance'], [['Chance', 'Probabilidade de a condição ser atendida, de `0` a `100`. Com `25`, cada avaliação tem 25% de chance; não significa que uma a cada quatro vai acontecer.', 'script-node/condition-random-chance']]],
   [['action-set-text'], [['Texto', 'Escreva o texto fixo entre aspas. Use `+` para juntar uma frase a um valor da cena, como `"Pontos: " + scene.variable.pontos`.', 'behavior/text']]],
   [['action-set-text-font'], [['Fonte', 'Escolha a fonte que o comportamento Texto vai usar.', 'behavior/text']]],
-  [['condition-group'], [['Liberar quando', 'Escolha se todas as condições precisam ser verdadeiras ou se basta que uma delas seja verdadeira. Adicione as condições dentro do grupo.', 'common/flow']]]
+  [['condition-group'], [['Liberar quando', 'Escolha se todas as condições precisam ser verdadeiras ou se basta que uma delas seja verdadeira. Adicione as condições dentro do grupo.', 'common/flow']]],
+  [['action-tilemap-place-cell','action-tilemap-remove-cell','action-tilemap-set-cell-collision','condition-tilemap-has-cell','condition-tilemap-cell-is','condition-tilemap-cell-collision-enabled'], [
+    ['Coluna (X)', 'Coordenada horizontal da célula. Use um inteiro, como `-2`, ou uma expressão, como `terreno.tilemap.column(touch.x, touch.y)`.', 'expression/tilemap-column'],
+    ['Linha (Y)', 'Coordenada vertical da célula. Use um inteiro, como `0`, ou a expressão `terreno.tilemap.row(touch.x, touch.y)`. Não informe a posição em pixels diretamente.', 'expression/tilemap-row']]],
+  [['action-tilemap-place-cell','condition-tilemap-cell-is'], [
+    ['Origem do bloco', 'Escolha um tileset ou um bloco individual do mapa selecionado.', 'behavior/tilemap'],
+    ['ID do bloco', 'Aparece quando a origem é um tileset. Aceita um ID numérico, um nome entre aspas ou uma expressão. Só procura no tileset selecionado.', 'behavior/tilemap']]],
+  [['action-tilemap-set-cell-collision'], [['Colisão do bloco', 'Escolha Usar a do bloco para restaurar a configuração original ou Desativada para desligar a colisão dessa célula.', 'behavior/collision']]],
+  [['action-save-scene','action-load-saved-scene','action-save-value','action-load-value','action-delete-saved-scene','action-delete-saved-value','condition-saved-scene-exists','condition-saved-value-exists','condition-scene-saved','condition-saved-scene-loaded','condition-value-saved','condition-value-loaded'], [
+    ['Salvamento', 'Nome com que você identifica o registro. Pode escrever Principal sem aspas ou calcular um nome, como `"Partida_" + scene.variable.numero`. Use o mesmo nome ao consultar, carregar ou excluir.', 'script-node/action-save-scene']]],
+  [['action-save-value','action-load-value','action-delete-saved-value','condition-saved-value-exists','condition-value-saved','condition-value-loaded'], [
+    ['Nome do valor', 'Identifica um valor dentro do salvamento, por exemplo Recorde. Use o mesmo nome em todos os nós que acessam esse valor.', 'expression/scene-variable']]],
+  [['action-save-value'], [['Valor', 'Informe o que guardar, como `120`, `"Fase 2"`, `true` ou uma referência como `global.variable.recorde`. Para guardar uma lista ou matriz, informe a referência da coleção.', 'common/calculator']]],
+  [['action-load-value'], [
+    ['Origem da variável', 'Escolha onde colocar o resultado: Cena, Global ou Objeto. Para Objeto, selecione também os objetos e instâncias que recebem o valor.', 'expression/global-variable'],
+    ['Variável', 'Escolha uma variável já existente do mesmo tipo do valor salvo. Listas e matrizes também precisam do mesmo tipo de item.', 'expression/scene-variable']]]
 ];
 window.CONTINUE_NODE_FIELD_EXAMPLES = {
   'action-set-object-x': [{title:'Posição fixa',formula:'120',text:'Com o operador de definir, o alvo vai para X = 120; Y não muda.'},{title:'Posição relativa a outro objeto',formula:'personagem.x + 24',parts:[['personagem','Objeto usado como referência.'],['x','Posição horizontal desse objeto.'],['+','Soma um deslocamento.'],['24','Distância em pixels para a direita.']],text:'Se Personagem está em X = 100, o alvo vai para X = 124.'}],
@@ -92,5 +107,24 @@ window.CONTINUE_NODE_FIELD_EXAMPLES = {
   'condition-compare-numbers': [{title:'Detectar quando o personagem sai pela direita',formula:'personagem.x > camera.right',parts:[['personagem.x','Use esta expressão no Valor A. Ela lê a posição X de Personagem.'],['>','Escolha Maior que no seletor Comparação.'],['camera.right','Use esta expressão no Valor B. Ela lê a posição da borda direita da câmera.']],text:'O sinal é uma ilustração da regra. No card, preencha os dois campos separados; não cole a fórmula inteira em um deles.'}],
   'action-set-text': [{title:'Mostrar a pontuação',formula:'"Pontos: " + scene.variable.pontos',parts:[['"Pontos: "','Texto fixo, com um espaço no fim.'],['+','Junta o texto à pontuação.'],['scene','A cena atual.'],['variable','Indica que a próxima parte é uma variável.'],['pontos','Nome da variável de cena.']],text:'Se a variável vale 12, o objeto mostra `Pontos: 12`.'}],
   'action-create-object': [{title:'Criar um projétil à frente do personagem',formula:'personagem.right + 8',parts:[['personagem.right','Borda direita do personagem. Use a expressão no campo Posição X.'],['+ 8','Acrescenta um espaço de 8 px à direita.']],text:'No campo Posição Y, use `personagem.y` para partir da altura do personagem. Use Quantidade = 1 para criar um único projétil.'}],
-  'action-set-object-opacity': [{title:'Mostrar um aviso quando o raio detectar algo',formula:'personagem.ray.chao.hit * 100',text:'Use no campo Opacidade. O resultado é 100 ao detectar e 0 quando o raio está livre. A expressão Raio está detectando explica cada parte.'}]
+  'action-set-object-opacity': [{title:'Mostrar um aviso quando o raio detectar algo',formula:'personagem.ray.chao.hit * 100',text:'Use no campo Opacidade. O resultado é 100 ao detectar e 0 quando o raio está livre. A expressão Raio está detectando explica cada parte.'}],
+  'action-tilemap-place-cell': [{title:'Colocar grama',text:'Escolha Terreno como mapa, o tileset Piso como origem e o ID `0`. Com coluna `-2` e linha `1`, a ação coloca ou substitui o bloco dessa célula.'}],
+  'action-tilemap-remove-cell': [{title:'Apagar o bloco tocado',text:'Em Tela foi tocada, use as expressões Coluna na posição e Linha na posição para preencher os dois campos. A ação esvazia a célula e remove sua colisão.'}],
+  'action-tilemap-set-cell-collision': [{title:'Abrir uma passagem',text:'Escolha a célula da passagem e Colisão do bloco → Desativada. O bloco continua visível, mas a colisão dessa célula deixa de bloquear.'}],
+  'condition-tilemap-has-cell': [{title:'Verificar se o espaço está livre',text:'Consulte a coluna e a linha do toque. Use a negação da condição para só colocar um bloco se a célula estiver vazia.'}],
+  'condition-tilemap-cell-is': [{title:'Detectar um tipo de piso',text:'Use a célula onde está o personagem. Escolha o tileset Terreno e o ID `"Lama"` para liberar uma ação apenas quando ela contiver esse bloco.'}],
+  'condition-tilemap-cell-collision-enabled': [{title:'Verificar se a passagem está bloqueada',text:'Consulte a célula da passagem. O resultado depende de a colisão estar ativa, mesmo se nenhum personagem estiver no local.'}],
+  'action-save-scene': [{title:'Guardar a fase atual',text:'No botão Salvar, execute a ação uma vez com Salvamento = Principal. Para confirmar, use Cena foi salva com o mesmo nome.'}],
+  'action-load-saved-scene': [{title:'Continuar do ponto salvo',text:'Ao apertar Continuar, verifique Cena salva existe para Principal. Use Carregar cena salva com o mesmo nome para restaurar o estado guardado.'}],
+  'action-save-value': [{title:'Guardar um recorde',formula:'global.variable.recorde',text:'Use no campo Valor. Em Salvamento, escreva Principal; em Nome do valor, Recorde. Execute quando o recorde aumentar.'}],
+  'action-load-value': [{title:'Ler um recorde no início',text:'Use Principal e Recorde, escolha Global e a variável numérica Recorde. Se essa entrada ainda não existir, a variável recebe 0. Use Valor foi carregado para atualizar o placar depois da leitura.'}],
+  'action-delete-saved-scene': [{title:'Começar uma partida do zero',text:'Depois de pedir confirmação, exclua a cena salva em Principal. Os valores guardados separadamente, como o recorde, continuam disponíveis.'}],
+  'action-delete-saved-value': [{title:'Apagar só o recorde salvo',text:'Use Principal em Salvamento e Recorde em Nome do valor. O restante do salvamento não é apagado.'}],
+  'condition-saved-scene-exists': [{title:'Exibir o botão Continuar',text:'Verifique se existe uma cena salva com o nome Principal. Mostre Continuar quando a cena existir.'}],
+  'condition-saved-value-exists': [{title:'Ver se um recorde já foi salvo',text:'Verifique Principal e Recorde. Um recorde salvo como 0 existe; um recorde nunca salvo, não.'}],
+  'condition-scene-saved': [{title:'Confirmar um ponto de controle',text:'Escolha Principal e mostre “Progresso salvo” quando a condição disparar. Ela ocorre depois da gravação.'}],
+  'condition-saved-scene-loaded': [{title:'Confirmar a volta à fase',text:'Escolha Principal. Use a condição para tocar um som ou atualizar a interface uma vez após restaurar a cena.'}],
+  'condition-value-saved': [{title:'Confirmar o recorde',text:'Use Principal e Recorde. Mostre “Recorde salvo” só depois que a gravação terminar.'}],
+  'condition-value-loaded': [{title:'Atualizar a pontuação exibida',text:'Use Principal e Recorde. Quando disparar, atualize o texto com o valor que já foi colocado na variável.'}],
+  'condition-save-failed': [{title:'Avisar que a operação falhou',text:'Esta condição não pede um nome de salvamento. Use-a para mostrar um aviso se uma operação falhar, por exemplo por tipo incompatível em Carregar valor.'}]
 };
