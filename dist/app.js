@@ -22,13 +22,25 @@
   function navigation(){const groups=[['COMEÇAR',['primeiro-projeto','editor','fluxos','expressoes','testar']],['ENTENDA O JOGO',['objetos-instancias','cenas','scripts','comportamentos','propriedades-visuais','camadas','camera','variaveis','recursos']]];
     $('#navigation').innerHTML=groups.map(([label,ids])=>`<div class="nav-heading">${label}</div>${ids.map(id=>{const g=gm.get(id);return `<a class="nav-link" href="${href('/guia/'+id)}">${icon(g.icon)}<span>${esc(g.title)}</span></a>`;}).join('')}`).join('')+`<div class="nav-heading">REFERÊNCIA</div>${[['comportamentos','Comportamentos','behavior/property-animation'],['acoes','Ações','script-node/action-create-object'],['condicoes','Condições','script-node/condition-object-clicked'],['expressoes','Expressões','common/calculator']].map(([id,label,key])=>`<a class="nav-link" href="${href('/'+id)}">${icon(key)}<span>${label}</span>${chevron()}</a>`).join('')}<div class="nav-heading">SEU JOGO PRONTO</div><a class="nav-link" href="#/guia/exportar">${icon('export/android')}<span>Exportar para Android</span></a>`;
   }
-  function home(){return `<div class="home-hero"><div><div class="eyebrow"><span class="dot"></span>DOCUMENTAÇÃO DA CONTINUE</div><h1>Sua ideia.<br><span class="muted">Seu primeiro jogo.</span></h1><p class="lead">Crie uma cena, adicione objetos e monte as regras com nós. Comece pelo básico e encontre cada recurso quando precisar.</p><div class="hero-actions"><a class="button primary" href="#/guia/primeiro-projeto">Começar agora ${icon('common/arrow-right','#FFFFFF')}</a><a class="text-link" href="#/guia/editor">Conhecer o editor ${icon('common/arrow-right')}</a></div><div class="hero-caption">${icon('common/check','#4ADE80')}Guias curtos. Um assunto de cada vez.</div></div><figure class="flow-showcase" aria-label="Exemplo de fluxo: Cena começou conectado a Criar objeto"><div class="figure-title">${icon('common/flow')}Uma ideia vira uma regra</div>${nodeCard('condition-scene-started')}<div class="node-link-line"></div>${nodeCard('action-create-object',true)}<figcaption class="flow-result">${icon('common/check','#4ADE80')}Ao iniciar a cena, crie o personagem.</figcaption></figure></div>
-    <div class="home-grid"><section><div class="section-title"><h2>Comece por aqui</h2><span>Do zero ao primeiro teste</span></div><div class="group-list">${['primeiro-projeto','editor','fluxos','testar'].map(guideLink).join('')}</div></section><section><div class="section-title"><h2>Entenda as peças</h2><span>Cada coisa no seu lugar</span></div><div class="group-list">${['objetos-instancias','scripts','comportamentos','camera'].map(guideLink).join('')}</div></section></div>
-    <section><div class="section-title"><h2>Encontre um recurso</h2><a class="text-link" href="#/acoes">Ver referência ${icon('common/arrow-right')}</a></div><div class="reference-grid">${[['comportamentos','Comportamentos','Funções que você combina nos objetos.','behavior/property-animation','#2DD4BF',R.behaviors.length+' comportamentos'],['acoes','Ações e condições','Nós para mudar o jogo e verificar suas regras.','common/flow','#60A5FA',R.nodes.length+' nós'],['expressoes','Expressões','Posições, variáveis, tempo e cálculos nos campos.','common/calculator','#A78BFA','Valores e cálculos']].map(([id,title,description,key,color,count])=>`<a class="reference-tile" href="${href('/'+id)}">${icon(key,color)}<h3>${title}</h3><p>${description}</p><div class="tile-bottom"><span>${count}</span>${chevron()}</div></a>`).join('')}</div></section><aside class="tip-panel">${icon('scene/initial','#FBBF24')}<div><h3>Teste a cena. Depois, compartilhe o jogo.</h3><p>O visualizador abre a cena em edição. Na exportação, o jogo começa pela cena marcada como inicial. <a class="inline-link" href="#/guia/exportar">Veja como exportar para Android.</a></p></div></aside>`;}
+  function home(){return `<section class="manual-intro">
+    <p class="eyebrow">Primeiros passos</p>
+    <h1>Seu primeiro projeto</h1>
+    <p class="lead">Comece com uma cena simples e teste seu jogo ainda no editor.</p>
+    <ol class="manual-steps">
+      <li>Crie um projeto</li>
+      <li>Adicione um objeto à cena</li>
+      <li><span>Toque em <strong>Iniciar</strong> para testar</span></li>
+    </ol>
+    <a class="button primary" href="#/guia/primeiro-projeto">Abrir o guia ${icon('common/arrow-right','#FFFFFF')}</a>
+  </section>
+  <nav class="manual-mobile-guides" aria-labelledby="manual-guides-title">
+    <h2 id="manual-guides-title">Explore os guias</h2>
+    <div class="group-list">${['editor','objetos-instancias','scripts','fluxos','expressoes'].map(guideLink).join('')}</div>
+  </nav>`;}
   function definitions(items){return `<div class="definition-list">${items.map(([title,description,key='common/object',color=''])=>`<div class="definition-item"><h3>${iconBadge(key,color,'heading-icon')}<span>${esc(title)}</span></h3><p>${rich(description)}</p></div>`).join('')}</div>`;}
   function section(s){return `<section id="${esc(s.id||slug(s.title))}"><h2>${esc(s.title)}</h2>${(s.paragraphs||[]).map(p=>`<p>${rich(p)}</p>`).join('')}${s.steps?`<ol class="step-list">${s.steps.map(([title,p])=>`<li><h3>${esc(title)}</h3><p>${rich(p)}</p></li>`).join('')}</ol>`:''}${s.items?definitions(s.items):''}${s.bullets?`<ul>${s.bullets.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>`:''}${s.example?example(s.example):''}${s.examples?(s.examples.map(example).join('')):''}${s.flow?flow(s.flow):''}${s.note?`<aside class="callout">${icon('common/check')}<p>${rich(s.note)}</p></aside>`:''}</section>`;}
-  function example(e){return `<div class="example-box">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.formula?`<code class="formula">${esc(e.formula)}</code>`:''}${e.text?`<p>${rich(e.text)}</p>`:''}</div>`;}
-  function article(page){return `<div class="article-layout" style="--page-accent:${esc(page.color||'#A78BFA')}"><article class="article"><header class="article-header"><div class="article-kicker">${page.tag?`<span class="article-tag">${esc(page.tag)}</span>`:''}<span>${esc(page.kicker||page.group||'Guia de uso')}</span></div><div class="article-title">${iconBadge(page.icon,page.color,'title-icon')}<h1>${esc(page.title)}</h1></div><button class="icon-button copy-link" data-copy-link aria-label="Copiar link desta página" title="Copiar link">${icon('common/link')}</button><p class="lead">${rich(page.description)}</p></header>${page.platform?`<div class="platform-note">${esc(page.platform)}</div>`:''}${page.sections.map(section).join('')}${page.related?.length?`<section class="related"><h2>Continue por aqui</h2><div class="group-list">${page.related.map(guideLink).join('')}</div></section>`:''}</article></div>`;}
+  function example(e){return `<div class="example-box">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.formula?`<code class="formula">${esc(e.formula)}</code>`:''}${e.parts?.length?`<dl class="example-parts">${e.parts.map(([part,meaning])=>`<div><dt><code>${esc(part)}</code></dt><dd>${rich(meaning)}</dd></div>`).join('')}</dl>`:''}${e.text?`<p>${rich(e.text)}</p>`:''}</div>`;}
+  function article(page){return `<div class="article-layout" style="--page-accent:${esc(page.color||'#A78BFA')}"><article class="article"><header class="article-header"><div class="article-kicker">${page.tag?`<span class="article-tag">${esc(page.tag)}</span>`:''}<span>${esc(page.kicker||page.group||'Guia de uso')}</span></div><div class="article-title">${iconBadge(page.icon,page.color,'title-icon')}<h1>${esc(page.title)}</h1><button class="icon-button copy-link" data-copy-link aria-label="Copiar link desta página" title="Copiar link">${icon('common/link')}</button></div><p class="lead">${rich(page.description)}</p></header>${page.platform?`<div class="platform-note">${esc(page.platform)}</div>`:''}${page.sections.map(section).join('')}${page.related?.length?`<section class="related"><h2>Continue por aqui</h2><div class="group-list">${page.related.map(guideLink).join('')}</div></section>`:''}</article></div>`;}
   function behaviorPage(b){const d=B[b.id];return article({...b,tag:'Comportamento',kicker:behaviorGroupTitles[b.category],description:b.id==='light-blocker'?'Bloqueia luz e projeta sombras com o contorno escolhido.':b.description,sections:[{title:'Para que serve',paragraphs:[d.intro]},{title:'Campos',items:d.fields},{title:'Exemplo',example:{text:d.example}},{title:'Regras',bullets:d.rules}],related:d.related});}
   const objectNode=n=>['objects','movement','appearance','animation','collision','raycast','particles','behaviors','text'].includes(n.category)||(n.category==='touch'&&!n.id.startsWith('condition-screen-'))||['action-center-camera-on-object','condition-object-in-camera','condition-object-entered-camera','condition-object-exited-camera'].includes(n.id);
   function nodePage(n){const category=R.categories.find(c=>c.id===n.category),condition=n.kind==='condition';let fields=[];
@@ -39,30 +51,82 @@
     if(n.category==='sounds')fields.push(['Som e canal','Escolha o som do projeto e, quando disponível, o canal. O número do canal pode usar expressão.','common/sound','#22D3EE']);
     if(n.category==='keyboard')fields.push(['Tecla','Abra o seletor para escolher a tecla ou combinação. Confira os campos de tempo quando a condição os pedir.','script-node/condition-key-pressed','#60A5FA']);
     if(n.category==='variables')fields.push(['Variável','Escolha a origem e configure a variável ou a coleção de acordo com os campos do nó.','expression/scene-variable','#60A5FA']);
-    const custom=window.CONTINUE_NODE_EXAMPLES[n.id];const linked=custom?.[2]&&nm.has(custom[2])?custom[2]:(condition?'action-show-object':'condition-object-clicked');
-    const exampleTitle=custom?.[0]||(condition?'Use a condição para decidir uma ação.':'Ligue a ação a uma interação.');
-    const exampleText=custom?.[1]||(condition?'Conecte Mostrar objeto abaixo para exibir um aviso quando esta regra for atendida. Configure o alvo do aviso no card da ação.':'Conecte a ação depois de Objeto clicado. Escolha um botão na condição e ajuste os campos desta ação para definir sua resposta.');
-    const rules=[];if(condition){rules.push(n.description);if(n.id==='condition-object-visible')rules.push('Consulta o estado de visibilidade do objeto. Não verifica se ele aparece dentro da câmera.');if(objectNode(n))rules.push('A seleção de instâncias faz parte da verificação. Basta uma ou todas precisam atender, conforme a opção escolhida.');}
-    else {rules.push('A posição do nó no fluxo importa: os nós de cima são processados primeiro.');if(!['flow','scene'].includes(n.category))rules.push('Quando o card oferecer repetição, escolha a configuração de execução adequada. Uma mudança contínua pode acontecer a cada atualização.');}
+    fields.push(...window.CONTINUE_NODE_FIELD_GROUPS.filter(([ids])=>ids.includes(n.id)).flatMap(([,items])=>items));
+    const custom=window.CONTINUE_NODE_EXAMPLES[n.id];
+    const linked=custom?.[2]&&nm.has(custom[2])?custom[2]:null;
+    const examples=window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]||(custom?[{title:custom[0],text:custom[1]}]:[]);
+    const rules=[];if(condition){if(n.id==='condition-object-visible')rules.push('Consulta o estado de visibilidade do objeto. Não verifica se ele aparece dentro da câmera.');if(objectNode(n))rules.push('A seleção de instâncias faz parte da verificação. Basta uma ou todas precisam atender, conforme a opção escolhida.');}
     if(n.category==='window')rules.push('Estas opções são específicas da janela no Windows. Não controlam a orientação de um celular.');
     if(n.category==='raycast')rules.push('Escolha um raio existente no objeto. O nome identifica qual raio será consultado.');
     if(n.category==='particles')rules.push('Um objeto pode ter vários efeitos. Confira o nome do efeito escolhido.');
-    const sections=[{title:'Para que serve',paragraphs:[condition?'Verifica esta regra antes de continuar os nós conectados abaixo.':'Faz a mudança descrita no objeto, recurso ou parte do jogo escolhida. Configure o resultado nos campos do card.']},...(fields.length?[{title:'Campos',items:fields}]:[]),
-      {title:'Exemplo',example:{title:exampleTitle,text:exampleText},flow:condition?[n.id,linked]:[linked,n.id]},
-      {title:'Regras',bullets:rules}];
+    const sections=[...(fields.length?[{title:'Campos',items:fields}]:[]),
+      ...(examples.length?[{title:examples.length===1?'Exemplo':'Exemplos',examples,flow:linked&&!window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]?(condition?[n.id,linked]:[linked,n.id]):null}]:[]),
+      ...(rules.length?[{title:'O que acontece',bullets:rules}]:[]),
+      ...(!fields.length&&!examples.length&&!rules.length?[{title:'Como usar',paragraphs:[condition?'Conecte abaixo os nós que devem continuar quando a condição for atendida.':'Conecte a ação no ponto do fluxo em que o efeito deve acontecer.']}]:[])];
     return article({...n,tag:condition?'Condição':'Ação',kicker:category.title,platform:n.category==='window'?'Recurso específico de Windows. A exportação para Windows ainda não está disponível nesta versão.':'',sections,related:['fluxos',objectNode(n)?'instancias':'scripts','expressoes']});
   }
-  function expressionSamples(e){if(window.CONTINUE_MATH_EXAMPLES[e.id])return window.CONTINUE_MATH_EXAMPLES[e.id];
-    const token=e.token||(e.objectVariable?'personagem.variable.vida':e.id==='scene-variable'?'scene.variable.pontos':e.id==='global-variable'?'global.variable.moedas':'personagem.'+e.property);
-    if(e.id==='text-content')return [[token,'Lê o conteúdo do objeto com Texto. Use em um campo que aceite texto.'],['"Mensagem: " + '+token,'Combina uma mensagem fixa com o conteúdo lido.']];
-    if(e.category==='rays')return [[token,'Consulte o raio chamado Chão no objeto Personagem. Os nomes são exemplos; use a lupa para inserir os do projeto.'],[e.id==='ray-hit'?token+' * 100':token+' + 8',e.id==='ray-hit'?'Converte 0 ou 1 em um valor de 0 ou 100.':'Acrescenta um deslocamento ou margem ao valor detectado.']];
-    if(e.id==='time-delta')return [[token,'Obtém o intervalo da atualização em segundos.'],['240 * time.delta','Calcula um deslocamento por atualização a partir de uma velocidade de 240 por segundo. Não multiplique novamente se a ação já usa velocidade.']];
-    if(e.id==='touch-is-down')return [[token,'Retorna 1 durante o toque e 0 quando não há toque.'],[token+' * 100','Transforma esse estado em 0 ou 100 para um cálculo.']];
-    if(e.id.includes('opacity')||e.id.includes('transparency')||e.id.includes('progress'))return [[token,'Lê o valor atual. Use a referência inserida para o objeto do seu projeto.'],['math.clamp('+token+' + 10, 0, 100)','Soma 10 sem deixar o resultado sair de 0 a 100.']];
-    if(e.category==='variables')return [[token,'Lê a variável ou a contagem escolhida pela lupa. Os nomes de variável são exemplos.'],[token+' + 1','Usa o valor atual em um cálculo.']];
-    return [[token,e.dynamic?'O nome do som ou o número do canal é um exemplo. Insira a referência pela lupa.':'Use este valor em um campo que aceite expressão. Quando houver um objeto, escolha-o pela lupa.'],[token+' + 10','Combina a referência com um valor fixo. Confira a unidade do campo em que está usando o resultado.']];
+  const expressionSources={camera:"Lê valores da câmera da cena.",screen:"Lê valores da tela do aparelho.",render:"Lê a resolução em que o jogo é desenhado.",time:"Lê o tempo de execução do jogo.",game:"Lê uma medida do jogo em execução.",touch:"Lê os dados do toque."};
+  const rayUses={
+    hit:"Use para decidir se o raio encontrou algo. Por exemplo, compare com `1` para saber se há chão abaixo do personagem.",
+    x:"Use para obter a posição horizontal do impacto. Verifique a detecção antes de usar essa posição.",
+    y:"Use para obter a posição vertical do impacto. Verifique a detecção antes de usar essa posição.",
+    distance:"Use para medir a distância da origem do raio até o impacto. Verifique a detecção antes de usar essa distância.",
+    instance:"Use para saber qual instância o raio atingiu. O resultado `0` indica que não houve detecção.",
+    normal_x:"Use para ler a parte horizontal da direção perpendicular à superfície atingida. Pode ajudar a orientar um efeito de impacto.",
+    normal_y:"Use para ler a parte vertical da direção perpendicular à superfície atingida. Pode ajudar a orientar um efeito de impacto."
+  };
+  function expressionExamples(e){
+    const math=window.CONTINUE_MATH_EXAMPLES[e.id];
+    if(math){
+      const argNames={
+        "math-min":["Primeiro valor.","Segundo valor."],"math-max":["Primeiro valor.","Segundo valor."],
+        "math-clamp":["Valor a limitar.","Limite mínimo.","Limite máximo."],
+        "math-pow":["Base da potência.","Expoente."],"math-mod":["Número que será dividido.","Divisor."],
+        "math-lerp":["Valor de partida.","Valor de destino.","Progresso: 0 para o início e 1 para o fim."],
+        "math-sin":["Ângulo em graus."],"math-cos":["Ângulo em graus."],"math-tan":["Ângulo em graus."],
+        "random-int":["Menor inteiro que pode sair.","Maior inteiro que pode sair."],
+        "random-float":["Limite inferior.","Limite superior."]
+      }[e.id]||["Valor numérico usado na conta."];
+      const examples=math.map(([formula,text],i)=>{
+        if(i>0)return {formula,text};
+        const [name,args]=formula.match(/^([^(]+)\(([^()]*)\)$/).slice(1);
+        return {formula,text,parts:[[name,"Nome da função."],...args.split(",").map((arg,j)=>[arg.trim(),argNames[j]])]};
+      });
+      return {examples};
+    }
+    const token=e.token||(e.objectVariable?"personagem.variable.vida":e.id==="scene-variable"?"scene.variable.pontos":e.id==="global-variable"?"global.variable.moedas":"personagem."+e.property);
+    const segments=token.split("."),first=segments[0],last=segments.at(-1);
+    const basic=(parts=[],text)=>({formula:token,parts,text});
+    if(e.dynamic==="ray"){
+      const parts=[["personagem","O objeto que tem o raio."],["ray","Indica que você quer consultar um raio desse objeto."],["chao","O nome do raio no exemplo: Chão."],[last,e.description]];
+      const example=last==="hit"?{formula:token+" * 100",parts:[...parts,["*","Multiplica o resultado da detecção."],["100","Valor pelo qual o resultado é multiplicado."]],text:"O resultado é `100` quando o raio detecta algo e `0` quando não detecta. Você pode usar esse resultado num campo de opacidade."}:basic(parts);
+      return {use:rayUses[last]+" Troque Personagem e Chão pelos nomes do seu projeto.",examples:[example]};
+    }
+    if(e.dynamic==="sound"||e.dynamic==="channel"){
+      const channel=e.dynamic==="channel";
+      return {use:channel?"Indique o número do canal que você quer consultar.":"Indique o nome do som no seu projeto.",examples:[basic([[first,channel?"Consulta a reprodução em um canal.":"Consulta a reprodução de um som."],[segments[1],channel?"Número do canal usado neste exemplo.":"Nome do som usado neste exemplo."],[last,e.description]])]};
+    }
+    if(e.id==="scene-variable-count")return {examples:[{formula:'"pontos_" + scene.variables.count',parts:[["\"pontos_\"","O começo do nome, escrito como texto."],["+", "Junta o texto com o número."],["scene","A cena atual."],["variables","As variáveis dessa cena."],["count","A quantidade de variáveis." ]],text:"Com 3 variáveis, o resultado é `pontos_3`. Como a contagem pode voltar a um número anterior, não use esse exemplo como garantia de nome único."}]};
+    if(e.objectVariable||e.id==="scene-variable"||e.id==="global-variable"){
+      const source=e.objectVariable?"O objeto Personagem.":first==="scene"?"A cena atual.":"O projeto inteiro.";
+      return {use:"Substitua o nome da variável pelo nome que você criou. Use o valor em um campo que aceite o tipo da variável.",examples:[basic([[first,source],["variable","Indica que você quer ler uma variável."],[last,"Nome da variável usada no exemplo."]])]};
+    }
+    const parts=[[first,e.property?"O objeto Personagem, usado como exemplo.":expressionSources[first]],[last,e.description]];
+    if(e.id==="object-x"||e.id==="object-y"){
+      const horizontal=e.id==="object-x",sign=horizontal?"+":"-";
+      return {use:horizontal?"Use para ler a posição horizontal, não para mover o objeto.":"Use para ler a posição vertical. Valores menores ficam mais acima.",examples:[basic(parts,"Se Personagem está na coordenada `100` nesse eixo, a expressão retorna `100`."),{formula:token+" "+sign+" 24",parts:[...parts,[sign,horizontal?"Soma um deslocamento para a direita.":"Subtrai um deslocamento para cima."],["24","Distância em pixels."]],text:horizontal?"Use no campo Posição X de outro objeto para colocá-lo 24 px à direita de Personagem.":"Use no campo Posição Y de um aviso para colocá-lo 24 px acima de Personagem."}]};
+    }
+    if(e.id==="text-content")return {examples:[{formula:'"Mensagem: " + '+token,parts:[["\"Mensagem: \"","Texto fixo que aparece antes do conteúdo."],["+","Junta os dois textos."],...parts],text:"Se o conteúdo for `Oi`, o resultado é `Mensagem: Oi`."}]};
+    if(e.id==="time-delta")return {examples:[{formula:"240 * time.delta",parts:[["240","Velocidade em unidades por segundo."],["*","Multiplica a velocidade pelo intervalo."],...parts],text:"O resultado é o deslocamento desta atualização. Não multiplique pelo tempo de novo se a ação já recebe velocidade."}]};
+    return {examples:[basic(parts)]};
   }
-  function expressionPage(e){const examples=expressionSamples(e).map(([formula,text],i)=>({title:i?'Outro exemplo':'Primeiro exemplo',formula,text}));const objectReference=!!(e.property||e.objectVariable);return article({...e,kicker:'Expressões · '+R.expressionCategories.find(c=>c.id===e.category).title,color:I[e.icon]?.color||'#A78BFA',sections:[{title:'Como inserir',steps:[['Abra a lupa','Toque na lupa do campo que aceita expressões.'],['Escolha o valor',e.dynamic?'Escolha o objeto e o raio, ou o som/canal correspondente ao seu projeto.':'Encontre a categoria e escolha este valor. Se o seletor pedir, escolha o objeto, a variável e a instância.'],['Complete a expressão','Use o valor diretamente ou combine com operações e outros valores.']]},{title:'Exemplos',examples},{title:'Antes de usar',bullets:[e.description,e.dynamic?'Esta referência depende de um recurso do projeto. Os nomes dos exemplos não são criados automaticamente.':objectReference?'A referência usa o objeto e a instância escolhidos. Não confunda propriedades locais com a posição do objeto.':'Confira a unidade do valor e do campo em que ele será usado.','O resultado precisa ser do tipo que o campo aceita: número, texto ou lógico.']}],related:['expressoes',e.category==='variables'?'variaveis':e.category==='camera'?'camera':objectReference?'instancias':'fluxos']});}
+  function expressionPage(e){
+    const {use,examples}=expressionExamples(e),objectReference=!!(e.property||e.objectVariable);
+    return article({...e,kicker:"Expressões · "+R.expressionCategories.find(c=>c.id===e.category).title,color:I[e.icon]?.color||"#A78BFA",sections:[
+      {title:"Como usar",paragraphs:[use||(objectReference?"Use o valor atual do objeto numa comparação ou num campo compatível. Substitua Personagem pelo nome do seu objeto.":"Use o resultado em uma comparação ou em um campo que aceite esse tipo de valor. Confira a unidade antes de fazer cálculos.")]},
+      {title:examples.length===1?"Exemplo":"Exemplos",examples}
+    ],related:["expressoes",e.category==="variables"?"variaveis":e.category==="camera"?"camera":objectReference?"instancias":"fluxos"]});
+  }
   const catalogInfo={comportamentos:['Comportamentos','Adicione funções e combine o que o objeto precisa.','behavior/property-animation','#2DD4BF'],acoes:['Ações','Escolha o que deve mudar no jogo.','script-node/action-create-object','#4ADE80'],condicoes:['Condições','Defina quando o próximo nó pode continuar.','script-node/condition-object-clicked','#38BDF8'],expressoes:['Expressões','Use valores do jogo e cálculos nos campos.','common/calculator','#A78BFA']};
   let activeCatalog='',catalogQuery='';
   function catalogItems(type){return type==='comportamentos'?R.behaviors:type==='expressoes'?R.expressions:R.nodes.filter(n=>n.kind===(type==='condicoes'?'condition':'action'));}
@@ -80,7 +144,7 @@
   function routeMeta(route){const parts=route.split('/').filter(Boolean);if(!parts.length)return ['Início'];if(parts[0]==='guia')return ['Guias',gm.get(parts[1])?.title||'Página'];if(catalogInfo[parts[0]])return ['Referência',catalogInfo[parts[0]][0]];if(parts[0]==='comportamento')return ['Comportamentos',bm.get(parts[1])?.title||'Página'];if(parts[0]==='expressao')return ['Expressões',em.get(parts[1])?.title||'Página'];if(parts[0]==='no'){const n=nm.get(parts[1]);return [n?.kind==='condition'?'Condições':'Ações',n?.title||'Nó'];}return ['Documentação'];}
   function render(){const route=routePath();if(currentRoute)positions.set(currentRoute,scrollY);currentRoute=route;activeCatalog='';const [kind,id]=route.split('/').filter(Boolean);let title='Documentação';
     if(route==='/')main.innerHTML=home();else if(kind==='guia'&&gm.has(id)){const g=gm.get(id);main.innerHTML=article(g);title=g.title;}else if(catalogInfo[kind]&&!id){main.innerHTML=catalog(kind);title=catalogInfo[kind][0];}else if(kind==='comportamento'&&bm.has(id)){main.innerHTML=behaviorPage(bm.get(id));title=bm.get(id).title;}else if(kind==='no'&&nm.has(id)){main.innerHTML=nodePage(nm.get(id));title=nm.get(id).title;}else if(kind==='expressao'&&em.has(id)){main.innerHTML=expressionPage(em.get(id));title=em.get(id).title;}else main.innerHTML=article({title:'Página não encontrada',description:'Esse endereço não corresponde a uma página desta documentação.',icon:'common/search',sections:[{title:'Encontre o assunto',paragraphs:['Use a busca ou o menu para escolher um guia.']}],related:['primeiro-projeto']});
-    document.title=title+' · Continue';const crumbs=routeMeta(route);$('#breadcrumb').innerHTML=`<a href="#/">Documentação</a>${crumbs.map(t=>chevron()+`<span>${esc(t)}</span>`).join('')}`;
+    document.title=title+' · Continue';const crumbs=routeMeta(route);$('#breadcrumb').innerHTML=`<a href="#/">Documentação</a>${route==='/'?'':crumbs.map(t=>chevron()+`<span>${esc(t)}</span>`).join('')}`;
     $('#navigation').querySelectorAll('a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
     closeNavigation();main.style.animation='none';void main.offsetHeight;main.style.animation='';document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,positions.get(route)||0);requestAnimationFrame(()=>document.documentElement.style.scrollBehavior='');main.focus({preventScroll:true});
   }
