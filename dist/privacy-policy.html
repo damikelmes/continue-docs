@@ -1,51 +1,165 @@
 <!doctype html>
-<html lang="en" data-theme="dark">
+<html lang="pt-BR" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#000000">
-  <meta name="description" content="How the Continue game editor handles account data, published games, and advertising.">
-  <title>Privacy Policy · Continue</title>
+  <meta name="description" content="Saiba como a Continue usa e protege seus dados.">
+  <title>Política de Privacidade da Continue</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./app.css">
   <style>
     body { margin: 0; background: #000; color: #f5f3f7; }
     .privacy { max-width: 44rem; margin: auto; padding: clamp(24px, 7vw, 72px) 20px; line-height: 1.65; }
+    .privacy-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 20px; }
+    .privacy-language { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .privacy-language select { min-height: 44px; padding: 6px 10px; font: inherit; color: inherit; background: #1c1a20; border: 1px solid #58515f; border-radius: 10px; }
+    .privacy :is(a, select):focus-visible { outline: 2px solid #93c5fd; outline-offset: 3px; }
     .privacy h1 { font-size: clamp(30px, 6vw, 44px); line-height: 1.12; margin: 12px 0 8px; }
-    .privacy h2 { font-size: 20px; line-height: 1.3; margin: 30px 0 8px; }
-    .privacy p, .privacy li { color: #cbc4d1; }
-    .privacy p { margin: 0 0 12px; }
-    .privacy ul { padding-inline-start: 1.35em; margin: 0 0 12px; }
-    .privacy li + li { margin-top: 8px; }
+    .privacy h2 { font-size: 20px; line-height: 1.3; margin: 26px 0 8px; }
+    .privacy p { color: #cbc4d1; margin: 0 0 12px; }
     .privacy a { color: #93c5fd; overflow-wrap: anywhere; }
+    .privacy [hidden] { display: none; }
   </style>
 </head>
 <body>
   <main class="privacy">
-    <nav aria-label="Continue website"><a href="./">Continue</a></nav>
-    <h1>Continue Privacy Policy</h1>
-    <p>This policy explains how Continue, the 2D game editor for Android, handles your information. For privacy questions or requests, email <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a>.</p>
+    <header class="privacy-header">
+      <a href="./">Continue</a>
+      <div class="privacy-language" hidden>
+        <label for="policy-language">Idioma</label>
+        <select id="policy-language">
+          <option value="pt-BR" lang="pt-BR">Português (Brasil)</option>
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="fr" lang="fr">Français</option>
+          <option value="de" lang="de">Deutsch</option>
+          <option value="it" lang="it">Italiano</option>
+        </select>
+      </div>
+    </header>
 
-    <h2>Projects and files</h2>
-    <p>Projects you edit on your device are stored locally. Continue reads images, sounds, fonts and project files you select. It does not automatically upload your local projects to the Continue store. If you publish a game, Continue uploads the game data and packaged assets, along with the title, description, version, update notes, icon and screenshots you provide.</p>
+    <article lang="pt-BR" data-language-label="Idioma">
+      <h1>Política de Privacidade da Continue</h1>
+      <h2>Projetos e arquivos</h2>
+      <p>Os projetos que você edita ficam no seu aparelho. A Continue acessa os arquivos que você escolhe importar, como imagens, sons e fontes. Seus projetos não são enviados automaticamente.</p>
+      <p>Quando você publica um jogo, a Continue envia os arquivos do jogo e as informações da publicação para a loja. Se você escolher exportar pelo GitHub, os arquivos necessários são enviados ao GitHub para gerar a versão exportada na sua conta.</p>
+      <h2>Conta e loja</h2>
+      <p>Usamos um fornecedor de autenticação e armazenamento para gerenciar seu acesso e guardar os dados online da sua conta. Seu e-mail e um identificador de conta são usados para administrar o login. Se você entrar com o Google, a Continue não recebe sua senha do Google.</p>
+      <p>Seu e-mail de login é privado. Outras pessoas podem ver seu nome de exibição, @, foto, biografia, estatísticas do perfil, jogos publicados e avaliações. Usamos suas buscas para mostrar resultados e sua atividade na loja para oferecer recursos como seguidores, notificações, contagem de jogadas e saldo de moedas, além de prevenir abusos.</p>
+      <h2>Anúncios com recompensa</h2>
+      <p>Nas versões com anúncios, você pode escolher assistir a um anúncio para ganhar moedas. O Google AdMob pode coletar e compartilhar endereço IP, identificadores do aparelho ou da conta, interações com o app ou os anúncios e dados de diagnóstico. Esses dados são usados para exibir e medir anúncios, analisar o uso e prevenir fraudes. O endereço IP também pode indicar uma localização aproximada. Saiba <a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR">como o Google usa esses dados</a>.</p>
+      <h2>Proteção e exclusão dos dados</h2>
+      <p>Usamos conexões criptografadas e restringimos o acesso aos dados privados. Mantemos os dados necessários para o funcionamento da conta enquanto ela estiver ativa. Arquivos removidos ou substituídos podem permanecer por um curto período até a limpeza. Alguns registros podem ser mantidos pelo tempo necessário para segurança, prevenção de fraudes ou cumprimento de obrigações legais.</p>
+      <p>Para solicitar a exclusão, vá a <strong>Configurações → Minha conta → Excluir conta</strong>. Você tem <strong>7 dias</strong> para cancelar o pedido. Depois desse prazo, começa a exclusão da conta e dos dados online associados. Isso não apaga projetos que estão no seu aparelho nem arquivos da sua conta do GitHub. Você também pode <a href="./delete-account.html">solicitar a exclusão pelo site</a>.</p>
+      <p>Contato sobre privacidade: <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a></p>
+    </article>
 
-    <h2>Accounts and the game store</h2>
-    <ul>
-      <li><strong>Sign-in and profile.</strong> If you sign in with Google, our authentication provider, Supabase, receives information needed to create and manage your Continue account, including your Google email address and account identifiers. Continue does not receive your Google password. Your display name, username, bio, profile photo and public profile statistics can be visible to others. Your sign-in email is not part of your public profile.</li>
-      <li><strong>Store activity.</strong> Continue sends search terms to the server to return catalogue results. We use account and activity records to support features such as following, notifications, play counts, reviews, abuse prevention and coin balances. Reviews you post and games you publish, including their images and playable files, can be accessed by other users.</li>
-      <li><strong>GitHub export.</strong> If you connect GitHub and request an Android export, Continue sends project files and build information to GitHub to run the build under your GitHub account. GitHub handles that data under its <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">privacy statement</a>. Deleting your Continue account does not remove files from your GitHub account.</li>
-    </ul>
+    <article lang="en" data-language-label="Language" hidden>
+      <h1>Continue Privacy Policy</h1>
+      <h2>Projects and files</h2>
+      <p>Projects you edit stay on your device. Continue accesses the files you choose to import, such as images, sounds and fonts. Projects are not uploaded automatically.</p>
+      <p>If you publish a game, Continue uploads its files and listing information to the store. If you export through GitHub, the files needed for the build are sent to GitHub and processed in your account.</p>
+      <h2>Account and store</h2>
+      <p>We use an authentication and storage provider to manage access and store your online account data. We use your email address and an account identifier to manage sign-in. If you sign in with Google, Continue does not receive your Google password.</p>
+      <p>Your sign-in email is private. Others can view your display name, username, photo, bio, profile statistics, published games and reviews. We use your searches to show results and your store activity to support follows, notifications, play counts and coin balances, and to prevent abuse.</p>
+      <h2>Rewarded ads</h2>
+      <p>In versions with ads, you can choose to watch an ad to earn coins. Google AdMob may collect and share IP addresses, device or account identifiers, app or ad interactions, and diagnostic data to serve and measure ads, analyze usage and prevent fraud. Your IP address can indicate approximate location. See <a href="https://policies.google.com/technologies/partner-sites?hl=en">how Google uses this data</a>.</p>
+      <h2>Data protection and deletion</h2>
+      <p>We use encrypted connections and restrict access to private data. We keep the data needed to operate your account while it is active. Removed or replaced files may remain briefly until cleanup. Some records may be kept as long as needed for security, fraud prevention or legal obligations.</p>
+      <p>To request deletion, go to <strong>Settings → My account → Delete account</strong>. You have <strong>7 days</strong> to cancel. After that, deletion of your account and associated online data begins. This does not remove projects on your device or files in your GitHub account. You can also <a href="./delete-account.html">request deletion on the website</a>.</p>
+      <p>Privacy contact: <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a></p>
+    </article>
 
-    <h2>Rewarded ads</h2>
-    <p>In versions with ads enabled, you can choose to watch an ad for Continue coins. Google AdMob may collect and share your IP address (which can indicate approximate location), app or ad interactions, crash and performance information, and device or account identifiers. Google uses these data for advertising, measurement, analytics and fraud prevention. Continue uses a reward-attempt identifier to confirm that a reward was earned. See <a href="https://policies.google.com/technologies/partner-sites">how Google uses data from partner apps</a>.</p>
+    <article lang="es" data-language-label="Idioma" hidden>
+      <h1>Política de privacidad de Continue</h1>
+      <h2>Proyectos y archivos</h2>
+      <p>Los proyectos que editas se guardan en tu dispositivo. Continue accede a los archivos que eliges importar, como imágenes, sonidos y fuentes. Tus proyectos no se suben automáticamente.</p>
+      <p>Si publicas un juego, Continue envía sus archivos y los datos de la publicación a la tienda. Si exportas con GitHub, los archivos necesarios se envían a GitHub para generar la versión exportada en tu cuenta.</p>
+      <h2>Cuenta y tienda</h2>
+      <p>Usamos un proveedor de autenticación y almacenamiento para gestionar tu acceso y guardar los datos en línea de tu cuenta. Utilizamos tu correo y un identificador de cuenta para gestionar el inicio de sesión. Si entras con Google, Continue no recibe tu contraseña de Google.</p>
+      <p>Tu correo de inicio de sesión es privado. Otras personas pueden ver tu nombre, nombre de usuario, foto, biografía, estadísticas del perfil, juegos publicados y reseñas. Usamos tus búsquedas para mostrar resultados y tu actividad en la tienda para ofrecer funciones como seguir perfiles, recibir notificaciones, contar partidas y gestionar el saldo de monedas, y para prevenir abusos.</p>
+      <h2>Anuncios con recompensa</h2>
+      <p>En las versiones con anuncios, puedes elegir ver un anuncio para ganar monedas. Google AdMob puede recopilar y compartir direcciones IP, identificadores del dispositivo o de la cuenta, interacciones con la app o los anuncios y datos de diagnóstico para mostrar y medir anuncios, analizar el uso y prevenir fraudes. La dirección IP puede indicar una ubicación aproximada. Consulta <a href="https://policies.google.com/technologies/partner-sites?hl=es">cómo usa Google estos datos</a>.</p>
+      <h2>Protección y eliminación de datos</h2>
+      <p>Usamos conexiones cifradas y restringimos el acceso a los datos privados. Conservamos los datos necesarios mientras tu cuenta esté activa. Los archivos eliminados o sustituidos pueden permanecer durante un breve periodo hasta que se complete la limpieza. Algunos registros pueden conservarse el tiempo necesario por seguridad, prevención de fraudes u obligaciones legales.</p>
+      <p>Solicita la eliminación en <strong>Ajustes → Mi cuenta → Eliminar cuenta</strong>. Tienes <strong>7 días</strong> para cancelar la solicitud. Después, comienza la eliminación de tu cuenta y de los datos en línea asociados. Esto no elimina proyectos del dispositivo ni archivos de tu cuenta de GitHub. También puedes <a href="./delete-account.html">solicitar la eliminación en el sitio web</a>.</p>
+      <p>Contacto de privacidad: <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a></p>
+    </article>
 
-    <h2>Service providers and security</h2>
-    <p>Continue uses Supabase for sign-in, the database and online file storage. Google provides sign-in and advertising; GitHub processes builds when you request an export. Continue uses encrypted network connections when sending data to these services and restricts access to non-public account data.</p>
+    <article lang="fr" data-language-label="Langue" hidden>
+      <h1>Politique de confidentialité de Continue</h1>
+      <h2>Projets et fichiers</h2>
+      <p>Les projets que vous modifiez restent sur votre appareil. Continue accède aux fichiers que vous choisissez d’importer, comme les images, les sons et les polices. Vos projets ne sont pas envoyés automatiquement.</p>
+      <p>Si vous publiez un jeu, Continue envoie ses fichiers et les informations de sa fiche à la boutique. Si vous exportez via GitHub, les fichiers nécessaires sont envoyés à GitHub pour compiler le jeu sur votre compte.</p>
+      <h2>Compte et boutique</h2>
+      <p>Nous utilisons un prestataire d’authentification et de stockage pour gérer votre accès et conserver vos données de compte en ligne. Votre adresse e-mail et un identifiant de compte servent à gérer la connexion. Si vous vous connectez avec Google, Continue ne reçoit pas votre mot de passe Google.</p>
+      <p>Votre adresse de connexion reste privée. Les autres utilisateurs peuvent voir votre nom affiché, votre identifiant public, votre photo, votre biographie, les statistiques du profil, vos jeux publiés et vos avis. Nous utilisons vos recherches pour afficher les résultats et votre activité dans la boutique pour gérer le suivi des profils, les notifications, le nombre de parties et le solde de pièces, et prévenir les abus.</p>
+      <h2>Annonces avec récompense</h2>
+      <p>Dans les versions avec publicité, vous pouvez choisir de regarder une annonce pour gagner des pièces. Google AdMob peut collecter et partager des adresses IP, des identifiants d’appareil ou de compte, des interactions avec l’app ou les annonces et des données de diagnostic pour diffuser et mesurer les annonces, analyser l’utilisation et prévenir la fraude. L’adresse IP peut indiquer une position approximative. Découvrez <a href="https://policies.google.com/technologies/partner-sites?hl=fr">comment Google utilise ces données</a>.</p>
+      <h2>Protection et suppression des données</h2>
+      <p>Nous utilisons des connexions chiffrées et limitons l’accès aux données privées. Nous conservons les données nécessaires tant que votre compte est actif. Les fichiers supprimés ou remplacés peuvent rester brièvement avant leur effacement. Certains enregistrements peuvent être conservés le temps nécessaire pour la sécurité, la prévention de la fraude ou le respect d’obligations légales.</p>
+      <p>Pour demander la suppression, ouvrez <strong>Paramètres → Mon compte → Supprimer le compte</strong>. Vous avez <strong>7 jours</strong> pour annuler. La suppression du compte et de ses données en ligne commence ensuite. Les projets locaux et les fichiers de votre compte GitHub ne sont pas supprimés. Vous pouvez aussi <a href="./delete-account.html">demander la suppression sur le site</a>.</p>
+      <p>Contact pour la confidentialité : <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a></p>
+    </article>
 
-    <h2>Retention and deletion</h2>
-    <p>We keep your account and the online data needed to provide it while your account is active. You can edit your profile and remove reviews or published games you control. Some removed or replaced files may remain briefly while scheduled cleanup runs. Records needed for security, fraud prevention or legal obligations may be retained only as needed for those purposes.</p>
-    <p>To delete your Continue account in the app, go to <strong>Settings → Delete account</strong> and confirm with Google. You can cancel within seven days by signing in and choosing <strong>Recover account</strong>. After the waiting period, deletion of your account and associated online data begins. You can also <a href="./delete-account.html">request account deletion without the app</a>. Deletion does not remove your Google account or projects saved only on your device.</p>
+    <article lang="de" data-language-label="Sprache" hidden>
+      <h1>Datenschutzerklärung von Continue</h1>
+      <h2>Projekte und Dateien</h2>
+      <p>Projekte, die du bearbeitest, bleiben auf deinem Gerät. Continue greift auf Dateien zu, die du zum Import auswählst, etwa Bilder, Sounds und Schriftarten. Deine Projekte werden nicht automatisch hochgeladen.</p>
+      <p>Wenn du ein Spiel veröffentlichst, lädt Continue seine Dateien und die Angaben zur Veröffentlichung in den Store hoch. Bei einem Export über GitHub werden die nötigen Dateien an GitHub übertragen und dort in deinem Konto verarbeitet.</p>
+      <h2>Konto und Store</h2>
+      <p>Wir nutzen einen Dienstleister für Anmeldung und Speicherung deiner Online-Kontodaten. Deine E-Mail-Adresse und eine Kontokennung dienen zur Verwaltung der Anmeldung. Wenn du dich mit Google anmeldest, erhält Continue dein Google-Passwort nicht.</p>
+      <p>Deine Anmelde-E-Mail bleibt privat. Andere Personen können deinen Anzeigenamen, Benutzernamen, dein Foto, deine Biografie, Profilstatistiken, veröffentlichte Spiele und Bewertungen sehen. Wir nutzen deine Suchanfragen für Suchergebnisse und deine Store-Aktivität für das Folgen von Profilen, Benachrichtigungen, Spielaufrufe und den Münzstand sowie zur Missbrauchsprävention.</p>
+      <h2>Werbung mit Belohnung</h2>
+      <p>In Versionen mit Werbung kannst du freiwillig eine Anzeige ansehen, um Münzen zu erhalten. Google AdMob kann IP-Adressen, Geräte- oder Kontokennungen, Interaktionen mit der App oder mit Anzeigen und Diagnosedaten erfassen und weitergeben, um Werbung anzuzeigen und zu messen, die Nutzung zu analysieren und Betrug vorzubeugen. Die IP-Adresse kann auf einen ungefähren Standort hinweisen. Erfahre, <a href="https://policies.google.com/technologies/partner-sites?hl=de">wie Google diese Daten verwendet</a>.</p>
+      <h2>Schutz und Löschung von Daten</h2>
+      <p>Wir nutzen verschlüsselte Verbindungen und beschränken den Zugriff auf private Daten. Erforderliche Daten bleiben gespeichert, solange dein Konto aktiv ist. Entfernte oder ersetzte Dateien können bis zur Bereinigung kurzzeitig gespeichert bleiben. Einige Daten können so lange aufbewahrt werden, wie es für Sicherheit, Betrugsprävention oder gesetzliche Pflichten nötig ist.</p>
+      <p>Unter <strong>Einstellungen → Mein Konto → Konto löschen</strong> kannst du die Löschung beantragen. Du kannst den Antrag innerhalb von <strong>7 Tagen</strong> zurücknehmen. Danach beginnt die Löschung des Kontos und der zugehörigen Online-Daten. Lokale Projekte und Dateien in deinem GitHub-Konto werden nicht gelöscht. Du kannst die <a href="./delete-account.html">Löschung auch auf der Website beantragen</a>.</p>
+      <p>Datenschutzkontakt: <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a></p>
+    </article>
+
+    <article lang="it" data-language-label="Lingua" hidden>
+      <h1>Informativa sulla privacy di Continue</h1>
+      <h2>Progetti e file</h2>
+      <p>I progetti che modifichi restano sul tuo dispositivo. Continue accede ai file che scegli di importare, come immagini, suoni e caratteri. I tuoi progetti non vengono caricati automaticamente.</p>
+      <p>Se pubblichi un gioco, Continue carica i suoi file e i dati della scheda nello store. Se esporti tramite GitHub, i file necessari vengono inviati a GitHub per creare la versione esportata nel tuo account.</p>
+      <h2>Account e store</h2>
+      <p>Usiamo un fornitore di autenticazione e archiviazione per gestire l’accesso e conservare i dati online del tuo account. Usiamo la tua email e un identificativo dell’account per gestire l’accesso. Se accedi con Google, Continue non riceve la tua password di Google.</p>
+      <p>La tua email di accesso resta privata. Altri utenti possono vedere il tuo nome, nome utente, foto, biografia, statistiche del profilo, giochi pubblicati e recensioni. Usiamo le ricerche per mostrare risultati e l’attività nello store per gestire i profili seguiti, le notifiche, il numero di partite e il saldo delle monete e per prevenire abusi.</p>
+      <h2>Annunci con premio</h2>
+      <p>Nelle versioni con pubblicità puoi scegliere di guardare un annuncio per ottenere monete. Google AdMob può raccogliere e condividere indirizzi IP, identificativi del dispositivo o dell’account, interazioni con l’app o gli annunci e dati diagnostici per mostrare e misurare gli annunci, analizzare l’utilizzo e prevenire frodi. L’indirizzo IP può indicare una posizione approssimativa. Scopri <a href="https://policies.google.com/technologies/partner-sites?hl=it">come Google usa questi dati</a>.</p>
+      <h2>Protezione ed eliminazione dei dati</h2>
+      <p>Usiamo connessioni crittografate e limitiamo l’accesso ai dati privati. Conserviamo i dati necessari finché il tuo account è attivo. I file rimossi o sostituiti possono restare per poco tempo prima di essere cancellati. Alcuni dati possono essere conservati per il tempo necessario per sicurezza, prevenzione delle frodi o obblighi di legge.</p>
+      <p>Richiedi l’eliminazione da <strong>Impostazioni → Il mio account → Elimina account</strong>. Hai <strong>7 giorni</strong> per annullare la richiesta. Dopo quel termine inizia l’eliminazione dell’account e dei dati online associati. I progetti locali e i file del tuo account GitHub non vengono eliminati. Puoi anche <a href="./delete-account.html">richiedere l’eliminazione sul sito</a>.</p>
+      <p>Contatto per la privacy: <a href="mailto:continuesuporte@gmail.com">continuesuporte@gmail.com</a></p>
+    </article>
   </main>
+  <script>
+    (() => {
+      const select = document.getElementById('policy-language');
+      const picker = select.parentElement;
+      const label = picker.querySelector('label');
+      const policies = Array.from(document.querySelectorAll('article[data-language-label]'));
+      const show = (requested) => {
+        const policy = policies.find((candidate) => candidate.lang === requested) ?? policies[0];
+        for (const candidate of policies) candidate.hidden = candidate !== policy;
+        document.documentElement.lang = policy.lang;
+        document.title = policy.querySelector('h1').textContent;
+        label.textContent = policy.dataset.languageLabel;
+        select.value = policy.lang;
+      };
+      show(new URL(window.location.href).searchParams.get('lang'));
+      picker.hidden = false;
+      select.addEventListener('change', () => {
+        show(select.value);
+        const url = new URL(window.location.href);
+        url.searchParams.set('lang', select.value);
+        if (url.protocol === 'file:') return;
+        window.history.replaceState(null, '', url);
+      });
+    })();
+  </script>
 </body>
 </html>
