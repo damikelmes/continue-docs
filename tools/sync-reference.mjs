@@ -30,7 +30,7 @@ icons['behavior/light-blocker']={viewport:24,color:'#94A3B8',strokes:[{d:'M5 0h1
 for(const n of nodes){n.icon=allIcons['script-node/'+n.id]?'script-node/'+n.id:n.icon;keep(n.icon);}
 for(const item of [...categories,...behaviors,...expressions,...expressionCategories])keep(item.icon);
 const sourceRoot=path.join(root,'dist');
-for(const file of ['guides.js','behaviors.js','examples.js','app.js','index.html']){const body=fs.readFileSync(path.join(sourceRoot,file),'utf8');for(const m of body.matchAll(/["']([a-z][a-z0-9-]+\/[a-z0-9/-]+)["']/g))if(m[1]!=='font/woff2')keep(m[1]);}
+for(const file of ['guides.js','behaviors.js','examples.js','node-pages.js','app.js','index.html']){const body=fs.readFileSync(path.join(sourceRoot,file),'utf8');for(const m of body.matchAll(/["']([a-z][a-z0-9-]+\/[a-z0-9/-]+)["']/g))if(m[1]!=='font/woff2')keep(m[1]);}
 for(const key of ['app-page/brand','common/search','common/chevron','common/arrow-right','common/close','common/check','common/menu','common/link','common/flow','common/object','common/calculator','common/sound','app-page/settings','theme/dark','theme/light','theme/rose','theme/gray','theme/midnight','instance/all','app-page/documentation'])keep(key);
 // Website-only navigation glyphs, not replacements for engine artwork.
 const navigation={

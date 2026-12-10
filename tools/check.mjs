@@ -9,7 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'dist');
 const read=name=>fs.readFileSync(path.join(dist,name),'utf8');
 const context={window:{}};
-for(const name of ['reference','icons','guides','behaviors','examples']){
+for(const name of ['reference','icons','guides','behaviors','examples','node-pages']){
   const source=read(name+'.js');
   new vm.Script(source,{filename:name+'.js'}).runInNewContext(context,{timeout:2000});
 }
@@ -76,7 +76,7 @@ for(const axis of ['column','row']){
   assert.ok(page.includes('terreno.tilemap.'+axis+'(touch.x, touch.y)'),'Fórmula de toque ausente: '+axis);
   assert.ok(page.includes('terreno.tilemap.'+axis+'(personagem.x, personagem.y)'),'Fórmula de posição ausente: '+axis);
 }
-for(const file of ['index.html','app.js','guides.js','behaviors.js','examples.js']){
+for(const file of ['index.html','app.js','guides.js','behaviors.js','examples.js','node-pages.js']){
   const body=read(file);
   assert.ok(!/C:\\Users|Downloads[\\/]|expo\s+go|react\s+native|ui-icons\.json|runtime-shared/i.test(body),'Detalhe interno indevido no arquivo público: '+file);
   for(const m of body.matchAll(/["']#(\/[^"']*)["']/g))assert.ok(routes.has(m[1]),'Link desconhecido: '+m[1]);
