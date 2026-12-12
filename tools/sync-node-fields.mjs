@@ -184,7 +184,7 @@ const descriptions={
 const conditional={
  'cameraTracking:smooth':'Aparece com o acompanhamento Suave.',
  'cameraTracking:spring':'Aparece com o acompanhamento Mola.',
- 'cameraTracking:fixed-speed':'Aparece com o acompanhamento Velocidade constante.',
+ 'cameraTracking:constant-speed':'Aparece com o acompanhamento Velocidade constante.',
  'flipAnimation:animated':'Aparece ao escolher uma inversão animada.',
  'zoomAnimation:animated':'Aparece ao escolher uma animação para o zoom.',
  'sceneTransition:dither':'Aparece ao escolher a transição Dither.',
@@ -246,5 +246,48 @@ const fields=Object.fromEntries(ctx.window.CONTINUE_REFERENCE.nodes.map(node=>[
    return [label(caption),hint||byLabel[label(caption)]||'Configure esta opção de acordo com o que o nó deve fazer.',conditional[when]||''];
  })
 ]));
+const resourceDependentFields={
+  "action-center-camera-on-object": [
+    [
+      "Velocidade X",
+      "Velocidade horizontal em pixels por segundo.",
+      "Aparece com o acompanhamento Velocidade constante."
+    ],
+    [
+      "Velocidade Y",
+      "Velocidade vertical em pixels por segundo.",
+      "Aparece com o acompanhamento Velocidade constante."
+    ]
+  ],
+  "action-tilemap-place-cell": [
+    [
+      "Origem do bloco",
+      "Escolha um bloco individual ou um tileset da paleta do mapa.",
+      ""
+    ],
+    [
+      "ID do bloco",
+      "Informe o identificador do bloco dentro do tileset selecionado.",
+      "Aparece ao escolher um tileset como origem."
+    ]
+  ],
+  "condition-tilemap-cell-is": [
+    [
+      "Origem do bloco",
+      "Escolha um bloco individual ou um tileset da paleta do mapa.",
+      ""
+    ],
+    [
+      "ID do bloco",
+      "Informe o identificador do bloco dentro do tileset selecionado.",
+      "Aparece ao escolher um tileset como origem."
+    ]
+  ]
+};
+for(const [id,rows] of Object.entries(resourceDependentFields)){
+ const labels=new Set(fields[id].map(([title])=>title));
+ fields[id].push(...rows.filter(([title])=>!labels.has(title)));
+}
+
 fs.writeFileSync('dist/node-fields.js','// Campos conferidos nos cartões da Continue.\nwindow.CONTINUE_NODE_CARD_FIELDS = '+JSON.stringify(fields)+';\n');
 console.log(JSON.stringify({nodes:Object.keys(fields).length,fields:Object.values(fields).flat().length}));

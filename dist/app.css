@@ -378,7 +378,6 @@ a:after{content:none}
 .position-fields div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}
 .position-fields dt{font-size:14px;font-weight:650}
 .position-fields dd{font-size:14px;color:var(--sub);margin:0}
-.position-example .mini-flow{margin:8px 0 12px}
 .position-extra summary{cursor:pointer;color:var(--text);font-weight:600}
 .position-extra p{margin:8px 0 0;color:var(--sub)}
 @media(max-width:580px){.position-fields div{grid-template-columns:1fr;gap:2px}}
@@ -389,11 +388,7 @@ a:after{content:none}
 .article section{margin:26px 0 0}
 .article section h2{font-size:21px;margin-bottom:12px}
 .article section p{margin-top:0}
-.article:has(.position-fields) .position-example{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--field)}
-.article:has(.position-fields) .position-example h3{font-size:16px}
-.article:has(.position-fields) .position-example p{font-size:15px}
 .article:has(.position-fields) .position-extra p{margin-top:8px}
-@media(max-width:580px){.article:has(.position-fields) .position-example{padding:13px 14px}}
 
 .position-fields .position-extra{margin-top:6px}
 .article .position-field-options{margin:8px 0 0;padding-left:18px}
@@ -584,3 +579,25 @@ a:after{content:none}
   .settings-language select{min-height:44px;font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.theme-dialog{transition:none}}
+
+.worked-flow{align-items:flex-start}
+.worked-flow>.icon{margin-top:13px}
+.worked-node{
+  min-width:0;
+  max-width:100%;
+  overflow:hidden;
+  border:1px solid var(--line);
+  border-radius:10px;
+  background:var(--bg);
+}
+.worked-node .flow-step{border-radius:0;background:var(--card)}
+.worked-node .flow-step:is(a):hover{background:var(--hover)}
+.worked-node dl{display:grid;gap:5px;margin:0;padding:8px 12px;font-size:13px;line-height:1.4}
+.worked-node dl>div{display:flex;flex-wrap:wrap;gap:2px 13px;justify-content:space-between}
+.worked-node dt{color:var(--muted)}
+.worked-node dd{font-weight:650;margin:0;overflow-wrap:anywhere}
+.worked-node code{font-weight:500}
+@media(max-width:540px){
+  .worked-flow{flex-direction:column;align-items:stretch}
+  .worked-flow>.icon{margin:0 0 0 14px;transform:rotate(90deg)}
+}

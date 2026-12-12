@@ -21,7 +21,6 @@
   function guideLink(id){const g=gm.get(id);return g?row(g.title,g.description,g.icon,g.color,'/guia/'+g.id):'';}
   function row(title,description,key,color,route,meta=''){return `<a class="row-link" href="${href(route)}">${iconBadge(key,color,'row-icon')}<span class="row-copy"><span class="row-title">${esc(title)}</span>${description?`<span class="row-hint">${esc(description)}</span>`:''}</span>${meta?`<span class="row-meta">${esc(meta)}</span>`:''}${chevron()}</a>`;}
   function nodeCard(id,showField=false){const n=nm.get(id);if(!n)return '';return `<a class="node-card" href="${href('/no/'+id)}" style="display:block"><div class="node-kind">${icon('common/chevron','', 'caret')}${n.kind==='condition'?'CONDIÇÃO':'AÇÃO'}</div><div class="node-content">${icon(n.icon,n.color)}<div><div class="node-title">${esc(n.title)}</div><div class="node-desc">${n.kind==='condition'?'Executa o próximo nó':'Uma mudança no jogo'}</div></div></div>${showField?`<div class="node-field">${icon('common/object','#A78BFA')}<span><small>OBJETOS</small>Personagem</span>${chevron()}</div>`:''}</a>`;}
-  function flow(ids){return `<div class="mini-flow">${ids.filter(id=>nm.has(id)).map((id,i)=>{const n=nm.get(id);return `${i?icon('common/arrow-right'):''}<a class="flow-step" href="${href('/no/'+id)}">${icon(n.icon,n.color)}${esc(n.title)}</a>`;}).join('')}</div>`;}
   function navigation(){const groups=[['COMEÇAR',['primeiro-projeto','editor','fluxos','expressoes','testar']],['ENTENDA O JOGO',['objetos-instancias','cenas','scripts','comportamentos','propriedades-visuais','camadas','camera','variaveis','recursos','mapa-de-blocos','salvamento']]];
     const navGuides=ids=>ids.map(id=>{const g=gm.get(id);return `<a class="nav-link" href="${href('/guia/'+id)}">${icon(g.icon)}<span>${esc(g.title)}</span></a>`;}).join('');
     $('#navigation').innerHTML=groups.map(([label,ids])=>`<div class="nav-heading">${label}</div>${navGuides(ids)}`).join('')+`<div class="nav-heading">REFERÊNCIA</div>${[['comportamentos','Comportamentos','behavior/property-animation'],['acoes','Ações','script-node/action-create-object'],['condicoes','Condições','script-node/condition-object-clicked'],['expressoes','Expressões','common/calculator']].map(([id,label,key])=>`<a class="nav-link" href="${href('/'+id)}">${icon(key)}<span>${label}</span>${chevron()}</a>`).join('')}<div class="nav-heading">PROJETOS E JOGOS</div>${navGuides(['projeto-editavel','exportar','loja','conta'])}`;
@@ -42,14 +41,41 @@
     <div class="group-list">${['editor','objetos-instancias','scripts','fluxos','expressoes'].map(guideLink).join('')}</div>
   </nav>`;}
   function definitions(items){return `<div class="definition-list">${items.map(([title,description,key='common/object',color=''])=>`<div class="definition-item"><h3>${iconBadge(key,color,'heading-icon')}<span>${esc(title)}</span></h3><p>${rich(description)}</p></div>`).join('')}</div>`;}
-  function section(s){return `<section id="${esc(s.id||slug(s.title))}"><h2>${esc(s.title)}</h2>${(s.paragraphs||[]).map(p=>`<p>${rich(p)}</p>`).join('')}${s.steps?`<ol class="step-list">${s.steps.map(([title,p])=>`<li><h3>${esc(title)}</h3><p>${rich(p)}</p></li>`).join('')}</ol>`:''}${s.items?definitions(s.items):''}${s.bullets?`<ul>${s.bullets.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>`:''}${s.example?example(s.example):''}${s.examples?(referenceExamples(s.examples)):''}${s.flow?flow(s.flow):''}${s.note?`<aside class="callout">${icon('common/check')}<p>${rich(s.note)}</p></aside>`:''}${s.content||''}</section>`;}
+  function section(s){return `<section id="${esc(s.id||slug(s.title))}"><h2>${esc(s.title)}</h2>${(s.paragraphs||[]).map(p=>`<p>${rich(p)}</p>`).join('')}${s.steps?`<ol class="step-list">${s.steps.map(([title,p])=>`<li><h3>${esc(title)}</h3><p>${rich(p)}</p></li>`).join('')}</ol>`:''}${s.items?definitions(s.items):''}${s.bullets?`<ul>${s.bullets.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>`:''}${s.example?example(s.example):''}${s.examples?(referenceExamples(s.examples)):''}${s.flow?workedFlow({flow:s.flow}):''}${s.note?`<aside class="callout">${icon('common/check')}<p>${rich(s.note)}</p></aside>`:''}${s.content||''}</section>`;}
   function referenceExamples(items){
     if(!items.length)return '';
     return example(items[0])+(items.length>1?`<details class="extra-examples"><summary>Mais exemplos</summary>${items.slice(1).map(example).join('')}</details>`:'');
   }
-  function example(e){return `<div class="example-box">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.flow?flow(e.flow):''}${e.formula?`<code class="formula">${esc(e.formula)}</code>`:''}${e.parts?.length?`<dl class="example-parts">${e.parts.map(([part,meaning])=>`<div><dt><code>${esc(part)}</code></dt><dd>${rich(meaning)}</dd></div>`).join('')}</dl>`:''}${e.text?`<p>${rich(e.text)}</p>`:''}</div>`;}
+  function workedFlow(e){
+    const current=e.flow.at(-1);
+    const cards=e.flow.filter(id=>nm.has(id)).map(id=>{
+      const node=nm.get(id);
+      const fields=(e.settings||[]).filter(field=>(field.length===3?field[0]:current)===id).map(field=>{
+        const [label,value]=field.slice(-2);
+        const display=Array.isArray(value)||typeof value==='number'?'<code>'+esc(Array.isArray(value)?value[0]:value)+'</code>':esc(value);
+        return `<div><dt>${esc(label)}</dt><dd>${display}</dd></div>`;
+      }).join('');
+      return `<div class="worked-node"><a class="flow-step" href="${href('/no/'+id)}">${icon(node.icon,node.color)}${esc(node.title)}</a>${fields?'<dl>'+fields+'</dl>':''}</div>`;
+    });
+    if(e.noCondition)cards.unshift('<div class="worked-node"><span class="flow-step">Fluxo sem condição</span></div>');
+    return '<div class="mini-flow worked-flow">'+cards.join(icon('common/arrow-right'))+'</div>';
+  }
+  function example(e){return `<div class="example-box">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.intro?`<p>${rich(e.intro)}</p>`:''}${e.flow?workedFlow(e):''}${e.formula?`<code class="formula">${esc(e.formula)}</code>`:''}${e.parts?.length?`<dl class="example-parts">${e.parts.map(([part,meaning])=>`<div><dt><code>${esc(part)}</code></dt><dd>${rich(meaning)}</dd></div>`).join('')}</dl>`:''}${e.text?`<p>${rich(e.text)}</p>`:''}${e.resultHtml||''}</div>`;}
   function article(page){return `<div class="article-layout" style="--page-accent:${esc(page.color||'#A78BFA')}"><article class="article"><header class="article-header"><div class="article-kicker">${page.tag?`<span class="article-tag">${esc(page.tag)}</span>`:''}<span>${esc(page.kicker||page.group||'Guia de uso')}</span></div><div class="article-title">${iconBadge(page.icon,page.color,'title-icon')}<h1>${esc(page.title)}</h1><button class="icon-button copy-link" data-copy-link aria-label="Copiar link desta página" title="Copiar link">${icon('common/link')}</button></div><p class="lead">${rich(page.description)}</p></header>${page.platform?`<div class="platform-note">${esc(page.platform)}</div>`:''}${page.sections.map(section).join('')}${page.related?.length?`<section class="related"><h2>Continue por aqui</h2><div class="group-list">${page.related.map(guideLink).join('')}</div></section>`:''}</article></div>`;}
-  function behaviorPage(b){const d=B[b.id];return article({...b,tag:'Comportamento',kicker:behaviorGroupTitles[b.category],description:b.id==='light-blocker'?'Bloqueia luz e projeta sombras com o contorno escolhido.':b.description,sections:[{title:'Como funciona',paragraphs:[d.intro]},{title:'Campos',items:d.fields},{title:'Exemplo',example:{text:d.example}},{title:'Regras',bullets:d.rules}],related:d.related});}
+  function behaviorPage(b){
+    const d=B[b.id];
+    const usedBy={
+      text:'action-set-text',tilemap:'action-tilemap-remove-cell',
+      'particle-emitter':'action-burst-particles','gravity-body':'action-jump-object',
+      collision:'condition-collision-started',raycast:'condition-raycast-started'
+    }[b.id];
+    const demos=scenariosByNode.get(usedBy)||[];
+    return article({...b,tag:'Comportamento',kicker:behaviorGroupTitles[b.category],description:b.id==='light-blocker'?'Bloqueia luz e projeta sombras com o contorno escolhido.':b.description,sections:[
+      {title:'Como funciona',paragraphs:[d.intro]},{title:'Campos',items:d.fields},
+      {title:'Exemplo',examples:[{text:d.example},...demos]},
+      {title:'Regras',bullets:d.rules}
+    ],related:d.related});
+  }
   const objectNode=n=>['objects','movement','appearance','animation','collision','raycast','particles','behaviors','text','tilemap'].includes(n.category)||(n.category==='touch'&&!n.id.startsWith('condition-screen-'))||['action-center-camera-on-object','condition-object-in-camera','condition-object-entered-camera','condition-object-exited-camera'].includes(n.id);
   function positionXPage(n, category) {
     const how = `<ul class="position-operations">
@@ -83,35 +109,39 @@
       <div><dt>Operação</dt><dd>${rich("**Definir como** troca a coordenada. **Somar**, **Subtrair**, **Multiplicar** e **Dividir** usam o X atual. Dividir por zero mantém o X atual.")}</dd></div>
       <div><dt>Posição X</dt><dd>${rich("Informe um número ou uma expressão. A lupa abre a busca de expressões. O valor funciona como coordenada em **Definir como**, deslocamento em **Somar** ou **Subtrair** e fator em **Multiplicar** ou **Dividir**.")}</dd></div>
     </dl>`;
-    const demo = `<div class="example-box position-example">
-      <h3>Colocar o Personagem em X = 120</h3>
-      ${flow(['condition-scene-started', n.id])}
-      <ul class="position-operations">
-        <li>Repetição <strong>Uma única vez</strong></li>
-        <li>Objetos <strong>Personagem</strong></li>
-        <li>Instâncias <strong>Todas as instâncias</strong></li>
-        <li>Operação <strong>Definir como</strong></li>
-        <li>Posição X <code>120</code></li>
-      </ul>
-      <p>${rich("Quando a cena começa, o Personagem vai para **X = 120**. A altura (Y) permanece igual.")}</p>
-    </div>
-    <details class="position-extra">
-      <summary>Manter um marcador perto da borda da câmera</summary>
-      <p>No script da cena, coloque a ação em um fluxo sem condição e use <strong>Repetição → Sempre</strong>. Em <strong>Objetos</strong>, escolha <strong>Marcador</strong>. Em <strong>Posição X</strong>, use <strong>Definir como</strong> com <code>camera.left + 24</code>.</p>
-      <p>O Marcador fica 24 px à direita da borda esquerda da câmera, mesmo com a câmera se movendo. A ação só ajusta X. Para um placar fixo na tela, use uma <a class="inline-link" href="#/guia/camadas">camada fixa na tela</a>.</p>
-    </details>
-    <details class="position-extra">
-      <summary>Posicionar um Aviso ao lado do Personagem</summary>
-      <p>Depois de <strong>Cena começou</strong>, selecione <strong>Aviso</strong>. Em <strong>Posição X</strong>, use <strong>Definir como</strong> com <code>personagem.right + 24</code>. Se a borda direita do Personagem estiver em <code>X = 100</code>, o Aviso começa em <code>X = 124</code>. Use o nome do seu objeto na expressão.</p>
-      <p>Se quiser que o Aviso acompanhe o Personagem na horizontal, coloque a ação em um fluxo sem condição e use <strong>Repetição → Sempre</strong>.</p>
-    </details>`;
+    const settings = (object, repeat, value) => [
+      ['Repetição', repeat], ['Objetos', object], ['Instâncias', 'Todas as instâncias'],
+      ['Operação', 'Definir como'], ['Posição X', value]
+    ];
+    const atStart = ['condition-scene-started', n.id];
+    const examples = [
+      {
+        title: 'Colocar o Personagem em X = 120',
+        flow: atStart,
+        settings: settings('Personagem', 'Uma única vez', 120),
+        text: 'Quando a cena começa, o Personagem vai para **X = 120**. A altura (Y) permanece igual.'
+      },
+      {
+        title: 'Manter um marcador perto da borda da câmera',
+        flow: [n.id], noCondition: true,
+        settings: settings('Marcador', 'Sempre', ['camera.left + 24']),
+        resultHtml: `<p>O Marcador fica 24 px à direita da borda esquerda da câmera, mesmo com a câmera se movendo. A ação só ajusta X. Para um placar fixo na tela, use uma <a class="inline-link" href="#/guia/camadas">camada fixa na tela</a>.</p>`
+      },
+      {
+        title: 'Posicionar um Aviso ao lado do Personagem',
+        flow: atStart,
+        settings: settings('Aviso', 'Uma única vez', ['personagem.right + 24']),
+        resultHtml: `<p>Se a borda direita do Personagem estiver em <code>X = 100</code>, o Aviso começa em <code>X = 124</code>. Use o nome do seu objeto na expressão.</p>
+          <p>Se quiser que o Aviso acompanhe o Personagem na horizontal, coloque a ação em um fluxo sem condição e use <strong>Repetição → Sempre</strong>.</p>`
+      }
+    ];
     return article({
       ...n, tag: 'Ação', kicker: category.title,
       description: 'Muda a coordenada horizontal de um objeto, em pixels. O eixo Y permanece igual.',
       sections: [
         {title: 'Como funciona', content: how},
         {title: 'Campos', content: fields},
-        {title: 'Exemplo', content: demo}
+        {title: 'Exemplo', examples}
       ],
       related: ['fluxos', 'expressoes']
     });
@@ -133,6 +163,17 @@
     };
   }
 
+  const scenariosByNode=new Map();
+  for(const {pages,steps,...example} of window.CONTINUE_NODE_SCENARIOS||[]){
+    const flow=steps.map(([id])=>id);
+    const settings=steps.flatMap(([id,fields])=>Object.entries(fields).map(([name,value])=>[id,name,value]));
+    const demo={...example,flow,settings};
+    for(const id of pages){
+      if(!scenariosByNode.has(id))scenariosByNode.set(id,[]);
+      scenariosByNode.get(id).push(demo);
+    }
+  }
+
   function nodePage(n){const category=R.categories.find(c=>c.id===n.category),condition=n.kind==='condition';let fields=[];
     if(n.id==='action-set-object-x')return positionXPage(n,category);
     if(objectNode(n))fields=[n.category==='tilemap'?['Mapa','Escolha o objeto que tem o Mapa de blocos que deseja usar.','behavior/tilemap','#34D399']:['Objetos','Escolha o modelo de objeto que participa da regra. Nos campos com seleção múltipla, você pode escolher vários.','common/object','#A78BFA'],[condition?'Verificação':'Instâncias',condition?'Escolha quais instâncias devem atender à regra. Qualquer instância e Todas as instâncias têm resultados diferentes.':'Escolha quais instâncias recebem a mudança. Os filtros permitem usar números e expressões.','instance/all','#38BDF8']];
@@ -143,6 +184,26 @@
     if(n.category==='keyboard')fields.push(['Tecla','Abra o seletor para escolher a tecla ou combinação. Confira os campos de tempo quando a condição os pedir.','script-node/condition-key-pressed','#60A5FA']);
     if(n.category==='variables')fields.push(['Variável','Escolha a origem e configure a variável ou a coleção de acordo com os campos do nó.','expression/scene-variable','#60A5FA']);
     fields.push(...window.CONTINUE_NODE_FIELD_GROUPS.filter(([ids])=>ids.includes(n.id)).flatMap(([,items])=>items));
+    const detailed=window.CONTINUE_WORKED_REFERENCES[n.id];
+    const described=scenariosByNode.get(n.id)||[];
+    const worked=detailed||described.length?{
+      ...detailed,
+      examples:[...(detailed?.examples||[]),...described,...(window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]||[])]
+    }:null;
+    if(worked){
+      const guide={tilemap:'mapa-de-blocos',saving:'salvamento',camera:'camera',layers:'camadas'}[n.category];
+      const first=worked.examples[0];
+      const how=worked.how||(first.intro?[first.intro]:[condition
+        ?'Coloque esta condição acima dos nós que dependem dela. Os próximos nós continuam quando a verificação for atendida.'
+        :'Coloque a ação abaixo da condição que deve dispará-la. Confira a opção Repetição para controlar quantas vezes ela roda.']);
+      const examples=!worked.how&&first.intro?[{...first,intro:''},...worked.examples.slice(1)]:worked.examples;
+      const operations=worked.calculations?.map(([label,value,result])=>`<li><strong>${esc(label)}</strong> <code>${esc(value)}</code> → <code>${esc(result)}</code></li>`).join('');
+      return article({...n,tag:condition?'Condição':'Ação',kicker:category.title,platform:n.category==='window'?'Recurso específico de Windows. A exportação para Windows ainda não está disponível nesta versão.':'',sections:[
+        {title:'Como funciona',paragraphs:how,content:operations?'<ul class="position-operations">'+operations+'</ul>':''},
+        {title:'Campos',...nodeFields(n,[...fields,...Object.entries(worked.fields||{})])},
+        {title:'Exemplo',examples}
+      ],related:[guide||'fluxos',objectNode(n)?'instancias':'scripts','expressoes']});
+    }
     const custom=window.CONTINUE_NODE_EXAMPLES[n.id];
     const linked=custom?.[2]&&nm.has(custom[2])?custom[2]:null;
     const continuous=['action-move-object-x','action-move-object-y','action-move-object-angle','action-follow-object','action-orbit-object'].includes(n.id);

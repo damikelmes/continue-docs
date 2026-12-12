@@ -10,7 +10,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'dist');
 const read=name=>fs.readFileSync(path.join(dist,name),'utf8');
 const context={window:{}};
-for(const name of ['reference','icons','guides','behaviors','examples','node-fields']){
+for(const name of ['reference','icons','guides','behaviors','examples','node-scenarios','node-fields']){
   const source=read(name+'.js');
   new vm.Script(source,{filename:name+'.js'}).runInNewContext(context,{timeout:2000});
 }
@@ -78,6 +78,35 @@ const smoke={...context,document,location:{hash:''},scrollY:0,requestAnimationFr
 smoke.window={...context.window,addEventListener:(type,fn)=>callbacks[type]=fn,scrollTo(){}};
 new vm.Script(read('app.js'),{filename:'app.js'}).runInNewContext(smoke,{timeout:3000});
 for(const route of routes){smoke.location.hash='#'+route;callbacks.hashchange();const page=element('#main').innerHTML;assert.ok(page.includes('<h1>'),'Rota sem título: '+route);assert.ok(!/undefined|\[object Object\]|Página não encontrada|Não foi possível abrir/.test(page),'Rota incompleta: '+route);for(const m of page.matchAll(/href="#(\/[^"<>]*)"/g))assert.ok(routes.has(m[1]),'Link renderizado desconhecido: '+m[1]);}
+smoke.location.hash='#/no/action-set-object-x';
+callbacks.hashchange();
+const positionX=element('#main').innerHTML;
+assert.equal([...positionX.matchAll(/mini-flow worked-flow/g)].length,3);
+assert.ok(positionX.includes('Mais exemplos')&&positionX.includes('camera.left + 24')&&positionX.includes('personagem.right + 24'));
+for(const [id,reference] of Object.entries(context.window.CONTINUE_WORKED_REFERENCES)){
+  assert.ok(reference.examples.length>=2,'Faltam exemplos detalhados: '+id);
+  for(const demo of reference.examples){
+    assert.equal(demo.flow.at(-1),id);
+    for(const [first,second,value] of demo.settings){
+      const [node,field]=value===undefined?[id,first]:[first,second];
+      assert.ok(demo.flow.includes(node));
+      assert.ok(cardFields[node].some(([name])=>name===field),'Campo de exemplo não existe: '+node+' / '+field);
+    }
+  }
+  smoke.location.hash='#/no/'+id;
+  callbacks.hashchange();
+  const page=element('#main').innerHTML;
+  assert.ok([...page.matchAll(/mini-flow worked-flow/g)].length>=reference.examples.length);
+  assert.ok(page.includes('Mais exemplos'));
+}
+for(const {pages,steps} of context.window.CONTINUE_NODE_SCENARIOS){
+  const flow=steps.map(([id])=>id);
+  for(const id of pages)assert.ok(flow.includes(id)&&nodeIds.has(id),'Fluxo não inclui o nó documentado: '+id);
+  for(const [id,samples] of steps){
+    assert.ok(nodeIds.has(id),'Nó de exemplo desconhecido: '+id);
+    for(const key of Object.keys(samples))assert.ok(cardFields[id].some(([field])=>field===key),'Campo de exemplo não existe: '+id+' / '+key);
+  }
+}
 for(const id of featureGuides)assert.ok(element('#navigation').innerHTML.includes('#/guia/'+id),'Guia fora do menu: '+id);
 smoke.location.hash='#/expressoes';callbacks.hashchange();
 assert.match(element('#main').innerHTML,/<aside class="callout"><svg[^>]*>.*?<\/svg><div><h3>Valores do seu projeto<\/h3>/s);

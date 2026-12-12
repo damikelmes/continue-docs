@@ -128,3 +128,415 @@ window.CONTINUE_NODE_FIELD_EXAMPLES = {
   'condition-value-loaded': [{title:'Atualizar a pontuação exibida',text:'Use Principal e Recorde. Quando disparar, atualize o texto com o valor que já foi colocado na variável.'}],
   'condition-save-failed': [{title:'Avisar que a operação falhou',text:'Esta condição não pede um nome de salvamento. Use-a para mostrar um aviso se uma operação falhar, por exemplo por tipo incompatível em Carregar valor.'}]
 };
+
+window.CONTINUE_WORKED_REFERENCES = {
+"action-set-object-y": {
+  "how": [
+    "A posição Y aumenta para baixo. Em **Definir como**, o valor indica o destino. Em **Somar** ou **Subtrair**, ele indica a distância do deslocamento."
+  ],
+  "calculations": [
+    [
+      "Definir como",
+      "120",
+      "Y = 120"
+    ],
+    [
+      "Somar",
+      "24",
+      "Y: 100 → 124"
+    ],
+    [
+      "Subtrair",
+      "24",
+      "Y: 100 → 76"
+    ],
+    [
+      "Multiplicar",
+      "2",
+      "Y: 100 → 200"
+    ],
+    [
+      "Dividir",
+      "2",
+      "Y: 100 → 50"
+    ]
+  ],
+  "fields": {
+    "Operação": "Definir como troca a coordenada. Somar, Subtrair, Multiplicar e Dividir usam o Y atual. Dividir por zero mantém o valor atual.",
+    "Posição Y": "Informe um número ou uma expressão. A ação ajusta a coordenada vertical em pixels e mantém X."
+  },
+  "examples": [
+    {
+      "title": "Colocar o Personagem em Y = 120",
+      "flow": [
+        "condition-scene-started",
+        "action-set-object-y"
+      ],
+      "settings": [
+        [
+          "Repetição",
+          "Uma única vez"
+        ],
+        [
+          "Objetos",
+          "Personagem"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Operação",
+          "Definir como"
+        ],
+        [
+          "Posição Y",
+          120
+        ]
+      ],
+      "text": "Quando a cena começa, o Personagem vai para Y = 120. A posição X fica igual."
+    },
+    {
+      "title": "Manter um marcador abaixo do topo da câmera",
+      "flow": [
+        "action-set-object-y"
+      ],
+      "settings": [
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Marcador"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Operação",
+          "Definir como"
+        ],
+        [
+          "Posição Y",
+          [
+            "camera.top + 24"
+          ]
+        ]
+      ],
+      "text": "O Marcador acompanha o topo da câmera com 24 px de distância vertical.",
+      "intro": null,
+      "noCondition": true
+    },
+    {
+      "title": "Colocar um aviso acima do Personagem",
+      "flow": [
+        "condition-scene-started",
+        "action-set-object-y"
+      ],
+      "settings": [
+        [
+          "Repetição",
+          "Uma única vez"
+        ],
+        [
+          "Objetos",
+          "Aviso"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Operação",
+          "Definir como"
+        ],
+        [
+          "Posição Y",
+          [
+            "personagem.top - 24"
+          ]
+        ]
+      ],
+      "text": "Se a borda superior do Personagem estiver em Y = 100, o Aviso começa em Y = 76. Use o nome do seu objeto na expressão."
+    }
+  ]
+},
+"action-move-object-x": {
+  "how": [
+    "Velocidade positiva move para a direita. Velocidade negativa move para a esquerda. O valor é em pixels por segundo.",
+    "Com a condição ativa, o objeto acelera até a velocidade escolhida. Quando a condição deixa de valer, ele desacelera até parar.",
+    "Para manter o movimento enquanto a condição estiver ativa, use **Sempre**."
+  ],
+  "fields": {
+    "Velocidade": "Velocidade positiva move para a direita. Velocidade negativa move para a esquerda. O valor é em pixels por segundo.",
+    "Aceleração": "Aumente o valor para atingir a velocidade escolhida mais depressa. O valor é em pixels por segundo ao quadrado.",
+    "Desaceleração": "Aumente o valor para frear em menos tempo quando o fluxo interromper o movimento."
+  },
+  "examples": [
+    {
+      "title": "Mover o Personagem ao segurar Direita",
+      "flow": [
+        "condition-object-pressed",
+        "action-move-object-x"
+      ],
+      "settings": [
+        [
+          "condition-object-pressed",
+          "Objetos",
+          "Botão Direita"
+        ],
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Personagem"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Velocidade",
+          180
+        ],
+        [
+          "Aceleração",
+          900
+        ],
+        [
+          "Desaceleração",
+          1100
+        ]
+      ],
+      "text": "O Personagem acelera para a direita enquanto você segura o botão e freia ao soltá-lo.",
+      "intro": "Use a condição Objeto pressionado com o botão indicado no exemplo. Escolha o objeto que se move na ação."
+    },
+    {
+      "title": "Mover uma plataforma para a esquerda",
+      "flow": [
+        "action-move-object-x"
+      ],
+      "settings": [
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Plataforma"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Velocidade",
+          -90
+        ],
+        [
+          "Aceleração",
+          900
+        ],
+        [
+          "Desaceleração",
+          1100
+        ]
+      ],
+      "text": "A Plataforma acelera até 90 px/s para a esquerda.",
+      "intro": "Use um fluxo sem condição para manter o movimento desde o começo da cena.",
+      "noCondition": true
+    }
+  ]
+},
+"action-move-object-y": {
+  "how": [
+    "Velocidade positiva move para baixo. Velocidade negativa move para cima. O valor é em pixels por segundo.",
+    "Com a condição ativa, o objeto acelera até a velocidade escolhida. Quando a condição deixa de valer, ele desacelera até parar.",
+    "Para manter o movimento enquanto a condição estiver ativa, use **Sempre**."
+  ],
+  "fields": {
+    "Velocidade": "Velocidade positiva move para baixo. Velocidade negativa move para cima. O valor é em pixels por segundo.",
+    "Aceleração": "Aumente o valor para atingir a velocidade escolhida mais depressa. O valor é em pixels por segundo ao quadrado.",
+    "Desaceleração": "Aumente o valor para frear em menos tempo quando o fluxo interromper o movimento."
+  },
+  "examples": [
+    {
+      "title": "Subir um elevador enquanto o botão está pressionado",
+      "flow": [
+        "condition-object-pressed",
+        "action-move-object-y"
+      ],
+      "settings": [
+        [
+          "condition-object-pressed",
+          "Objetos",
+          "Botão Subir"
+        ],
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Elevador"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Velocidade",
+          -120
+        ],
+        [
+          "Aceleração",
+          900
+        ],
+        [
+          "Desaceleração",
+          1100
+        ]
+      ],
+      "text": "O Elevador sobe enquanto o botão está pressionado e freia ao soltá-lo.",
+      "intro": "Use a condição Objeto pressionado com o botão indicado no exemplo. Escolha o objeto que se move na ação."
+    },
+    {
+      "title": "Descer uma plataforma automaticamente",
+      "flow": [
+        "action-move-object-y"
+      ],
+      "settings": [
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Plataforma"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Velocidade",
+          80
+        ],
+        [
+          "Aceleração",
+          900
+        ],
+        [
+          "Desaceleração",
+          1100
+        ]
+      ],
+      "text": "A Plataforma acelera para baixo até 80 px/s. X permanece igual.",
+      "intro": "Use um fluxo sem condição para manter o movimento desde o começo da cena.",
+      "noCondition": true
+    }
+  ]
+},
+"action-move-object-angle": {
+  "how": [
+    "Informe o ângulo em graus. Com velocidade positiva, 0° aponta para a direita e 90° aponta para baixo.",
+    "Com a condição ativa, o objeto acelera até a velocidade escolhida. Quando a condição deixa de valer, ele desacelera até parar.",
+    "Para manter o movimento enquanto a condição estiver ativa, use **Sempre**."
+  ],
+  "fields": {
+    "Velocidade": "Velocidade em pixels por segundo. Um valor negativo inverte o sentido do ângulo.",
+    "Aceleração": "Aumente o valor para atingir a velocidade escolhida mais depressa. O valor é em pixels por segundo ao quadrado.",
+    "Desaceleração": "Aumente o valor para frear em menos tempo quando o fluxo interromper o movimento.",
+    "Ângulo": "Informe o ângulo em graus. Com velocidade positiva, 0° aponta para a direita e 90° aponta para baixo."
+  },
+  "examples": [
+    {
+      "title": "Mover um projétil na diagonal",
+      "flow": [
+        "action-move-object-angle"
+      ],
+      "settings": [
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Projétil"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Ângulo",
+          315
+        ],
+        [
+          "Velocidade",
+          260
+        ],
+        [
+          "Aceleração",
+          900
+        ],
+        [
+          "Desaceleração",
+          1100
+        ]
+      ],
+      "text": "O Projétil se move para cima e para a direita enquanto o fluxo roda.",
+      "intro": "Use um fluxo sem condição para manter o movimento desde o começo da cena.",
+      "noCondition": true
+    },
+    {
+      "title": "Mover o Personagem para cima e para a esquerda",
+      "flow": [
+        "condition-object-pressed",
+        "action-move-object-angle"
+      ],
+      "settings": [
+        [
+          "condition-object-pressed",
+          "Objetos",
+          "Botão Impulso"
+        ],
+        [
+          "Repetição",
+          "Sempre"
+        ],
+        [
+          "Objetos",
+          "Personagem"
+        ],
+        [
+          "Instâncias",
+          "Todas as instâncias"
+        ],
+        [
+          "Ângulo",
+          225
+        ],
+        [
+          "Velocidade",
+          180
+        ],
+        [
+          "Aceleração",
+          900
+        ],
+        [
+          "Desaceleração",
+          1100
+        ]
+      ],
+      "text": "Com 225°, o Personagem vai para cima e para a esquerda enquanto o botão está pressionado.",
+      "intro": "Use a condição Objeto pressionado com o botão indicado no exemplo. Escolha o objeto que se move na ação."
+    }
+  ]
+}
+};

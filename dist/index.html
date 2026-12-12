@@ -9,7 +9,7 @@
   <title>Continue · Documentação</title>
   <link rel="icon" href="./assets/favicon.svg?v=961db92e0be9" type="image/svg+xml">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=ae6e36c81465">
+  <link rel="stylesheet" href="./app.css?v=39019b54870b">
   <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
   <script>
     (() => {
@@ -18,22 +18,23 @@
       const available = ['pt-BR','en','es','fr','de','it'];
       window.CONTINUE_LANGUAGE = available.includes(lang) ? lang : 'pt-BR';
       if (window.CONTINUE_LANGUAGE !== 'pt-BR') {
-        const localeRevision = '603a2d29d955';
+        const localeRevision = '0fd34a146f6c';
         document.write('<script src="./locales/keys.js?v=' + localeRevision + '"><\/script>');
         document.write('<script src="./locales/' + window.CONTINUE_LANGUAGE + '.js?v=' + localeRevision + '"><\/script>');
       }
     })();
   </script>
-  <script src="./i18n-reviewed.js?v=25b94e06e4fd" defer></script>
+  <script src="./i18n-reviewed.js?v=194bf14e28a5" defer></script>
   <script src="./i18n.js?v=fdffc82d0f96" defer></script>
 
   <script src="./icons.js?v=08330dcd5c3d" defer></script>
   <script src="./reference.js?v=4c197f66cd8d" defer></script>
   <script src="./guides.js?v=3ed9a9dffde7" defer></script>
   <script src="./behaviors.js?v=d72a2e9eda99" defer></script>
-  <script src="./examples.js?v=bd380cb7030e" defer></script>
-  <script src="./node-fields.js?v=b817c3a823b1" defer></script>
-  <script src="./app.js?v=a2c87c7263be" defer></script>
+  <script src="./examples.js?v=acd3baca8b4b" defer></script>
+  <script src="./node-scenarios.js?v=3189d99c3b81" defer></script>
+  <script src="./node-fields.js?v=eef7669fdb7e" defer></script>
+  <script src="./app.js?v=43bacd3e6d9f" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>

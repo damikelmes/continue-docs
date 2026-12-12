@@ -16,12 +16,12 @@ function collect(html){
 }
 const window={CONTINUE_I18N:{text(x){add(x);return x;},initialize(){},localize(){}}}, callbacks={}, els=new Map();
 const env=vm.createContext({window});
-for(const n of ['reference','icons','guides','behaviors','examples','node-fields'])if(fs.existsSync('dist/'+n+'.js'))vm.runInContext(read(n+'.js'),env);
+for(const n of ['reference','icons','guides','behaviors','examples','node-scenarios','node-fields'])if(fs.existsSync('dist/'+n+'.js'))vm.runInContext(read(n+'.js'),env);
 function el(id){
- if(!els.has(id))els.set(id,{style:{},set innerHTML(v){collect(v);this.html=v;},get innerHTML(){return this.html||''},classList:{add(){},remove(){}},querySelectorAll(){return[];},addEventListener(){},setAttribute(){},removeAttribute(){},focus(){}});
+ if(!els.has(id))els.set(id,{style:{},set innerHTML(v){collect(v);this.html=v;},get innerHTML(){return this.html||''},classList:{add(){},remove(){},contains(){return false;}},querySelectorAll(){return[];},addEventListener(){},setAttribute(){},removeAttribute(){},focus(){}});
  return els.get(id);
 }
-const doc={querySelector:el,querySelectorAll(){return[]},addEventListener(){},documentElement:{style:{}},body:el('body')};
+const doc={querySelector:el,querySelectorAll(){return[]},addEventListener(){},documentElement:{style:{},dataset:{theme:'dark'}},body:el('body')};
 Object.assign(env,{document:doc,location:{hash:''},scrollY:0,requestAnimationFrame:f=>f(),matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout,clearTimeout});
 Object.assign(window,{addEventListener:(e,f)=>callbacks[e]=f,scrollTo(){}});
 vm.runInContext(read('app.js'),env);
