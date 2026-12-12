@@ -1,7 +1,7 @@
 @charset "UTF-8";
 @font-face{font-family:Inter;src:url('./assets/inter-latin.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 html{scrollbar-gutter:stable}
-body:has(dialog[open]),body.settings-open{overflow:hidden}
+body:has(dialog[open]){overflow:hidden}
 
 :root{--bg:#000;--card:#19181b;--hover:#242326;--field:#131214;--line:#2b292e;--text:#fafafa;--sub:#c9c6cd;--muted:#a6a1ad;--purple:#a78bfa;--blue:#60a5fa;--green:#4ade80;--orange:#fb923c;--danger:#fb7185;--sidebar:260px;--radius:17px;--accent-surface:color-mix(in srgb,var(--purple) 12%,var(--bg));color-scheme:dark}
 
@@ -428,12 +428,12 @@ a:after{content:none}
 .settings-trigger>span:first-child{display:flex}
 .settings-trigger .icon{width:19px;height:19px}
 .theme-dialog{
+  display:flex;
+  flex-direction:column;
   position:fixed;
   z-index:31;
   visibility:hidden;
   pointer-events:none;
-  overflow:auto;
-  overscroll-behavior:contain;
   border:1px solid var(--line);
   color:var(--text);
   inset:70px var(--topbar-gutter) auto auto;
@@ -445,6 +445,12 @@ a:after{content:none}
   box-shadow:0 12px 44px #0007;
 }
 .settings-open .theme-dialog{visibility:visible;pointer-events:auto}
+.settings-scroll{
+  min-height:0;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border-radius:inherit;
+}
 .theme-dialog:focus{outline:none}
 #settings-scrim{
   position:fixed;
@@ -534,6 +540,7 @@ a:after{content:none}
 }
 .settings-language select:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
+@media(min-width:701px){body.settings-open{overflow:hidden}}
 @media(min-width:1550px){:root{--topbar-gutter:55px}}
 @media(max-width:1200px){:root{--topbar-gutter:27px}}
 @media(max-width:700px){
@@ -544,17 +551,19 @@ a:after{content:none}
     inset:auto 0 0;
     width:100%;
     max-width:100%;
-    max-height:calc(100dvh - max(24px,env(safe-area-inset-top)));
+    max-height:calc(100svh - max(24px,env(safe-area-inset-top)));
     border-width:1px 0 0;
     border-radius:20px 20px 0 0;
     box-shadow:0 -12px 50px #0007;
   }
-  #settings-scrim{background:#0006}
+  #settings-scrim{background:#0006;touch-action:none}
   .theme-dialog{
-    transform:translateY(103%);
+    /* Keep the same compositing layer before, during and after the slide. */
+    will-change:transform;
+    transform:translate3d(0,calc(100% + 50px),0);
     transition:transform var(--panel-slide),visibility 0s linear .18s;
   }
-  .settings-open .theme-dialog{transform:none;transition-delay:0s}
+  .settings-open .theme-dialog{transform:translate3d(0,0,0);transition-delay:0s}
   .theme-dialog .dialog-head{
     padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));
   }

@@ -9,7 +9,7 @@
   <title>Continue · Documentação</title>
   <link rel="icon" href="./assets/favicon.svg?v=961db92e0be9" type="image/svg+xml">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=de38e663b837">
+  <link rel="stylesheet" href="./app.css?v=ae6e36c81465">
   <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
   <script>
     (() => {
@@ -63,17 +63,19 @@
   </dialog>
   <div id="settings-scrim" aria-hidden="true"></div>
   <section id="theme-dialog" class="theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-title" tabindex="-1" inert>
-    <div class="dialog-head">
-      <h2 id="theme-title">Configurações</h2>
-      <button class="icon-button" data-close-settings aria-label="Fechar"><span data-icon="common/close"></span></button>
+    <div class="settings-scroll">
+      <div class="dialog-head">
+        <h2 id="theme-title">Configurações</h2>
+        <button class="icon-button" data-close-settings aria-label="Fechar"><span data-icon="common/close"></span></button>
+      </div>
+      <h3 class="settings-theme-heading">Tema</h3>
+      <div id="theme-options" role="radiogroup" aria-label="Tema da documentação"></div>
+      <label class="settings-language">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></svg>
+        <span>Idioma</span>
+        <select id="docs-language" data-language-picker aria-label="Idioma da documentação"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+      </label>
     </div>
-    <h3 class="settings-theme-heading">Tema</h3>
-    <div id="theme-options" role="radiogroup" aria-label="Tema da documentação"></div>
-    <label class="settings-language">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></svg>
-      <span>Idioma</span>
-      <select id="docs-language" data-language-picker aria-label="Idioma da documentação"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
-    </label>
   </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><div class="noscript">Ative o JavaScript para navegar pela documentação da Continue.</div></noscript>
