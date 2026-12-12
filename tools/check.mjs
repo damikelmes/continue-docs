@@ -4,6 +4,7 @@ import vm from 'node:vm';
 import assert from 'node:assert/strict';
 import {spawnSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
+import {stampAssetUrls} from './stamp-assets.mjs';
 
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'dist');
@@ -59,12 +60,13 @@ for(const g of guides){assert.ok(g.sections.length,'Guia vazio: '+g.id);const se
 for(const [key,value] of Object.entries(icons)){assert.ok(Number.isFinite(value.viewport)&&value.viewport>0,'Viewport inválido: '+key);assert.ok(value.strokes.length,'Ícone vazio: '+key);for(const stroke of value.strokes){assert.ok(stroke.d?.length,'Caminho vazio: '+key);assert.ok(!/[<>]/.test(stroke.d),'Caminho inválido: '+key);}}
 
 const html=read('index.html');
+assert.ok(html===stampAssetUrls(html),'Os arquivos públicos mudaram. Execute npm run prepare-release antes de publicar.');
 assert.equal([...html.matchAll(/id="docs-language"\s+data-language-picker/g)].length,1,'Seletor de idioma deve manter compatibilidade com scripts em cache');
 assert.equal([...html.matchAll(/data-settings-button/g)].length,1,'Configurações devem ter um único botão no topo');
 assert.ok(!/Feita para quem cria|sidebar-bottom/.test(html),'Rodapé lateral antigo reapareceu');
 assert.ok(guideIds.has('sobre')&&html.includes('#/guia/sobre'),'Guia Sobre deve estar disponível pelo rodapé');
 assert.ok(!/article-toc|Nesta página/.test(read('app.js')),'Índice lateral não deve ser renderizado');
-for(const m of html.matchAll(/(?:src|href)="\.\/([^"]+)"/g))assert.ok(fs.existsSync(path.join(dist,m[1].split(/[?#]/,1)[0])),'Arquivo público ausente: '+m[1]);
+for(const m of html.matchAll(/(?:src|href)="\.\/([^"'\s]+)"/g))assert.ok(fs.existsSync(path.join(dist,m[1].split(/[?#]/,1)[0])),'Arquivo público ausente: '+m[1]);
 assert.ok(!/(?:src|href)="https?:/i.test(html),'Dependência de rede no HTML');
 assert.ok(!/<table[\s>]/i.test(html),'Tabelas não são o padrão deste site');
 const routes=new Set(['/',...guides.map(g=>'/guia/'+g.id),...r.behaviors.map(b=>'/comportamento/'+b.id),...r.nodes.map(n=>'/no/'+n.id),...r.expressions.map(e=>'/expressao/'+e.id),'/comportamentos','/acoes','/condicoes','/expressoes']);

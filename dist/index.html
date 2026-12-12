@@ -7,9 +7,9 @@
   <meta name="theme-color" content="#000000">
   <meta name="description" content="Aprenda a criar jogos com a Continue. Primeiros passos, editor, comportamentos, ações, condições e expressões, explicados de forma simples.">
   <title>Continue · Documentação</title>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/favicon.svg?v=961db92e0be9" type="image/svg+xml">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=3">
+  <link rel="stylesheet" href="./app.css?v=006f660e3230">
   <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
   <script>
     (() => {
@@ -18,21 +18,22 @@
       const available = ['pt-BR','en','es','fr','de','it'];
       window.CONTINUE_LANGUAGE = available.includes(lang) ? lang : 'pt-BR';
       if (window.CONTINUE_LANGUAGE !== 'pt-BR') {
-        document.write('<script src="' + './locales/keys.js"><\/script>');
-        document.write('<script src="' + './locales/' + window.CONTINUE_LANGUAGE + '.js"><\/script>');
+        const localeRevision = '603a2d29d955';
+        document.write('<script src="./locales/keys.js?v=' + localeRevision + '"><\/script>');
+        document.write('<script src="./locales/' + window.CONTINUE_LANGUAGE + '.js?v=' + localeRevision + '"><\/script>');
       }
     })();
   </script>
-  <script src="./i18n-reviewed.js?v=2" defer></script>
-  <script src="./i18n.js?v=2" defer></script>
+  <script src="./i18n-reviewed.js?v=25b94e06e4fd" defer></script>
+  <script src="./i18n.js?v=fdffc82d0f96" defer></script>
 
-  <script src="./icons.js" defer></script>
-  <script src="./reference.js" defer></script>
-  <script src="./guides.js" defer></script>
-  <script src="./behaviors.js" defer></script>
-  <script src="./examples.js" defer></script>
-  <script src="./node-fields.js" defer></script>
-  <script src="./app.js?v=3" defer></script>
+  <script src="./icons.js?v=08330dcd5c3d" defer></script>
+  <script src="./reference.js?v=4c197f66cd8d" defer></script>
+  <script src="./guides.js?v=3ed9a9dffde7" defer></script>
+  <script src="./behaviors.js?v=d72a2e9eda99" defer></script>
+  <script src="./examples.js?v=bd380cb7030e" defer></script>
+  <script src="./node-fields.js?v=b817c3a823b1" defer></script>
+  <script src="./app.js?v=5f097d8499c2" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>

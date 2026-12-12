@@ -47,6 +47,8 @@ Repositório: https://github.com/damikelmes/continue-docs
 
 Site: https://damikelmes.github.io/continue-docs/
 
+Antes de enviar uma versão da documentação, rode `npm run prepare-release` e inclua o `dist/index.html` atualizado no commit. O comando atualiza a versão dos arquivos na URL quando o conteúdo muda. A verificação da publicação aponta se alguma referência estiver desatualizada.
+
 O fluxo Publicar documentação continua sendo manual, por workflow_dispatch. Ele verifica os arquivos e publica somente dist/. Não instala dependências, não compila Android e não publica a cada commit.
 
 O repositório contém apenas o site e suas ferramentas. Nunca envie o código ou os arquivos particulares de Continue-Native. A fonte Inter é usada apenas pelo site e não altera os APKs.
