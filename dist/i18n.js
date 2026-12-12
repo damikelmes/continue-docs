@@ -28,16 +28,17 @@
   function initialize() {
     document.documentElement.lang = language;
     localize(document.body);
-    const picker = document.querySelector('#docs-language');
-    picker.value = language;
-    picker.addEventListener('change', () => {
-      const next = picker.value;
-      if (!Object.hasOwn(languages, next)) return;
-      try { localStorage.setItem('continue-docs-language', next); } catch {}
-      const url = new URL(location.href);
-      url.searchParams.set('lang', next);
-      location.href = url.href;
-    });
+    for (const picker of document.querySelectorAll('[data-language-picker]')) {
+      picker.value = language;
+      picker.addEventListener('change', () => {
+        const next = picker.value;
+        if (!Object.hasOwn(languages, next)) return;
+        try { localStorage.setItem('continue-docs-language', next); } catch {}
+        const url = new URL(location.href);
+        url.searchParams.set('lang', next);
+        location.href = url.href;
+      });
+    }
   }
   window.CONTINUE_I18N = {language,text,localize,initialize};
 })();
