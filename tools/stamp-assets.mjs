@@ -19,7 +19,7 @@ export function stampAssetUrls(html) {
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === here) {
-  const output = path.join(dist, 'index.html');
+  const output = path.join(dist, 'docs.html');
   const original = fs.readFileSync(output, 'utf8');
   const stamped = stampAssetUrls(original);
   if (stamped !== original) fs.writeFileSync(output, stamped);

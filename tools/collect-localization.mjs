@@ -29,7 +29,7 @@ const r=window.CONTINUE_REFERENCE;
 const routes=['/','/acoes','/condicoes','/expressoes','/comportamentos',...window.CONTINUE_GUIDES.map(x=>'/guia/'+x.id),...r.nodes.map(x=>'/no/'+x.id),...r.behaviors.map(x=>'/comportamento/'+x.id),...r.expressions.map(x=>'/expressao/'+x.id)];
 for(const route of routes){env.location.hash='#'+route;callbacks.hashchange();}
 for(const e of [...r.nodes,...r.behaviors,...r.expressions,...r.categories,...r.expressionCategories]){add(e.title);add(e.description);}
-collect(read('index.html'));
+collect(read('docs.html'));
 for(const m of read('app.js').matchAll(/(?:notify|translate)\('([^'\n]+)'\)/g))add(m[1]);
 for(const s of ['Tudo','Guias','Guia','Ações','Ação','Condições','Condição','Comportamentos','Comportamento','Expressões','Expressão','Idioma','Referência','Buscar ações…','Buscar condições…','Buscar expressões…','Buscar comportamentos…','Buscar ações','Buscar condições','Buscar expressões','Buscar comportamentos','Escuro','Claro','Rosa suave','Cinza','Azul noturno','Fundo preto e superfícies neutras.','Branco com detalhes suaves.','Um tom rosado e acolhedor.','Neutro, com contraste equilibrado.','Azul profundo e detalhes claros.','Nenhum resultado.','Tente uma palavra como câmera, colisão ou variável.','Nenhum resultado para esta busca.','Tente outro nome ou uma palavra mais curta.'])add(s);
 const dictionary={};

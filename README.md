@@ -2,7 +2,7 @@
 
 A Continue é uma engine para criar jogos de forma visual pelo celular.
 
-[Abrir a documentação](https://damikelmes.github.io/continue-docs/)
+[Abrir a documentação](https://continueapps.com/docs.html)
 
 ## Monte o jogo por partes
 

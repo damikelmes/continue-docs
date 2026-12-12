@@ -8,7 +8,7 @@ Esta pasta é separada de Continue-Native. Nada daqui entra no APK da engine ou 
 npm run preview
 ```
 
-Abra http://127.0.0.1:4173 e encerre com Ctrl+C. Não é preciso instalar pacotes. Também é possível abrir dist/index.html diretamente.
+Abra http://127.0.0.1:4173 e encerre com Ctrl+C. Não é preciso instalar pacotes. A raiz abre a Vitrine. A documentação está em dist/docs.html e os links antigos com #/ continuam funcionando.
 
 ```sh
 npm run check
@@ -47,7 +47,7 @@ Repositório: https://github.com/damikelmes/continue-docs
 
 Site: https://damikelmes.github.io/continue-docs/
 
-Antes de enviar uma versão da documentação, rode `npm run prepare-release` e inclua o `dist/index.html` atualizado no commit. O comando atualiza a versão dos arquivos na URL quando o conteúdo muda. A verificação da publicação aponta se alguma referência estiver desatualizada.
+Antes de enviar uma versão da documentação, rode `npm run prepare-release` e inclua o `dist/docs.html` atualizado no commit. O comando atualiza a versão dos arquivos na URL quando o conteúdo muda. A verificação da publicação aponta se alguma referência estiver desatualizada.
 
 O fluxo Publicar documentação continua sendo manual, por workflow_dispatch. Ele verifica os arquivos e publica somente dist/. Não instala dependências, não compila Android e não publica a cada commit.
 

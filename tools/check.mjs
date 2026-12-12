@@ -59,7 +59,7 @@ for(const page of [...guides,...Object.values(behaviors)])for(const id of page.r
 for(const g of guides){assert.ok(g.sections.length,'Guia vazio: '+g.id);const sections=new Set();for(const s of g.sections){assert.ok(!sections.has(s.title),'Seção repetida: '+g.id);sections.add(s.title);for(const id of s.flow||[])assert.ok(nodeIds.has(id),'Fluxo aponta para nó ausente: '+id);}}
 for(const [key,value] of Object.entries(icons)){assert.ok(Number.isFinite(value.viewport)&&value.viewport>0,'Viewport inválido: '+key);assert.ok(value.strokes.length,'Ícone vazio: '+key);for(const stroke of value.strokes){assert.ok(stroke.d?.length,'Caminho vazio: '+key);assert.ok(!/[<>]/.test(stroke.d),'Caminho inválido: '+key);}}
 
-const html=read('index.html');
+const html=read('docs.html');
 assert.ok(html===stampAssetUrls(html),'Os arquivos públicos mudaram. Execute npm run prepare-release antes de publicar.');
 assert.equal([...html.matchAll(/id="docs-language"\s+data-language-picker/g)].length,1,'Seletor de idioma deve manter compatibilidade com scripts em cache');
 assert.equal([...html.matchAll(/data-settings-button/g)].length,1,'Configurações devem ter um único botão no topo');
@@ -70,6 +70,28 @@ for(const m of html.matchAll(/(?:src|href)="\.\/([^"'\s]+)"/g))assert.ok(fs.exis
 assert.ok(!/(?:src|href)="https?:/i.test(html),'Dependência de rede no HTML');
 assert.ok(!/<table[\s>]/i.test(html),'Tabelas não são o padrão deste site');
 const routes=new Set(['/',...guides.map(g=>'/guia/'+g.id),...r.behaviors.map(b=>'/comportamento/'+b.id),...r.nodes.map(n=>'/no/'+n.id),...r.expressions.map(e=>'/expressao/'+e.id),'/comportamentos','/acoes','/condicoes','/expressoes']);
+const home = read('index.html');
+assert.match(home, /<meta name="google-adsense-account" content="ca-pub-\d+">/);
+assert.doesNotMatch(home, /noindex|play\.google\.com|preview-toolbar/);
+const redirectScript = new vm.Script(home.match(/<script>([\s\S]+?)<\/script>/)[1]);
+for (const [search, hash, expected] of [
+  ['', '', undefined],
+  ['', '#inicio', undefined],
+  ['', '#/guia/primeiro-projeto', './docs.html#/guia/primeiro-projeto'],
+  ['?lang=en', '#/no/action-set-object-x', './docs.html?lang=en#/no/action-set-object-x'],
+  ['?lang=es', '', './docs.html?lang=es']
+]) {
+  let destination;
+  redirectScript.runInNewContext({URLSearchParams, location: {search, hash, replace: value => {destination = value;}}});
+  assert.equal(destination, expected, 'Redirecionamento da documentação: ' + search + hash);
+}
+for (const [, asset] of home.matchAll(/(?:src|href)="\.\/([^"#?]+)(?:#[^"]*)?"/g)) {
+  assert.ok(fs.existsSync(path.join(dist, asset)), 'Arquivo da Vitrine ausente: ' + asset);
+}
+for (const [, route] of home.matchAll(/href="\.\/docs\.html#(\/[^"<>]*)"/g)) {
+  assert.ok(routes.has(route), 'Rota da Vitrine desconhecida: ' + route);
+}
+
 // Exercise every route with the real renderer and data, separately from visual QA.
 const elements=new Map(),callbacks={};
 function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',style:{},classList:{add(){},remove(){},contains(){return false;}},setAttribute(){},removeAttribute(){},addEventListener(){},querySelectorAll(){return [];},focus(){}});return elements.get(id);}
@@ -117,7 +139,7 @@ for(const axis of ['column','row']){
   assert.ok(page.includes('terreno.tilemap.'+axis+'(touch.x, touch.y)'),'Fórmula de toque ausente: '+axis);
   assert.ok(page.includes('terreno.tilemap.'+axis+'(personagem.x, personagem.y)'),'Fórmula de posição ausente: '+axis);
 }
-for(const file of ['index.html','app.js','guides.js','behaviors.js','examples.js']){
+for(const file of ['docs.html','app.js','guides.js','behaviors.js','examples.js']){
   const body=read(file);
   assert.ok(!/C:\\Users|Downloads[\\/]|expo\s+go|react\s+native|ui-icons\.json|runtime-shared/i.test(body),'Detalhe interno indevido no arquivo público: '+file);
   for(const m of body.matchAll(/["']#(\/[^"']*)["']/g))assert.ok(routes.has(m[1]),'Link desconhecido: '+m[1]);

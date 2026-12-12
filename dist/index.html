@@ -1,84 +1,83 @@
 <!doctype html>
-<html lang="pt-BR" data-theme="dark">
+<html lang="pt-BR">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="color-scheme" content="dark light">
-  <meta name="theme-color" content="#000000">
-  <meta name="description" content="Aprenda a criar jogos com a Continue. Primeiros passos, editor, comportamentos, ações, condições e expressões, explicados de forma simples.">
-  <title>Continue · Documentação</title>
-  <link rel="icon" href="./assets/favicon.svg?v=961db92e0be9" type="image/svg+xml">
-  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=39019b54870b">
-  <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="google-adsense-account" content="ca-pub-1807103579220259">
+  <meta name="description" content="Crie jogos 2D no Android com a Continue. Conheça o editor e aprenda com guias e exemplos.">
+  <meta name="theme-color" content="#100e18">
+  <title>Continue · Crie jogos 2D</title>
   <script>
-    (() => {
-      let lang = new URLSearchParams(location.search).get('lang');
-      if (!lang) try { lang = localStorage.getItem('continue-docs-language'); } catch {}
-      const available = ['pt-BR','en','es','fr','de','it'];
-      window.CONTINUE_LANGUAGE = available.includes(lang) ? lang : 'pt-BR';
-      if (window.CONTINUE_LANGUAGE !== 'pt-BR') {
-        const localeRevision = '0fd34a146f6c';
-        document.write('<script src="./locales/keys.js?v=' + localeRevision + '"><\/script>');
-        document.write('<script src="./locales/' + window.CONTINUE_LANGUAGE + '.js?v=' + localeRevision + '"><\/script>');
-      }
-    })();
+    if (location.hash.startsWith("#/") || new URLSearchParams(location.search).has("lang")) {
+      location.replace("./docs.html" + location.search + location.hash);
+    }
   </script>
-  <script src="./i18n-reviewed.js?v=194bf14e28a5" defer></script>
-  <script src="./i18n.js?v=fdffc82d0f96" defer></script>
-
-  <script src="./icons.js?v=08330dcd5c3d" defer></script>
-  <script src="./reference.js?v=4c197f66cd8d" defer></script>
-  <script src="./guides.js?v=3ed9a9dffde7" defer></script>
-  <script src="./behaviors.js?v=d72a2e9eda99" defer></script>
-  <script src="./examples.js?v=acd3baca8b4b" defer></script>
-  <script src="./node-scenarios.js?v=3189d99c3b81" defer></script>
-  <script src="./node-fields.js?v=eef7669fdb7e" defer></script>
-  <script src="./app.js?v=43bacd3e6d9f" defer></script>
+  <link rel="icon" href="./assets/home-continue.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./home.css">
 </head>
 <body>
-  <a class="skip" href="#main">Pular para o conteúdo</a>
-  <div class="nav-scrim" id="nav-scrim" hidden></div>
-  <aside class="sidebar" id="sidebar" aria-label="Navegação da documentação">
-    <a href="#/" class="brand" aria-label="Continue, início da documentação"><span class="brand-symbol" data-icon="app-page/brand"></span><span>Continue<span class="brand-caption">Documentação</span></span></a>
-    <button class="sidebar-search" data-search><span data-icon="common/search"></span><span>Buscar na documentação</span><kbd>⌘ K</kbd></button>
-    <nav id="navigation" aria-label="Páginas"></nav>
-  </aside>
-  <div class="site-shell">
-    <header class="topbar">
-      <div class="topbar-leading"><button class="icon-button mobile-menu" id="menu-button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="sidebar"><span data-icon="common/menu"></span></button><div class="breadcrumb" id="breadcrumb">Documentação</div></div>
-      <div class="topbar-actions">
-        <button class="icon-button" data-search aria-label="Buscar na documentação"><span data-icon="common/search"></span></button>
-        <button class="icon-button settings-trigger" data-settings-button aria-expanded="false" aria-label="Configurações" aria-haspopup="dialog" aria-controls="theme-dialog"><span data-icon="app-page/settings"></span><span class="settings-trigger-label">Configurações</span></button>
-      </div>
-    </header>
-    <main id="main" tabindex="-1"></main>
-    <footer class="site-footer"><a href="#/" class="footer-brand">Continue</a><a href="#/guia/sobre">Sobre esta documentação <span aria-hidden="true">↗</span></a></footer>
-  </div>
-  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
-    <div class="dialog-head"><h2 id="search-title">O que você quer fazer?</h2><button class="icon-button" data-close-dialog="search-dialog" aria-label="Fechar busca"><span data-icon="common/close"></span></button></div>
-    <div class="search-input-wrap"><span data-icon="common/search"></span><input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Tente “mover”, “colisão” ou “variável”" aria-label="Buscar páginas"><kbd>ESC</kbd></div>
-    <div class="search-filters" id="search-filters" role="group" aria-label="Tipo de resultado"></div>
-    <div id="search-results" class="search-results" aria-live="polite"></div>
-    <div class="dialog-foot">Use a busca para encontrar uma página ou um recurso.</div>
-  </dialog>
-  <div id="settings-scrim" aria-hidden="true"></div>
-  <section id="theme-dialog" class="theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-title" tabindex="-1" inert>
-    <div class="settings-scroll">
-      <div class="dialog-head">
-        <h2 id="theme-title">Configurações</h2>
-        <button class="icon-button" data-close-settings aria-label="Fechar"><span data-icon="common/close"></span></button>
-      </div>
-      <h3 class="settings-theme-heading">Tema</h3>
-      <div id="theme-options" role="radiogroup" aria-label="Tema da documentação"></div>
-      <label class="settings-language">
-        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></svg>
-        <span>Idioma</span>
-        <select id="docs-language" data-language-picker aria-label="Idioma da documentação"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
-      </label>
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="header">
+    <div class="frame header-inner">
+      <a class="brand" href="#inicio"><img src="./assets/home-continue.svg" alt="" width="35" height="35"><span>Continue</span></a>
     </div>
-  </section>
-  <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <noscript><div class="noscript">Ative o JavaScript para navegar pela documentação da Continue.</div></noscript>
+  </header>
+
+  <main id="conteudo">
+    <section class="hero" id="inicio" aria-labelledby="titulo">
+      <div class="frame hero-inner">
+        <div class="hero-copy">
+          <p class="kicker"><span class="status-dot"></span> Editor visual para Android</p>
+          <h1 id="titulo">Crie jogos 2D<br><em>do seu jeito.</em></h1>
+          <p class="hero-summary">Monte fases, conecte regras e teste seus jogos direto no celular.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="./docs.html#/guia/primeiro-projeto">Criar meu primeiro jogo <span aria-hidden="true">→</span></a>
+          </div>
+        </div>
+        <figure class="hero-media">
+          <img src="./assets/home-abismo.png" alt="Cena de Abismo com um submarino laranja, obstáculos e um portal no fundo do mar" width="1280" height="720">
+          <figcaption><span class="game-dot" aria-hidden="true"></span><strong>Abismo</strong><span>Jogo feito na Continue</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="resources frame" id="recursos" aria-labelledby="recursos-titulo">
+      <h2 id="recursos-titulo">Da primeira cena ao jogo.</h2>
+      <div class="resource-grid">
+        <a class="resource scenes" href="./docs.html#/guia/primeiro-projeto">
+          <span class="resource-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <h3>Monte suas cenas</h3>
+          <p>Crie um projeto, coloque objetos na fase e organize tudo em camadas.</p>
+          <span class="resource-link">Seu primeiro projeto <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="resource rules" href="./docs.html#/guia/fluxos">
+          <span class="resource-icon" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h3>Conecte as regras</h3>
+          <p>Use condições, ações e comportamentos para dar movimento ao jogo.</p>
+          <span class="resource-link">Nós e fluxos <span aria-hidden="true">↗</span></span>
+        </a>
+        <a class="resource gameplay" href="./docs.html#/guia/testar">
+          <span class="resource-icon" aria-hidden="true"><i></i></span>
+          <h3>Teste enquanto cria</h3>
+          <p>Abra a cena em execução e confira o movimento, a gravidade e as colisões.</p>
+          <span class="resource-link">Testar uma cena <span aria-hidden="true">↗</span></span>
+        </a>
+      </div>
+      <div class="examples"><span>Exemplos</span><a href="./docs.html#/no/action-set-object-x">Mudar posição X <span aria-hidden="true">↗</span></a><a href="./docs.html#/comportamentos">Física e comportamentos <span aria-hidden="true">↗</span></a></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="frame footer-inner">
+      <a class="brand footer-brand" href="#inicio"><img src="./assets/home-continue.svg" alt="" width="32" height="32"><span>Continue</span></a>
+      <nav aria-label="Suporte e informações legais">
+        <a href="mailto:continuesuporte@gmail.com">Suporte</a>
+        <a href="./privacy-policy.html">Privacidade</a>
+        <a href="./terms.html">Termos de Uso</a>
+        <a href="./delete-account.html">Excluir conta</a>
+      </nav>
+    </div>
+  </footer>
 </body>
 </html>

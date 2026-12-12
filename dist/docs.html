@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#000000">
+  <meta name="description" content="Aprenda a criar jogos com a Continue. Primeiros passos, editor, comportamentos, ações, condições e expressões, explicados de forma simples.">
+  <title>Continue · Documentação</title>
+  <link rel="icon" href="./assets/favicon.svg?v=961db92e0be9" type="image/svg+xml">
+  <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./app.css?v=39019b54870b">
+  <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+  <script>
+    (() => {
+      let lang = new URLSearchParams(location.search).get('lang');
+      if (!lang) try { lang = localStorage.getItem('continue-docs-language'); } catch {}
+      const available = ['pt-BR','en','es','fr','de','it'];
+      window.CONTINUE_LANGUAGE = available.includes(lang) ? lang : 'pt-BR';
+      if (window.CONTINUE_LANGUAGE !== 'pt-BR') {
+        const localeRevision = '0fd34a146f6c';
+        document.write('<script src="./locales/keys.js?v=' + localeRevision + '"><\/script>');
+        document.write('<script src="./locales/' + window.CONTINUE_LANGUAGE + '.js?v=' + localeRevision + '"><\/script>');
+      }
+    })();
+  </script>
+  <script src="./i18n-reviewed.js?v=194bf14e28a5" defer></script>
+  <script src="./i18n.js?v=fdffc82d0f96" defer></script>
+
+  <script src="./icons.js?v=08330dcd5c3d" defer></script>
+  <script src="./reference.js?v=4c197f66cd8d" defer></script>
+  <script src="./guides.js?v=3ed9a9dffde7" defer></script>
+  <script src="./behaviors.js?v=d72a2e9eda99" defer></script>
+  <script src="./examples.js?v=acd3baca8b4b" defer></script>
+  <script src="./node-scenarios.js?v=3189d99c3b81" defer></script>
+  <script src="./node-fields.js?v=eef7669fdb7e" defer></script>
+  <script src="./app.js?v=43bacd3e6d9f" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Pular para o conteúdo</a>
+  <div class="nav-scrim" id="nav-scrim" hidden></div>
+  <aside class="sidebar" id="sidebar" aria-label="Navegação da documentação">
+    <a href="#/" class="brand" aria-label="Continue, início da documentação"><span class="brand-symbol" data-icon="app-page/brand"></span><span>Continue<span class="brand-caption">Documentação</span></span></a>
+    <button class="sidebar-search" data-search><span data-icon="common/search"></span><span>Buscar na documentação</span><kbd>⌘ K</kbd></button>
+    <nav id="navigation" aria-label="Páginas"></nav>
+  </aside>
+  <div class="site-shell">
+    <header class="topbar">
+      <div class="topbar-leading"><button class="icon-button mobile-menu" id="menu-button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="sidebar"><span data-icon="common/menu"></span></button><div class="breadcrumb" id="breadcrumb">Documentação</div></div>
+      <div class="topbar-actions">
+        <button class="icon-button" data-search aria-label="Buscar na documentação"><span data-icon="common/search"></span></button>
+        <button class="icon-button settings-trigger" data-settings-button aria-expanded="false" aria-label="Configurações" aria-haspopup="dialog" aria-controls="theme-dialog"><span data-icon="app-page/settings"></span><span class="settings-trigger-label">Configurações</span></button>
+      </div>
+    </header>
+    <main id="main" tabindex="-1"></main>
+    <footer class="site-footer"><a href="#/" class="footer-brand">Continue</a><a href="#/guia/sobre">Sobre esta documentação <span aria-hidden="true">↗</span></a></footer>
+  </div>
+  <dialog id="search-dialog" class="search-dialog" aria-labelledby="search-title">
+    <div class="dialog-head"><h2 id="search-title">O que você quer fazer?</h2><button class="icon-button" data-close-dialog="search-dialog" aria-label="Fechar busca"><span data-icon="common/close"></span></button></div>
+    <div class="search-input-wrap"><span data-icon="common/search"></span><input id="search-input" type="search" autocomplete="off" spellcheck="false" placeholder="Tente “mover”, “colisão” ou “variável”" aria-label="Buscar páginas"><kbd>ESC</kbd></div>
+    <div class="search-filters" id="search-filters" role="group" aria-label="Tipo de resultado"></div>
+    <div id="search-results" class="search-results" aria-live="polite"></div>
+    <div class="dialog-foot">Use a busca para encontrar uma página ou um recurso.</div>
+  </dialog>
+  <div id="settings-scrim" aria-hidden="true"></div>
+  <section id="theme-dialog" class="theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-title" tabindex="-1" inert>
+    <div class="settings-scroll">
+      <div class="dialog-head">
+        <h2 id="theme-title">Configurações</h2>
+        <button class="icon-button" data-close-settings aria-label="Fechar"><span data-icon="common/close"></span></button>
+      </div>
+      <h3 class="settings-theme-heading">Tema</h3>
+      <div id="theme-options" role="radiogroup" aria-label="Tema da documentação"></div>
+      <label class="settings-language">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></svg>
+        <span>Idioma</span>
+        <select id="docs-language" data-language-picker aria-label="Idioma da documentação"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
+      </label>
+    </div>
+  </section>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div class="noscript">Ative o JavaScript para navegar pela documentação da Continue.</div></noscript>
+</body>
+</html>
