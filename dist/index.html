@@ -9,7 +9,7 @@
   <title>Continue · Documentação</title>
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=2">
+  <link rel="stylesheet" href="./app.css?v=3">
   <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
   <script>
     (() => {
@@ -32,7 +32,7 @@
   <script src="./behaviors.js" defer></script>
   <script src="./examples.js" defer></script>
   <script src="./node-fields.js" defer></script>
-  <script src="./app.js?v=2" defer></script>
+  <script src="./app.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -66,7 +66,7 @@
       <button class="icon-button" data-close-dialog="theme-dialog" aria-label="Fechar"><span data-icon="common/close"></span></button>
     </div>
     <h3 class="settings-theme-heading">Tema</h3>
-    <div id="theme-options"></div>
+    <div id="theme-options" role="radiogroup" aria-label="Tema da documentação"></div>
     <label class="settings-language">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c4 4 4 14 0 18-4-4-4-14 0-18Z"/></svg>
       <span>Idioma</span>

@@ -533,7 +533,7 @@ a:after{content:none}
     box-shadow:0 -12px 50px #0007;
   }
   .theme-dialog::backdrop{background:#0006}
-  .theme-dialog[open]{animation:settings-rise .19s ease-out}
+  .theme-dialog[open]{animation:settings-rise .16s ease-out}
   .theme-dialog .dialog-head{
     padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));
   }
@@ -553,5 +553,5 @@ a:after{content:none}
   }
   .settings-language select{min-height:44px;font-size:16px}
 }
-@keyframes settings-rise{from{transform:translateY(28px);opacity:.7}}
+@keyframes settings-rise{from{transform:translate3d(0,24px,0)}to{transform:translate3d(0,0,0)}}
 @media(prefers-reduced-motion:reduce){.theme-dialog[open]{animation:none}}

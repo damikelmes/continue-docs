@@ -70,7 +70,7 @@ const routes=new Set(['/',...guides.map(g=>'/guia/'+g.id),...r.behaviors.map(b=>
 // Exercise every route with the real renderer and data, separately from visual QA.
 const elements=new Map(),callbacks={};
 function element(id){if(!elements.has(id))elements.set(id,{innerHTML:'',style:{},classList:{add(){},remove(){},contains(){return false;}},setAttribute(){},removeAttribute(){},addEventListener(){},querySelectorAll(){return [];},focus(){}});return elements.get(id);}
-const document={querySelector:element,querySelectorAll(){return [];},addEventListener(){},documentElement:{style:{}},body:element('body')};
+const document={querySelector:element,querySelectorAll(){return [];},addEventListener(){},documentElement:{style:{},dataset:{theme:'dark'}},body:element('body')};
 const smoke={...context,document,location:{hash:''},scrollY:0,requestAnimationFrame:fn=>fn(),matchMedia:()=>({matches:false,addEventListener(){}}),setTimeout,clearTimeout};
 smoke.window={...context.window,addEventListener:(type,fn)=>callbacks[type]=fn,scrollTo(){}};
 new vm.Script(read('app.js'),{filename:'app.js'}).runInNewContext(smoke,{timeout:3000});
