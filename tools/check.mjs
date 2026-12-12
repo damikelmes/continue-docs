@@ -59,6 +59,7 @@ for(const g of guides){assert.ok(g.sections.length,'Guia vazio: '+g.id);const se
 for(const [key,value] of Object.entries(icons)){assert.ok(Number.isFinite(value.viewport)&&value.viewport>0,'Viewport inválido: '+key);assert.ok(value.strokes.length,'Ícone vazio: '+key);for(const stroke of value.strokes){assert.ok(stroke.d?.length,'Caminho vazio: '+key);assert.ok(!/[<>]/.test(stroke.d),'Caminho inválido: '+key);}}
 
 const html=read('index.html');
+assert.equal([...html.matchAll(/id="docs-language"\s+data-language-picker/g)].length,1,'Seletor de idioma deve manter compatibilidade com scripts em cache');
 assert.equal([...html.matchAll(/data-settings-button/g)].length,1,'Configurações devem ter um único botão no topo');
 assert.ok(!/Feita para quem cria|sidebar-bottom/.test(html),'Rodapé lateral antigo reapareceu');
 assert.ok(guideIds.has('sobre')&&html.includes('#/guia/sobre'),'Guia Sobre deve estar disponível pelo rodapé');
