@@ -9,7 +9,7 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const dist=path.join(root,'dist');
 const read=name=>fs.readFileSync(path.join(dist,name),'utf8');
 const context={window:{}};
-for(const name of ['reference','icons','guides','behaviors','examples','node-pages']){
+for(const name of ['reference','icons','guides','behaviors','examples','node-fields']){
   const source=read(name+'.js');
   new vm.Script(source,{filename:name+'.js'}).runInNewContext(context,{timeout:2000});
 }
@@ -23,6 +23,15 @@ assert.equal(r.nodes.length,r.counts.nodes);
 assert.equal(r.behaviors.length,r.counts.behaviors);
 assert.equal(r.expressions.length,r.counts.staticExpressions+r.counts.dynamicExpressions);
 const nodeIds=ids(r.nodes),guideIds=ids(guides),expressionIds=ids(r.expressions);
+const cardFields=context.window.CONTINUE_NODE_CARD_FIELDS;
+assert.equal(Object.keys(cardFields).length,r.nodes.length,'Inventário de cartões incompleto');
+for(const n of r.nodes){
+  assert.ok(Array.isArray(cardFields[n.id]),'Cartão sem inventário: '+n.id);
+  for(const [label,description] of cardFields[n.id])assert.ok(label && description,'Campo sem explicação: '+n.id);
+}
+for(const label of ['Repetição','Objetos','Instâncias','Operação','Posição X']){
+  assert.ok(cardFields['action-set-object-x'].some(([field])=>field===label),'Campo ausente no cartão de referência: '+label);
+}
 const featureGuides=['mapa-de-blocos','salvamento','projeto-editavel','loja','conta'];
 for(const id of featureGuides)assert.ok(guideIds.has(id),'Guia ausente: '+id);
 const describedFields=new Set(context.window.CONTINUE_NODE_FIELD_GROUPS.flatMap(([keys])=>keys));
@@ -76,7 +85,7 @@ for(const axis of ['column','row']){
   assert.ok(page.includes('terreno.tilemap.'+axis+'(touch.x, touch.y)'),'Fórmula de toque ausente: '+axis);
   assert.ok(page.includes('terreno.tilemap.'+axis+'(personagem.x, personagem.y)'),'Fórmula de posição ausente: '+axis);
 }
-for(const file of ['index.html','app.js','guides.js','behaviors.js','examples.js','node-pages.js']){
+for(const file of ['index.html','app.js','guides.js','behaviors.js','examples.js']){
   const body=read(file);
   assert.ok(!/C:\\Users|Downloads[\\/]|expo\s+go|react\s+native|ui-icons\.json|runtime-shared/i.test(body),'Detalhe interno indevido no arquivo público: '+file);
   for(const m of body.matchAll(/["']#(\/[^"']*)["']/g))assert.ok(routes.has(m[1]),'Link desconhecido: '+m[1]);
@@ -86,6 +95,23 @@ assert.ok(read('app.css').includes("url('./assets/inter-latin.woff2')"),'Fonte l
 assert.ok(fs.existsSync(path.join(dist,'assets/Inter-LICENSE.txt')),'Licença da fonte ausente');
 for(const name of fs.readdirSync(dist).filter(f=>f.endsWith('.js'))){const result=spawnSync(process.execPath,['--check',path.join(dist,name)],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);}
 for(const name of ['serve.mjs','sync-reference.mjs']){const result=spawnSync(process.execPath,['--check',path.join(root,'tools',name)],{encoding:'utf8'});assert.equal(result.status,0,result.stderr);}
+
+const localeFiles=['en','es','fr','de','it'];
+const sharedLocale={window:{}};
+if(fs.existsSync(path.join(dist,'locales/keys.js')))new vm.Script(read('locales/keys.js')).runInNewContext(sharedLocale);
+const localeKeys=sharedLocale.window.CONTINUE_LOCALE_KEYS;
+const sample={en:'Fields',es:'Campos',fr:'Champs',de:'Felder',it:'Campi'};
+for(const language of localeFiles){
+  const locale={window:{}};
+  const name='locales/'+language+'.js';
+  new vm.Script(read(name),{filename:name}).runInNewContext(locale,{timeout:1500});
+  const values=locale.window.CONTINUE_DICTIONARY;
+  const dict=Array.isArray(values)?Object.fromEntries(localeKeys.map((key,i)=>[key,values[i]])):values;
+  assert.ok(Object.values(dict).filter(v=>typeof v==='string'&&v.trim()).length>800,'Tradução incompleta: '+language);
+  assert.equal(dict.Campos,sample[language],'Rótulo da referência: '+language);
+  assert.equal(dict['Mudar posição X']?.includes('X'),true,'Ação de movimento sem título traduzido: '+language);
+}
+
 function files(folder){return fs.readdirSync(folder,{withFileTypes:true}).flatMap(entry=>entry.isDirectory()?files(path.join(folder,entry.name)):[path.join(folder,entry.name)]);}
 const publicFiles=files(dist),bytes=publicFiles.reduce((sum,file)=>sum+fs.statSync(file).size,0);
 assert.ok(bytes<2*1024*1024,'Revise o tamanho dos arquivos públicos');

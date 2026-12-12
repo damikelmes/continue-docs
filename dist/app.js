@@ -1,15 +1,15 @@
 (() => {
   'use strict';
+  const locale=window.CONTINUE_I18N;
+  const translate=s=>locale?.text(s)??s;
+  const localize=el=>locale?.localize(el);
   const R=window.CONTINUE_REFERENCE,I=window.CONTINUE_ICONS,G=window.CONTINUE_GUIDES,B=window.CONTINUE_BEHAVIOR_DETAILS;
   const $=s=>document.querySelector(s),main=$('#main');
   if(!R||!I||!G||!B){main.innerHTML='<h1>Não foi possível abrir a documentação.</h1><p>Confira se os arquivos do site estão na mesma pasta e recarregue a página.</p>';return;}
   const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const normalize=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const slug=s=>normalize(s).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
-  const rich=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
-  const NP=window.CONTINUE_NODE_PAGES||{};
-  // {{n:id}} names a node with its editor icon and color; {{o:Label|icon}} names an option of a card.
-  const tags=s=>rich(s).replace(/\{\{n:([a-z0-9-]+)\}\}/g,(m,id)=>{const n=nm.get(id);return n?`<a class="node-tag" href="${href('/no/'+id)}" style="color:${esc(n.color)}">${icon(n.icon,n.color)}${esc(n.title)}</a>`:m;}).replace(/\{\{o:([^|}]+)\|([a-z0-9/-]+)\}\}/g,(m,label,key)=>`<span class="node-tag" style="color:${esc(I[key]?.color||'')}">${icon(key)}${label}</span>`);
+  const rich=s=>esc(translate(s)).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>');
   const href=route=>'#'+route;
   const gm=new Map(G.map(x=>[x.id,x])),nm=new Map(R.nodes.map(x=>[x.id,x])),bm=new Map(R.behaviors.map(x=>[x.id,x])),em=new Map(R.expressions.map(x=>[x.id,x]));
   const themeNames={dark:['Escuro','Fundo preto e superfícies neutras.'],light:['Claro','Branco com detalhes suaves.'],rose:['Rosa suave','Um tom rosado e acolhedor.'],gray:['Cinza','Neutro, com contraste equilibrado.'],midnight:['Azul noturno','Azul profundo e detalhes claros.']};
@@ -42,23 +42,99 @@
     <div class="group-list">${['editor','objetos-instancias','scripts','fluxos','expressoes'].map(guideLink).join('')}</div>
   </nav>`;}
   function definitions(items){return `<div class="definition-list">${items.map(([title,description,key='common/object',color=''])=>`<div class="definition-item"><h3>${iconBadge(key,color,'heading-icon')}<span>${esc(title)}</span></h3><p>${rich(description)}</p></div>`).join('')}</div>`;}
-  function section(s){return `<section id="${esc(s.id||slug(s.title))}"><h2>${esc(s.title)}</h2>${(s.paragraphs||[]).map(p=>`<p>${rich(p)}</p>`).join('')}${s.steps?`<ol class="step-list">${s.steps.map(([title,p])=>`<li><h3>${esc(title)}</h3><p>${rich(p)}</p></li>`).join('')}</ol>`:''}${s.items?definitions(s.items):''}${s.bullets?`<ul>${s.bullets.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>`:''}${s.example?example(s.example):''}${s.examples?(s.examples.map(example).join('')):''}${s.flow?flow(s.flow):''}${s.html||''}${s.note?`<aside class="callout">${icon('common/check')}<p>${rich(s.note)}</p></aside>`:''}</section>`;}
-  function example(e){return `<div class="example-box">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.formula?`<code class="formula">${esc(e.formula)}</code>`:''}${e.parts?.length?`<dl class="example-parts">${e.parts.map(([part,meaning])=>`<div><dt><code>${esc(part)}</code></dt><dd>${rich(meaning)}</dd></div>`).join('')}</dl>`:''}${e.text?`<p>${rich(e.text)}</p>`:''}</div>`;}
-  function article(page){return `<div class="article-layout" style="--page-accent:${esc(page.color||'#A78BFA')}"><article class="article"><header class="article-header"><div class="article-kicker">${page.tag?`<span class="article-tag">${esc(page.tag)}</span>`:''}<span>${esc(page.kicker||page.group||'Guia de uso')}</span></div><div class="article-title">${iconBadge(page.icon,page.color,'title-icon')}<h1>${esc(page.title)}</h1><button class="icon-button copy-link" data-copy-link aria-label="Copiar link desta página" title="Copiar link">${icon('common/link')}</button></div><p class="lead">${rich(page.description)}</p></header>${page.intro||''}${page.platform?`<div class="platform-note">${esc(page.platform)}</div>`:''}${page.sections.map(section).join('')}${page.related?.length?`<section class="related"><h2>Continue por aqui</h2><div class="group-list">${page.related.map(guideLink).join('')}</div></section>`:''}</article></div>`;}
-  function behaviorPage(b){const d=B[b.id];return article({...b,tag:'Comportamento',kicker:behaviorGroupTitles[b.category],description:b.id==='light-blocker'?'Bloqueia luz e projeta sombras com o contorno escolhido.':b.description,sections:[{title:'Para que serve',paragraphs:[d.intro]},{title:'Campos',items:d.fields},{title:'Exemplo',example:{text:d.example}},{title:'Regras',bullets:d.rules}],related:d.related});}
-  const objectNode=n=>['objects','movement','appearance','animation','collision','raycast','particles','behaviors','text','tilemap'].includes(n.category)||(n.category==='touch'&&!n.id.startsWith('condition-screen-'))||['action-center-camera-on-object','condition-object-in-camera','condition-object-entered-camera','condition-object-exited-camera'].includes(n.id);
-  function detailedNodePage(n,p,category){
-    const related=([kind,id,text])=>{const x=kind==='n'?nm.get(id):em.get(id);if(!x)return '';const color=x.color||I[x.icon]?.color;return `<li><a class="node-tag" href="${href((kind==='n'?'/no/':'/expressao/')+id)}" style="color:${esc(color)}">${icon(x.icon,color)}${esc(x.title)}</a> — ${tags(text)}</li>`;};
-    const block=b=>b.h3?`<h3>${esc(b.h3)}</h3>`:b.p?`<p>${tags(b.p)}</p>`:b.hint?`<p class="node-hint">${tags(b.hint)}</p>`:
-      b.rows?`<div class="node-rows">${b.rows.map(([l,v])=>`<div><span>${tags(l)}</span><span>${tags(v)}</span></div>`).join('')}</div>`:
-      b.ul?`<ul>${b.ul.map(x=>`<li>${tags(x)}</li>`).join('')}</ul>`:b.dl?`<dl class="node-fields">${b.dl.map(([t,x])=>`<div><dt>${esc(t)}</dt><dd>${tags(x)}</dd></div>`).join('')}</dl>`:
-      b.related?`<ul class="node-related">${b.related.map(related).join('')}</ul>`:'';
-    const sections=p.sections.map(x=>({title:x.title,html:x.blocks.map(block).join('')}));
-    const intro=`<div class="node-intro"><div class="node-intro-text">${p.intro.map(x=>`<p>${tags(x)}</p>`).join('')}</div><figure class="editor-card"><div class="editor-card-frame">${p.card}</div><figcaption>Assim o card aparece no editor.</figcaption></figure></div>`;
-    return article({...n,description:p.lead,tag:n.kind==='condition'?'Condição':'Ação',kicker:category.title,intro,sections,related:[]});
+  function section(s){return `<section id="${esc(s.id||slug(s.title))}"><h2>${esc(s.title)}</h2>${(s.paragraphs||[]).map(p=>`<p>${rich(p)}</p>`).join('')}${s.steps?`<ol class="step-list">${s.steps.map(([title,p])=>`<li><h3>${esc(title)}</h3><p>${rich(p)}</p></li>`).join('')}</ol>`:''}${s.items?definitions(s.items):''}${s.bullets?`<ul>${s.bullets.map(p=>`<li>${rich(p)}</li>`).join('')}</ul>`:''}${s.example?example(s.example):''}${s.examples?(referenceExamples(s.examples)):''}${s.flow?flow(s.flow):''}${s.note?`<aside class="callout">${icon('common/check')}<p>${rich(s.note)}</p></aside>`:''}${s.content||''}</section>`;}
+  function referenceExamples(items){
+    if(!items.length)return '';
+    return example(items[0])+(items.length>1?`<details class="extra-examples"><summary>Mais exemplos</summary>${items.slice(1).map(example).join('')}</details>`:'');
   }
+  function example(e){return `<div class="example-box">${e.title?`<h3>${esc(e.title)}</h3>`:''}${e.flow?flow(e.flow):''}${e.formula?`<code class="formula">${esc(e.formula)}</code>`:''}${e.parts?.length?`<dl class="example-parts">${e.parts.map(([part,meaning])=>`<div><dt><code>${esc(part)}</code></dt><dd>${rich(meaning)}</dd></div>`).join('')}</dl>`:''}${e.text?`<p>${rich(e.text)}</p>`:''}</div>`;}
+  function article(page){return `<div class="article-layout" style="--page-accent:${esc(page.color||'#A78BFA')}"><article class="article"><header class="article-header"><div class="article-kicker">${page.tag?`<span class="article-tag">${esc(page.tag)}</span>`:''}<span>${esc(page.kicker||page.group||'Guia de uso')}</span></div><div class="article-title">${iconBadge(page.icon,page.color,'title-icon')}<h1>${esc(page.title)}</h1><button class="icon-button copy-link" data-copy-link aria-label="Copiar link desta página" title="Copiar link">${icon('common/link')}</button></div><p class="lead">${rich(page.description)}</p></header>${page.platform?`<div class="platform-note">${esc(page.platform)}</div>`:''}${page.sections.map(section).join('')}${page.related?.length?`<section class="related"><h2>Continue por aqui</h2><div class="group-list">${page.related.map(guideLink).join('')}</div></section>`:''}</article></div>`;}
+  function behaviorPage(b){const d=B[b.id];return article({...b,tag:'Comportamento',kicker:behaviorGroupTitles[b.category],description:b.id==='light-blocker'?'Bloqueia luz e projeta sombras com o contorno escolhido.':b.description,sections:[{title:'Como funciona',paragraphs:[d.intro]},{title:'Campos',items:d.fields},{title:'Exemplo',example:{text:d.example}},{title:'Regras',bullets:d.rules}],related:d.related});}
+  const objectNode=n=>['objects','movement','appearance','animation','collision','raycast','particles','behaviors','text','tilemap'].includes(n.category)||(n.category==='touch'&&!n.id.startsWith('condition-screen-'))||['action-center-camera-on-object','condition-object-in-camera','condition-object-entered-camera','condition-object-exited-camera'].includes(n.id);
+  function positionXPage(n, category) {
+    const how = `<ul class="position-operations">
+      <li><strong>Definir como 120</strong> → vai para X = 120</li>
+      <li><strong>Somar 24</strong> → desloca 24 px à direita</li>
+      <li><strong>Subtrair 24</strong> → desloca 24 px à esquerda</li>
+      <li><strong>Multiplicar por 2</strong> → se X = 100, vai para X = 200</li>
+      <li><strong>Dividir por 2</strong> → se X = 100, vai para X = 50</li>
+    </ul>
+    <p>${rich("**Somar** e **Subtrair** aplicam o deslocamento a cada execução.")}</p>
+    <p class="position-note">Para movimento contínuo com velocidade, use <a class="inline-link" href="#/no/action-move-object-x">Mover em X</a>.</p>`;
+
+    const fields = `<dl class="position-fields">
+      <div><dt>Repetição</dt><dd>
+        ${rich("**Sempre** executa enquanto o fluxo estiver ativo. **Uma única vez** executa uma vez por ativação. **Quantidade** abre **Quantidade de vezes**. **Por tempo** abre **Tempo (s)**.")}
+      </dd></div>
+      <div><dt>Objetos</dt><dd>Escolha um ou mais objetos do projeto. O campo Instâncias define quais cópias deles vão mudar.</dd></div>
+      <div><dt>Instâncias</dt><dd>
+        Use <strong>Todas as instâncias</strong> para afetar todas as cópias ou <strong>Da condição</strong> para usar só as instâncias verificadas pela condição do fluxo.
+        <details class="position-extra">
+          <summary>Outras formas de selecionar instâncias</summary>
+          <ul class="position-field-options">
+            <li><strong>Instância específica</strong> e <strong>Exceto a instância</strong> usam o <strong>Número da instância</strong> para incluir ou excluir uma cópia.</li>
+            <li><strong>Número menor que</strong>, <strong>Número menor ou igual a</strong>, <strong>Número maior que</strong> e <strong>Número maior ou igual a</strong> comparam com o valor informado em <strong>Número da instância</strong>.</li>
+            <li><strong>Entre números</strong> e <strong>Fora do intervalo</strong> usam <strong>Número mínimo</strong> e <strong>Número máximo</strong>. Entre números inclui os limites.</li>
+            <li><strong>Números específicos</strong> abre <strong>Números das instâncias</strong>. Separe os números ou expressões com ponto e vírgula, como <code>1; 3</code>.</li>
+            <li><strong>Primeira instância</strong>, <strong>Última instância</strong> e <strong>Uma instância aleatória</strong> escolhem uma cópia da lista atual.</li>
+          </ul>
+        </details>
+      </dd></div>
+      <div><dt>Operação</dt><dd>${rich("**Definir como** troca a coordenada. **Somar**, **Subtrair**, **Multiplicar** e **Dividir** usam o X atual. Dividir por zero mantém o X atual.")}</dd></div>
+      <div><dt>Posição X</dt><dd>${rich("Informe um número ou uma expressão. A lupa abre a busca de expressões. O valor funciona como coordenada em **Definir como**, deslocamento em **Somar** ou **Subtrair** e fator em **Multiplicar** ou **Dividir**.")}</dd></div>
+    </dl>`;
+    const demo = `<div class="example-box position-example">
+      <h3>Colocar o Personagem em X = 120</h3>
+      ${flow(['condition-scene-started', n.id])}
+      <ul class="position-operations">
+        <li>Repetição <strong>Uma única vez</strong></li>
+        <li>Objetos <strong>Personagem</strong></li>
+        <li>Instâncias <strong>Todas as instâncias</strong></li>
+        <li>Operação <strong>Definir como</strong></li>
+        <li>Posição X <code>120</code></li>
+      </ul>
+      <p>${rich("Quando a cena começa, o Personagem vai para **X = 120**. A altura (Y) permanece igual.")}</p>
+    </div>
+    <details class="position-extra">
+      <summary>Manter um marcador perto da borda da câmera</summary>
+      <p>No script da cena, coloque a ação em um fluxo sem condição e use <strong>Repetição → Sempre</strong>. Em <strong>Objetos</strong>, escolha <strong>Marcador</strong>. Em <strong>Posição X</strong>, use <strong>Definir como</strong> com <code>camera.left + 24</code>.</p>
+      <p>O Marcador fica 24 px à direita da borda esquerda da câmera, mesmo com a câmera se movendo. A ação só ajusta X. Para um placar fixo na tela, use uma <a class="inline-link" href="#/guia/camadas">camada fixa na tela</a>.</p>
+    </details>
+    <details class="position-extra">
+      <summary>Posicionar um Aviso ao lado do Personagem</summary>
+      <p>Depois de <strong>Cena começou</strong>, selecione <strong>Aviso</strong>. Em <strong>Posição X</strong>, use <strong>Definir como</strong> com <code>personagem.right + 24</code>. Se a borda direita do Personagem estiver em <code>X = 100</code>, o Aviso começa em <code>X = 124</code>. Use o nome do seu objeto na expressão.</p>
+      <p>Se quiser que o Aviso acompanhe o Personagem na horizontal, coloque a ação em um fluxo sem condição e use <strong>Repetição → Sempre</strong>.</p>
+    </details>`;
+    return article({
+      ...n, tag: 'Ação', kicker: category.title,
+      description: 'Muda a coordenada horizontal de um objeto, em pixels. O eixo Y permanece igual.',
+      sections: [
+        {title: 'Como funciona', content: how},
+        {title: 'Campos', content: fields},
+        {title: 'Exemplo', content: demo}
+      ],
+      related: ['fluxos', 'expressoes']
+    });
+  }
+  function nodeFields(n, context){
+    const card=window.CONTINUE_NODE_CARD_FIELDS?.[n.id];
+    if(!card)return {items:context};
+    const lookup=new Map(context.map(([title,description])=>[normalize(title),description]));
+    const rows=card.map(([title,description,when])=>[title,lookup.get(normalize(title))||description,when]);
+    const show=items=>'<dl class="position-fields">'+items.map(([title,description,when])=>'<div><dt>'+esc(title)+'</dt><dd>'+rich(description)+(when?'<small class="field-when">'+esc(when)+'</small>':'')+'</dd></div>').join('')+'</dl>';
+    const standard=rows.filter(([, ,when])=>!when), extra=rows.filter(([, ,when])=>when);
+    const missing=context.filter(([title])=>!rows.some(([name])=>normalize(name)===normalize(title))&&
+      !['Objetos','Instâncias','Verificação','Camada','Escolher tecla','Som e canal','Comparação e valor'].includes(title));
+    return {
+      items:[],
+      paragraphs:rows.length||missing.length?[]:['Este nó não tem campos próprios.'],
+      content:show(standard)+(extra.length?'<details class="extra-examples conditional-fields"><summary>Campos que aparecem conforme a opção</summary>'+show(extra)+'</details>':'')+
+        (missing.length?'<details class="extra-examples conditional-fields"><summary>Mais detalhes de configuração</summary>'+definitions(missing)+'</details>':'')
+    };
+  }
+
   function nodePage(n){const category=R.categories.find(c=>c.id===n.category),condition=n.kind==='condition';let fields=[];
-    if(NP[n.id])return detailedNodePage(n,NP[n.id],category);
+    if(n.id==='action-set-object-x')return positionXPage(n,category);
     if(objectNode(n))fields=[n.category==='tilemap'?['Mapa','Escolha o objeto que tem o Mapa de blocos que deseja usar.','behavior/tilemap','#34D399']:['Objetos','Escolha o modelo de objeto que participa da regra. Nos campos com seleção múltipla, você pode escolher vários.','common/object','#A78BFA'],[condition?'Verificação':'Instâncias',condition?'Escolha quais instâncias devem atender à regra. Qualquer instância e Todas as instâncias têm resultados diferentes.':'Escolha quais instâncias recebem a mudança. Os filtros permitem usar números e expressões.','instance/all','#38BDF8']];
     if(n.id==='action-create-object')fields=[['Objetos','Escolha um ou mais modelos para criar novas cópias.','common/object','#A78BFA'],['Quantidade','Informe quantas instâncias serão criadas por execução.','common/quantity','#60A5FA'],['Posição X e Y','Defina onde as novas instâncias aparecem. Os campos também aceitam expressões.','property/x','#60A5FA'],['Camada','Escolha em qual camada as instâncias serão criadas.','layer/stack','#FB923C']];
     if(n.id==='condition-object-flipped')fields.push(['Verificar e direção','Escolha Objeto, Sprite, Forma ou Texto e depois Horizontal ou Vertical.','flip-axis/horizontal','#34D399']);
@@ -69,15 +145,24 @@
     fields.push(...window.CONTINUE_NODE_FIELD_GROUPS.filter(([ids])=>ids.includes(n.id)).flatMap(([,items])=>items));
     const custom=window.CONTINUE_NODE_EXAMPLES[n.id];
     const linked=custom?.[2]&&nm.has(custom[2])?custom[2]:null;
-    const examples=window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]||(custom?[{title:custom[0],text:custom[1]}]:[]);
-    const rules=[];if(condition){if(n.id==='condition-object-visible')rules.push('Consulta o estado de visibilidade do objeto. Não verifica se ele aparece dentro da câmera.');if(objectNode(n))rules.push('A seleção de instâncias faz parte da verificação. Basta uma ou todas precisam atender, conforme a opção escolhida.');}
-    if(n.category==='window')rules.push('Estas opções são específicas da janela no Windows. Não controlam a orientação de um celular.');
-    if(n.category==='raycast')rules.push('Escolha um raio existente no objeto. O nome identifica qual raio será consultado.');
+    const continuous=['action-move-object-x','action-move-object-y','action-move-object-angle','action-follow-object','action-orbit-object'].includes(n.id);
+    const examples=window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]||(custom?[{
+      title:custom[0],
+      text:custom[1]+(continuous?' No script da cena, coloque a ação em um fluxo sem condição e use Repetição → Sempre.':'')
+    }]:[]);
+    const rules=[];
+    if(condition&&n.id==='condition-object-visible')rules.push('Consulta o estado de visibilidade do objeto. Use a condição de câmera para verificar o enquadramento.');
+    if(condition&&fields.some(([title])=>title==='Verificação'))rules.push('A opção de verificação define se basta uma instância, se todas precisam atender ou se somente as selecionadas serão verificadas.');
+    if(n.category==='raycast')rules.push('Escolha um raio existente no objeto. O nome identifica qual raio consultar.');
     if(n.category==='particles')rules.push('Um objeto pode ter vários efeitos. Confira o nome do efeito escolhido.');
-    const sections=[...(fields.length?[{title:'Campos',items:fields}]:[]),
-      ...(examples.length?[{title:examples.length===1?'Exemplo':'Exemplos',examples,flow:linked&&!window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]?(condition?[n.id,linked]:[linked,n.id]):null}]:[]),
-      ...(rules.length?[{title:'O que acontece',bullets:rules}]:[]),
-      ...(!fields.length&&!examples.length&&!rules.length?[{title:'Como usar',paragraphs:[condition?'Conecte abaixo os nós que devem continuar quando a condição for atendida.':'Conecte a ação no ponto do fluxo em que o efeito deve acontecer.']}]:[])];
+    const how=condition
+      ?'Coloque esta condição acima dos nós que dependem dela. Os próximos nós continuam quando a verificação for atendida.'
+      :'Coloque a ação abaixo da condição que deve dispará-la. Confira a opção Repetição para controlar quantas vezes ela roda.';
+    const sections=[{title:'Como funciona',paragraphs:[how],bullets:rules},
+      {title:'Campos',...nodeFields(n,fields)},
+      ...(examples.length?[{title:'Exemplo',examples:examples.map((e,i)=>i===0&&linked&&!continuous&&!window.CONTINUE_NODE_FIELD_EXAMPLES[n.id]
+        ?{...e,flow:condition?[n.id,linked]:[linked,n.id]}:e)}]:[])];
+
     const guide={tilemap:'mapa-de-blocos',saving:'salvamento'}[n.category];
     return article({...n,tag:condition?'Condição':'Ação',kicker:category.title,platform:n.category==='window'?'Recurso específico de Windows. A exportação para Windows ainda não está disponível nesta versão.':'',sections,related:[guide||'fluxos',objectNode(n)?'instancias':'scripts','expressoes']});
   }
@@ -146,7 +231,7 @@
   function expressionPage(e){
     const {use,examples}=expressionExamples(e),objectReference=!!(e.property||e.objectVariable);
     return article({...e,kicker:"Expressões · "+R.expressionCategories.find(c=>c.id===e.category).title,color:I[e.icon]?.color||"#A78BFA",sections:[
-      {title:"Como usar",paragraphs:[use||(objectReference?"Use o valor atual do objeto numa comparação ou num campo compatível. Substitua Personagem pelo nome do seu objeto.":"Use o resultado em uma comparação ou em um campo que aceite esse tipo de valor. Confira a unidade antes de fazer cálculos.")]},
+      {title:"Como funciona",paragraphs:[use||(objectReference?"Use o valor atual do objeto numa comparação ou num campo compatível. Substitua Personagem pelo nome do seu objeto.":"Use o resultado em uma comparação ou em um campo que aceite esse tipo de valor. Confira a unidade antes de fazer cálculos.")]},
       {title:examples.length===1?"Exemplo":"Exemplos",examples}
     ],related:["expressoes",e.category==="tilemap"?"mapa-de-blocos":e.category==="variables"?"variaveis":e.category==="camera"?"camera":objectReference?"instancias":"fluxos"]});
   }
@@ -158,7 +243,7 @@
     if(type==='expressoes')return R.expressionCategories;
     return [...R.categories].sort((a,b)=>type==='acoes'?a.actionOrder-b.actionOrder:a.conditionOrder-b.conditionOrder);}
   let visibleCatalog=new Map();
-  function catalogBody(type,query=''){visibleCatalog=new Map();const q=normalize(query.trim()),tokens=q.split(/\s+/).filter(Boolean);const items=catalogItems(type).filter(n=>tokens.every(t=>normalize(n.title+' '+n.description+' '+(n.search||'')).includes(t)));if(!items.length)return `<div class="empty-results">${icon('common/search')}Nenhum resultado para esta busca.<p>Tente outro nome ou uma palavra mais curta.</p></div>`;
+  function catalogBody(type,query=''){visibleCatalog=new Map();const q=normalize(query.trim()),tokens=q.split(/\s+/).filter(Boolean);const items=catalogItems(type).filter(n=>tokens.every(t=>normalize(translate(n.title)+' '+translate(n.description)+' '+(n.search||'')).includes(t)));if(!items.length)return `<div class="empty-results">${icon('common/search')}Nenhum resultado para esta busca.<p>Tente outro nome ou uma palavra mais curta.</p></div>`;
     return catalogGroups(type).map(c=>{const children=items.filter(n=>n.category===c.id);if(!children.length)return '';visibleCatalog.set(String(c.id),children);return `<details class="catalog-group" data-category="${esc(c.id)}" ${q?'open':''}><summary>${icon(c.icon,c.color)}<span class="row-copy"><span class="group-title">${esc(c.title)}</span>${c.description?`<span class="group-description">${esc(c.description)}</span>`:''}</span><span class="group-count">${children.length}</span>${chevron()}</summary><div class="catalog-children">${q?catalogRows(type,children):''}</div></details>`;}).join('');}
   function catalogRows(type,items){return items.map(n=>row(n.title,n.description,n.icon,n.color,catalogRoute(type,n))).join('');}
   function catalog(type){activeCatalog=type;catalogQuery='';const [title,description,key,color]=catalogInfo[type];return `<header class="catalog-header"><div class="eyebrow">REFERÊNCIA</div><div class="article-title">${icon(key,color)}<h1>${title}</h1></div><p style="margin-top:17px">${description} Abra uma categoria para ver os itens.</p></header><label class="local-search">${icon('common/search')}<input type="search" id="catalog-search" placeholder="Buscar ${title.toLowerCase()}…" aria-label="Buscar ${title.toLowerCase()}" autocomplete="off"></label><div id="catalog-body">${catalogBody(type)}</div>${type==='expressoes'?'<aside class="callout">'+icon('common/search')+'<div><h3>Valores do seu projeto</h3><p>Na lupa do app, raios, sons e variáveis aparecem conforme você cria esses recursos.</p></div></aside>':''}`;}
@@ -167,23 +252,24 @@
   function routeMeta(route){const parts=route.split('/').filter(Boolean);if(!parts.length)return ['Início'];if(parts[0]==='guia')return ['Guias',gm.get(parts[1])?.title||'Página'];if(catalogInfo[parts[0]])return ['Referência',catalogInfo[parts[0]][0]];if(parts[0]==='comportamento')return ['Comportamentos',bm.get(parts[1])?.title||'Página'];if(parts[0]==='expressao')return ['Expressões',em.get(parts[1])?.title||'Página'];if(parts[0]==='no'){const n=nm.get(parts[1]);return [n?.kind==='condition'?'Condições':'Ações',n?.title||'Nó'];}return ['Documentação'];}
   function render(){const route=routePath();if(currentRoute)positions.set(currentRoute,scrollY);currentRoute=route;activeCatalog='';const [kind,id]=route.split('/').filter(Boolean);let title='Documentação';
     if(route==='/')main.innerHTML=home();else if(kind==='guia'&&gm.has(id)){const g=gm.get(id);main.innerHTML=article(g);title=g.title;}else if(catalogInfo[kind]&&!id){main.innerHTML=catalog(kind);title=catalogInfo[kind][0];}else if(kind==='comportamento'&&bm.has(id)){main.innerHTML=behaviorPage(bm.get(id));title=bm.get(id).title;}else if(kind==='no'&&nm.has(id)){main.innerHTML=nodePage(nm.get(id));title=nm.get(id).title;}else if(kind==='expressao'&&em.has(id)){main.innerHTML=expressionPage(em.get(id));title=em.get(id).title;}else main.innerHTML=article({title:'Página não encontrada',description:'Esse endereço não corresponde a uma página desta documentação.',icon:'common/search',sections:[{title:'Encontre o assunto',paragraphs:['Use a busca ou o menu para escolher um guia.']}],related:['primeiro-projeto']});
-    document.title=title+' · Continue';const crumbs=routeMeta(route);$('#breadcrumb').innerHTML=`<a href="#/">Documentação</a>${route==='/'?'':crumbs.map(t=>chevron()+`<span>${esc(t)}</span>`).join('')}`;
+    localize(main);document.title=translate(title)+' · Continue';const crumbs=routeMeta(route);$('#breadcrumb').innerHTML=`<a href="#/">Documentação</a>${route==='/'?'':crumbs.map(t=>chevron()+`<span>${esc(t)}</span>`).join('')}`;
     $('#navigation').querySelectorAll('a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
-    closeNavigation();main.style.animation='none';void main.offsetHeight;main.style.animation='';document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,positions.get(route)||0);requestAnimationFrame(()=>document.documentElement.style.scrollBehavior='');main.focus({preventScroll:true});
+    localize($("#breadcrumb"));closeNavigation();main.style.animation='none';void main.offsetHeight;main.style.animation='';document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,positions.get(route)||0);requestAnimationFrame(()=>document.documentElement.style.scrollBehavior='');main.focus({preventScroll:true});
   }
   function closeNavigation(){document.body.classList.remove('nav-open');$('.site-shell').inert=false;$('#nav-scrim').hidden=true;$('#menu-button').setAttribute('aria-expanded','false');$('#sidebar').removeAttribute('aria-modal');$('#sidebar').removeAttribute('role');if(matchMedia('(max-width:700px)').matches)$('#sidebar').inert=true;}
   function openNavigation(){document.body.classList.add('nav-open');$('.site-shell').inert=true;$('#nav-scrim').hidden=false;$('#menu-button').setAttribute('aria-expanded','true');$('#sidebar').inert=false;$('#sidebar').setAttribute('role','dialog');$('#sidebar').setAttribute('aria-modal','true');$('#sidebar a').focus();}
-  function notify(text){const t=$('#toast');t.textContent=text;t.classList.add('shown');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('shown'),2200);}
-  function openDialog(id){const active=document.activeElement;closeNavigation();restoreFocus=active?.closest('#sidebar')&&matchMedia('(max-width:700px)').matches?$('#menu-button'):active;const d=$('#'+id);d.showModal();if(id==='search-dialog'){$('#search-input').value='';searchKind='all';updateSearch();$('#search-input').focus();}else renderThemeOptions();}
+  function notify(text){const t=$('#toast');t.textContent=translate(text);t.classList.add('shown');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('shown'),2200);}
+  function openDialog(id){const active=document.activeElement;closeNavigation();restoreFocus=active?.closest('#sidebar')&&matchMedia('(max-width:700px)').matches?$('#menu-button'):active;const d=$('#'+id);d.showModal();localize(d);if(id==='search-dialog'){$('#search-input').value='';searchKind='all';updateSearch();$('#search-input').focus();}else renderThemeOptions();}
   function closeDialog(id){const d=$('#'+id);if(d.open)d.close();}
   function theme(){return document.documentElement.dataset.theme;}
-  function renderThemeOptions(){const options=$('#theme-options');options.setAttribute('role','radiogroup');options.setAttribute('aria-label','Tema da documentação');options.innerHTML=Object.entries(themeNames).map(([id,[title,hint]])=>`<button class="theme-option" role="radio" aria-checked="${theme()===id}" data-set-theme="${id}">${icon('theme/'+id,'var(--sub)')}<span><strong>${title}</strong><small>${hint}</small></span><span class="theme-radio" aria-hidden="true"></span></button>`).join('');}
+  function renderThemeOptions(){const options=$('#theme-options');options.setAttribute('role','radiogroup');options.setAttribute('aria-label','Tema da documentação');options.innerHTML=Object.entries(themeNames).map(([id,[title,hint]])=>`<button class="theme-option" role="radio" aria-checked="${theme()===id}" data-set-theme="${id}">${icon('theme/'+id,'var(--sub)')}<span><strong>${title}</strong><small>${hint}</small></span><span class="theme-radio" aria-hidden="true"></span></button>`).join('');localize(options);}
   const searchPages=[...G.map(g=>({route:'/guia/'+g.id,title:g.title,description:g.description,icon:g.icon,color:g.color,kind:'guide',kindLabel:'Guia'})),...R.behaviors.map(b=>({...b,route:'/comportamento/'+b.id,kind:'behavior',kindLabel:'Comportamento'})),...R.nodes.map(n=>({...n,route:'/no/'+n.id,kindLabel:n.kind==='condition'?'Condição':'Ação'})),...R.expressions.map(e=>({...e,route:'/expressao/'+e.id,kind:'expression',kindLabel:'Expressão'}))];
   function updateSearch(){const q=normalize($('#search-input').value.trim()),tokens=q.split(/\s+/).filter(Boolean);$('#search-filters').innerHTML=[['all','Tudo'],['guide','Guias'],['behavior','Comportamentos'],['action','Ações'],['condition','Condições'],['expression','Expressões']].map(([id,title])=>`<button data-search-kind="${id}" aria-pressed="${searchKind===id}">${title}</button>`).join('');
-    let results=searchPages.filter(p=>(searchKind==='all'||p.kind===searchKind)&&tokens.every(t=>normalize(p.title+' '+p.description+' '+(p.search||'')).includes(t)));
-    if(q)results.sort((a,b)=>(normalize(a.title)===q?-20:normalize(a.title).startsWith(q)?-10:normalize(a.title).includes(q)?-5:0)-(normalize(b.title)===q?-20:normalize(b.title).startsWith(q)?-10:normalize(b.title).includes(q)?-5:0));
+    let results=searchPages.filter(p=>(searchKind==='all'||p.kind===searchKind)&&tokens.every(t=>normalize(translate(p.title)+' '+translate(p.description)+' '+(p.search||'')).includes(t)));
+    if(q)results.sort((a,b)=>(normalize(translate(a.title))===q?-20:normalize(translate(a.title)).startsWith(q)?-10:normalize(translate(a.title)).includes(q)?-5:0)-(normalize(translate(b.title))===q?-20:normalize(translate(b.title)).startsWith(q)?-10:normalize(translate(b.title)).includes(q)?-5:0));
     else results=results.filter(p=>p.kind==='guide');
-    $('#search-results').innerHTML=results.length?results.slice(0,14).map(p=>`<a class="search-result" href="${href(p.route)}">${icon(p.icon,p.color)}<span><strong>${esc(p.title)}</strong><small>${esc(p.kindLabel)} · ${esc(p.description)}</small></span>${chevron()}</a>`).join(''):`<div class="empty-results">${icon('common/search')}Nenhum resultado.<p>Tente uma palavra como câmera, colisão ou variável.</p></div>`;
+    $('#search-results').innerHTML=results.length?results.slice(0,14).map(p=>`<a class="search-result" href="${href(p.route)}">${icon(p.icon,p.color)}<span><strong>${esc(p.title)}</strong><small>${esc(translate(p.kindLabel))} · ${esc(translate(p.description))}</small></span>${chevron()}</a>`).join(''):`<div class="empty-results">${icon('common/search')}Nenhum resultado.<p>Tente uma palavra como câmera, colisão ou variável.</p></div>`;
+    localize($("#search-filters"));localize($("#search-results"));
   }
   let searchTimer;
   document.addEventListener('click',async e=>{const target=e.target.closest('button,a');if(!target)return;
@@ -196,8 +282,8 @@
     if(target.hasAttribute('data-copy-link')){try{await navigator.clipboard.writeText(location.href);notify('Link copiado.');}catch{notify('Não foi possível copiar o link.');}return;}
     if(target.tagName==='A'&&target.hash.startsWith('#/')){if($('#search-dialog').open)closeDialog('search-dialog');if(target.hash==='#'+currentRoute){closeNavigation();document.documentElement.style.scrollBehavior='auto';window.scrollTo(0,0);document.documentElement.style.scrollBehavior='';}}
   });
-  document.addEventListener('input',e=>{if(e.target.id==='search-input'){clearTimeout(searchTimer);searchTimer=setTimeout(updateSearch,70);}if(e.target.id==='catalog-search'){catalogQuery=e.target.value;$('#catalog-body').innerHTML=catalogBody(activeCatalog,catalogQuery);}});
-  document.addEventListener('toggle',e=>{if(!e.target.matches?.('details.catalog-group')||!e.target.open)return;const container=e.target.querySelector('.catalog-children');if(!container.children.length)container.innerHTML=catalogRows(activeCatalog,visibleCatalog.get(e.target.dataset.category)||[]);},true);
+  document.addEventListener('input',e=>{if(e.target.id==='search-input'){clearTimeout(searchTimer);searchTimer=setTimeout(updateSearch,70);}if(e.target.id==='catalog-search'){catalogQuery=e.target.value;$('#catalog-body').innerHTML=catalogBody(activeCatalog,catalogQuery);localize($("#catalog-body"));}});
+  document.addEventListener('toggle',e=>{if(!e.target.matches?.('details.catalog-group')||!e.target.open)return;const container=e.target.querySelector('.catalog-children');if(!container.children.length){container.innerHTML=catalogRows(activeCatalog,visibleCatalog.get(e.target.dataset.category)||[]);localize(container);}},true);
   document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){e.preventDefault();if($('#search-dialog').open)closeDialog('search-dialog');else openDialog('search-dialog');}
     if(e.key==='Escape'&&document.body.classList.contains('nav-open')){closeNavigation();$('#menu-button').focus();}
     if($('#theme-dialog').open&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){const options=[...$('#theme-options').querySelectorAll('button')];const i=options.indexOf(document.activeElement);if(i>=0){e.preventDefault();const forward=e.key==='ArrowDown'||e.key==='ArrowRight';options[(i+(forward?1:options.length-1))%options.length].click();}}
@@ -207,5 +293,5 @@
   for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});d.addEventListener('close',()=>{restoreFocus?.focus?.({preventScroll:true});});}
   $('#menu-button').addEventListener('click',()=>document.body.classList.contains('nav-open')?closeNavigation():openNavigation());$('#nav-scrim').addEventListener('click',closeNavigation);
   matchMedia('(max-width:700px)').addEventListener('change',e=>{closeNavigation();$('#sidebar').inert=e.matches;});
-  window.addEventListener('hashchange',render);navigation();hydrate();render();
+  locale?.initialize();window.addEventListener('hashchange',render);navigation();localize($("#navigation"));hydrate();render();
 })();

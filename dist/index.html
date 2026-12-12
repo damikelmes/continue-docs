@@ -11,12 +11,27 @@
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./app.css">
   <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
+  <script>
+    (() => {
+      let lang = new URLSearchParams(location.search).get('lang');
+      if (!lang) try { lang = localStorage.getItem('continue-docs-language'); } catch {}
+      const available = ['pt-BR','en','es','fr','de','it'];
+      window.CONTINUE_LANGUAGE = available.includes(lang) ? lang : 'pt-BR';
+      if (window.CONTINUE_LANGUAGE !== 'pt-BR') {
+        document.write('<script src="' + './locales/keys.js"><\/script>');
+        document.write('<script src="' + './locales/' + window.CONTINUE_LANGUAGE + '.js"><\/script>');
+      }
+    })();
+  </script>
+  <script src="./i18n-reviewed.js" defer></script>
+  <script src="./i18n.js" defer></script>
+
   <script src="./icons.js" defer></script>
   <script src="./reference.js" defer></script>
   <script src="./guides.js" defer></script>
   <script src="./behaviors.js" defer></script>
   <script src="./examples.js" defer></script>
-  <script src="./node-pages.js" defer></script>
+  <script src="./node-fields.js" defer></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -30,7 +45,7 @@
   <div class="site-shell">
     <header class="topbar">
       <div class="topbar-leading"><button class="icon-button mobile-menu" id="menu-button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="sidebar"><span data-icon="common/menu"></span></button><div class="breadcrumb" id="breadcrumb">Documentação</div></div>
-      <div class="topbar-actions"><button class="icon-button" data-search aria-label="Buscar na documentação"><span data-icon="common/search"></span></button><button class="icon-button top-theme" data-theme-button aria-label="Escolher tema"><span data-icon="theme/dark"></span></button></div>
+      <div class="topbar-actions"><label class="docs-language"><span class="skip-label">Idioma</span><select id="docs-language" aria-label="Idioma da documentação"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select></label><button class="icon-button" data-search aria-label="Buscar na documentação"><span data-icon="common/search"></span></button><button class="icon-button top-theme" data-theme-button aria-label="Escolher tema"><span data-icon="theme/dark"></span></button></div>
     </header>
     <main id="main" tabindex="-1"></main>
     <footer class="site-footer"><a href="#/" class="footer-brand">Continue</a><a href="#/guia/sobre">Sobre esta documentação <span aria-hidden="true">↗</span></a></footer>
