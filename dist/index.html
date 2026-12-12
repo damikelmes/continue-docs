@@ -9,7 +9,7 @@
   <title>Continue · Documentação</title>
   <link rel="icon" href="./assets/favicon.svg?v=961db92e0be9" type="image/svg+xml">
   <link rel="preload" href="./assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./app.css?v=006f660e3230">
+  <link rel="stylesheet" href="./app.css?v=de38e663b837">
   <script>try{const t=localStorage.getItem('continue-docs-theme');if(['dark','light','rose','gray','midnight'].includes(t))document.documentElement.dataset.theme=t}catch{}</script>
   <script>
     (() => {
@@ -33,7 +33,7 @@
   <script src="./behaviors.js?v=d72a2e9eda99" defer></script>
   <script src="./examples.js?v=bd380cb7030e" defer></script>
   <script src="./node-fields.js?v=b817c3a823b1" defer></script>
-  <script src="./app.js?v=5f097d8499c2" defer></script>
+  <script src="./app.js?v=a2c87c7263be" defer></script>
 </head>
 <body>
   <a class="skip" href="#main">Pular para o conteúdo</a>
@@ -48,7 +48,7 @@
       <div class="topbar-leading"><button class="icon-button mobile-menu" id="menu-button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="sidebar"><span data-icon="common/menu"></span></button><div class="breadcrumb" id="breadcrumb">Documentação</div></div>
       <div class="topbar-actions">
         <button class="icon-button" data-search aria-label="Buscar na documentação"><span data-icon="common/search"></span></button>
-        <button class="icon-button settings-trigger" data-settings-button aria-label="Configurações" aria-haspopup="dialog" aria-controls="theme-dialog"><span data-icon="app-page/settings"></span><span class="settings-trigger-label">Configurações</span></button>
+        <button class="icon-button settings-trigger" data-settings-button aria-expanded="false" aria-label="Configurações" aria-haspopup="dialog" aria-controls="theme-dialog"><span data-icon="app-page/settings"></span><span class="settings-trigger-label">Configurações</span></button>
       </div>
     </header>
     <main id="main" tabindex="-1"></main>
@@ -61,10 +61,11 @@
     <div id="search-results" class="search-results" aria-live="polite"></div>
     <div class="dialog-foot">Use a busca para encontrar uma página ou um recurso.</div>
   </dialog>
-  <dialog id="theme-dialog" class="theme-dialog" aria-labelledby="theme-title">
+  <div id="settings-scrim" aria-hidden="true"></div>
+  <section id="theme-dialog" class="theme-dialog" role="dialog" aria-modal="true" aria-labelledby="theme-title" tabindex="-1" inert>
     <div class="dialog-head">
       <h2 id="theme-title">Configurações</h2>
-      <button class="icon-button" data-close-dialog="theme-dialog" aria-label="Fechar"><span data-icon="common/close"></span></button>
+      <button class="icon-button" data-close-settings aria-label="Fechar"><span data-icon="common/close"></span></button>
     </div>
     <h3 class="settings-theme-heading">Tema</h3>
     <div id="theme-options" role="radiogroup" aria-label="Tema da documentação"></div>
@@ -73,7 +74,7 @@
       <span>Idioma</span>
       <select id="docs-language" data-language-picker aria-label="Idioma da documentação"><option value="pt-BR">Português</option><option value="en">English</option><option value="es">Español</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="it">Italiano</option></select>
     </label>
-  </dialog>
+  </section>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <noscript><div class="noscript">Ative o JavaScript para navegar pela documentação da Continue.</div></noscript>
 </body>

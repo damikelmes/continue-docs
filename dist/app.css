@@ -1,7 +1,7 @@
 @charset "UTF-8";
 @font-face{font-family:Inter;src:url('./assets/inter-latin.woff2') format('woff2');font-style:normal;font-weight:100 900;font-display:swap}
 html{scrollbar-gutter:stable}
-body:has(dialog[open]){overflow:hidden}
+body:has(dialog[open]),body.settings-open{overflow:hidden}
 
 :root{--bg:#000;--card:#19181b;--hover:#242326;--field:#131214;--line:#2b292e;--text:#fafafa;--sub:#c9c6cd;--muted:#a6a1ad;--purple:#a78bfa;--blue:#60a5fa;--green:#4ade80;--orange:#fb923c;--danger:#fb7185;--sidebar:260px;--radius:17px;--accent-surface:color-mix(in srgb,var(--purple) 12%,var(--bg));color-scheme:dark}
 
@@ -271,7 +271,7 @@ main{padding:40px 28px 55px}
 }
 
 @media(max-width:700px){:root{--sidebar:0px}
-.sidebar{width:min(300px,86vw);transform:translateX(-103%);transition:transform .18s ease-out;box-shadow:20px 0 80px #0004;padding-top:max(29px,env(safe-area-inset-top))}
+.sidebar{width:min(300px,86vw);transform:translateX(-103%);transition:transform var(--panel-slide);box-shadow:20px 0 80px #0004;padding-top:max(29px,env(safe-area-inset-top))}
 .nav-open .sidebar{transform:none}
 .nav-open{overflow:hidden}
 .nav-scrim{position:fixed;inset:0;z-index:19;background:#0009;backdrop-filter:blur(2px)}
@@ -415,7 +415,7 @@ a:after{content:none}
 .field-when{display:block;font-size:12px;color:var(--muted);margin-top:4px}
 
 /* Settings sit by the toolbar on wide screens and rise from the bottom on phones. */
-:root{--topbar-gutter:42px}
+:root{--topbar-gutter:42px;--panel-slide:.18s ease-out}
 .topbar{padding-inline:var(--topbar-gutter)}
 .settings-trigger{
   width:auto;
@@ -429,6 +429,13 @@ a:after{content:none}
 .settings-trigger .icon{width:19px;height:19px}
 .theme-dialog{
   position:fixed;
+  z-index:31;
+  visibility:hidden;
+  pointer-events:none;
+  overflow:auto;
+  overscroll-behavior:contain;
+  border:1px solid var(--line);
+  color:var(--text);
   inset:70px var(--topbar-gutter) auto auto;
   width:340px;
   margin:0;
@@ -437,7 +444,17 @@ a:after{content:none}
   background:var(--field);
   box-shadow:0 12px 44px #0007;
 }
-.theme-dialog::backdrop{background:#0004;backdrop-filter:none}
+.settings-open .theme-dialog{visibility:visible;pointer-events:auto}
+.theme-dialog:focus{outline:none}
+#settings-scrim{
+  position:fixed;
+  inset:0;
+  z-index:30;
+  visibility:hidden;
+  pointer-events:none;
+  background:#0004;
+}
+.settings-open #settings-scrim{visibility:visible;pointer-events:auto}
 .theme-dialog .dialog-head{padding:10px 16px 6px}
 .theme-dialog .dialog-head h2{font-size:17px}
 .theme-dialog .dialog-head .icon-button{background:transparent}
@@ -532,8 +549,12 @@ a:after{content:none}
     border-radius:20px 20px 0 0;
     box-shadow:0 -12px 50px #0007;
   }
-  .theme-dialog::backdrop{background:#0006}
-  .theme-dialog[open]{animation:settings-rise .16s ease-out}
+  #settings-scrim{background:#0006}
+  .theme-dialog{
+    transform:translateY(103%);
+    transition:transform var(--panel-slide),visibility 0s linear .18s;
+  }
+  .settings-open .theme-dialog{transform:none;transition-delay:0s}
   .theme-dialog .dialog-head{
     padding-inline:max(16px,env(safe-area-inset-left)) max(16px,env(safe-area-inset-right));
   }
@@ -553,5 +574,4 @@ a:after{content:none}
   }
   .settings-language select{min-height:44px;font-size:16px}
 }
-@keyframes settings-rise{from{transform:translate3d(0,24px,0)}to{transform:translate3d(0,0,0)}}
-@media(prefers-reduced-motion:reduce){.theme-dialog[open]{animation:none}}
+@media(prefers-reduced-motion:reduce){.theme-dialog{transition:none}}

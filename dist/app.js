@@ -250,7 +250,7 @@
   const positions=new Map();let currentRoute='',searchKind='all',restoreFocus=null,toastTimer;
   function routePath(){let route=location.hash.slice(1)||'/';try{route=decodeURIComponent(route);}catch{return '/';}return route.replace(/\/$/,'')||'/';}
   function routeMeta(route){const parts=route.split('/').filter(Boolean);if(!parts.length)return ['Início'];if(parts[0]==='guia')return ['Guias',gm.get(parts[1])?.title||'Página'];if(catalogInfo[parts[0]])return ['Referência',catalogInfo[parts[0]][0]];if(parts[0]==='comportamento')return ['Comportamentos',bm.get(parts[1])?.title||'Página'];if(parts[0]==='expressao')return ['Expressões',em.get(parts[1])?.title||'Página'];if(parts[0]==='no'){const n=nm.get(parts[1]);return [n?.kind==='condition'?'Condições':'Ações',n?.title||'Nó'];}return ['Documentação'];}
-  function render(){const route=routePath();if(currentRoute)positions.set(currentRoute,scrollY);currentRoute=route;activeCatalog='';const [kind,id]=route.split('/').filter(Boolean);let title='Documentação';
+  function render(){if(settingsOpen())setSettingsOpen(false);const route=routePath();if(currentRoute)positions.set(currentRoute,scrollY);currentRoute=route;activeCatalog='';const [kind,id]=route.split('/').filter(Boolean);let title='Documentação';
     if(route==='/')main.innerHTML=home();else if(kind==='guia'&&gm.has(id)){const g=gm.get(id);main.innerHTML=article(g);title=g.title;}else if(catalogInfo[kind]&&!id){main.innerHTML=catalog(kind);title=catalogInfo[kind][0];}else if(kind==='comportamento'&&bm.has(id)){main.innerHTML=behaviorPage(bm.get(id));title=bm.get(id).title;}else if(kind==='no'&&nm.has(id)){main.innerHTML=nodePage(nm.get(id));title=nm.get(id).title;}else if(kind==='expressao'&&em.has(id)){main.innerHTML=expressionPage(em.get(id));title=em.get(id).title;}else main.innerHTML=article({title:'Página não encontrada',description:'Esse endereço não corresponde a uma página desta documentação.',icon:'common/search',sections:[{title:'Encontre o assunto',paragraphs:['Use a busca ou o menu para escolher um guia.']}],related:['primeiro-projeto']});
     localize(main);document.title=translate(title)+' · Continue';const crumbs=routeMeta(route);$('#breadcrumb').innerHTML=`<a href="#/">Documentação</a>${route==='/'?'':crumbs.map(t=>chevron()+`<span>${esc(t)}</span>`).join('')}`;
     $('#navigation').querySelectorAll('a').forEach(a=>{if(a.hash==='#'+route)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
@@ -271,6 +271,20 @@
       updateSearch();
       $('#search-input').focus();
     }
+  }
+  const settingsPanel=$('#theme-dialog');
+  const settingsTrigger=$('[data-settings-button]');
+  function settingsOpen(){return document.body.classList.contains('settings-open');}
+  function setSettingsOpen(open){
+    if(open===settingsOpen())return;
+    if(open)closeNavigation();
+    settingsPanel.inert=!open;
+    $('.site-shell').inert=open;
+    $('#sidebar').inert=open||matchMedia('(max-width:700px)').matches;
+    $('.skip').inert=open;
+    settingsTrigger.setAttribute('aria-expanded',String(open));
+    document.body.classList.toggle('settings-open',open);
+    (open?settingsPanel:settingsTrigger).focus({preventScroll:true});
   }
   function closeDialog(id){const d=$('#'+id);if(d.open)d.close();}
   function theme(){return document.documentElement.dataset.theme;}
@@ -302,7 +316,8 @@
   document.addEventListener('click',async e=>{const target=e.target.closest('button,a');if(!target)return;
     if(target.classList.contains('skip')){e.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({behavior:'auto'});return;}
     if(target.hasAttribute('data-search')){openDialog('search-dialog');return;}
-    if(target.hasAttribute('data-settings-button')){openDialog('theme-dialog');return;}
+    if(target.hasAttribute('data-settings-button')){setSettingsOpen(true);return;}
+    if(target.hasAttribute('data-close-settings')){setSettingsOpen(false);return;}
     if(target.dataset.closeDialog){closeDialog(target.dataset.closeDialog);return;}
     if(target.dataset.setTheme){selectTheme(target);return;}
     if(target.dataset.searchKind){searchKind=target.dataset.searchKind;updateSearch();$('#search-filters [data-search-kind="'+searchKind+'"]').focus();return;}
@@ -311,14 +326,26 @@
   });
   document.addEventListener('input',e=>{if(e.target.id==='search-input'){clearTimeout(searchTimer);searchTimer=setTimeout(updateSearch,70);}if(e.target.id==='catalog-search'){catalogQuery=e.target.value;$('#catalog-body').innerHTML=catalogBody(activeCatalog,catalogQuery);localize($("#catalog-body"));}});
   document.addEventListener('toggle',e=>{if(!e.target.matches?.('details.catalog-group')||!e.target.open)return;const container=e.target.querySelector('.catalog-children');if(!container.children.length){container.innerHTML=catalogRows(activeCatalog,visibleCatalog.get(e.target.dataset.category)||[]);localize(container);}},true);
-  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!$('#theme-dialog').open){e.preventDefault();if($('#search-dialog').open)closeDialog('search-dialog');else openDialog('search-dialog');}
+  document.addEventListener('keydown',e=>{if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'&&!settingsOpen()){e.preventDefault();if($('#search-dialog').open)closeDialog('search-dialog');else openDialog('search-dialog');}
+    if(settingsOpen()){
+      if(e.key==='Escape'&&!e.defaultPrevented){e.preventDefault();setSettingsOpen(false);return;}
+      if(e.key==='Tab'){
+        const controls=[...settingsPanel.querySelectorAll('button,select')];
+        const edge=e.shiftKey?controls[0]:controls.at(-1);
+        if(document.activeElement===edge||document.activeElement===settingsPanel){
+          e.preventDefault();
+          (e.shiftKey?controls.at(-1):controls[0]).focus();
+        }
+      }
+    }
     if(e.key==='Escape'&&document.body.classList.contains('nav-open')){closeNavigation();$('#menu-button').focus();}
-    if($('#theme-dialog').open&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){const options=[...$('#theme-options').querySelectorAll('button')];const i=options.indexOf(document.activeElement);if(i>=0){e.preventDefault();const forward=e.key==='ArrowDown'||e.key==='ArrowRight';options[(i+(forward?1:options.length-1))%options.length].click();}}
+    if(settingsOpen()&&['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(e.key)){const options=[...$('#theme-options').querySelectorAll('button')];const i=options.indexOf(document.activeElement);if(i>=0){e.preventDefault();const forward=e.key==='ArrowDown'||e.key==='ArrowRight';options[(i+(forward?1:options.length-1))%options.length].click();}}
     if($('#search-dialog').open&&['ArrowDown','ArrowUp'].includes(e.key)){const rows=[...$('#search-results').querySelectorAll('a')];if(rows.length){e.preventDefault();const i=rows.indexOf(document.activeElement),next=e.key==='ArrowDown'?Math.min(rows.length-1,i+1):i-1;if(next<0)$('#search-input').focus();else rows[next].focus();}}
     if(e.key==='Tab'&&document.body.classList.contains('nav-open')){const focusable=[...$('#sidebar').querySelectorAll('a,button,summary')].filter(el=>el.offsetParent!==null);const first=focusable[0],last=focusable.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}
   });
   for(const d of document.querySelectorAll('dialog')){d.addEventListener('click',e=>{if(e.target!==d)return;const r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close();});d.addEventListener('close',()=>{restoreFocus?.focus?.({preventScroll:true});});}
+  $('#settings-scrim').addEventListener('click',()=>setSettingsOpen(false));
   $('#menu-button').addEventListener('click',()=>document.body.classList.contains('nav-open')?closeNavigation():openNavigation());$('#nav-scrim').addEventListener('click',closeNavigation);
-  matchMedia('(max-width:700px)').addEventListener('change',e=>{closeNavigation();$('#sidebar').inert=e.matches;});
+  matchMedia('(max-width:700px)').addEventListener('change',e=>{if(!settingsOpen()){closeNavigation();$('#sidebar').inert=e.matches;}});
   locale?.initialize();renderThemeOptions();window.addEventListener('hashchange',render);navigation();localize($("#navigation"));hydrate();render();
 })();
