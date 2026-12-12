@@ -275,7 +275,7 @@
   document.addEventListener('click',async e=>{const target=e.target.closest('button,a');if(!target)return;
     if(target.classList.contains('skip')){e.preventDefault();main.focus({preventScroll:true});main.scrollIntoView({behavior:'auto'});return;}
     if(target.hasAttribute('data-search')){openDialog('search-dialog');return;}
-    if(target.hasAttribute('data-theme-button')||target.hasAttribute('data-settings-button')){openDialog('theme-dialog');return;}
+    if(target.hasAttribute('data-settings-button')){openDialog('theme-dialog');return;}
     if(target.dataset.closeDialog){closeDialog(target.dataset.closeDialog);return;}
     if(target.dataset.setTheme){const value=target.dataset.setTheme;if(!themeNames[value])return;document.documentElement.dataset.theme=value;document.querySelector('meta[name=theme-color]').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim();try{localStorage.setItem('continue-docs-theme',value);}catch{}renderThemeOptions();$('#theme-options [data-set-theme="'+value+'"]').focus();return;}
     if(target.dataset.searchKind){searchKind=target.dataset.searchKind;updateSearch();$('#search-filters [data-search-kind="'+searchKind+'"]').focus();return;}
